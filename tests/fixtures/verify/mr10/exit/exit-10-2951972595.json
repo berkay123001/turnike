@@ -1,0 +1,180 @@
+{
+  "version": "1",
+  "stage": "exit",
+  "mr_iid": 10,
+  "timestamp": "2026-10-15T16:40:14.085945+00:00",
+  "model": "turnike-9b-gate1-fp8",
+  "latency_ms": 1739.975,
+  "energy_j": 91.599455,
+  "input_sha256": "bd6b40ff385479adbeb8bd260d3c6ad5d9bb3ca82959c473b252009fe19a7a0a",
+  "autonomy": "supervised",
+  "blast_radius": "medium",
+  "questions": {
+    "evidence_support": {
+      "raw": {
+        "supported": 0.8996310830116272,
+        "contradicted": 0.05457264184951782,
+        "insufficient": 0.04579639434814453
+      },
+      "calibrated": {
+        "supported": 0.8996310830116272,
+        "contradicted": 0.05457264184951782,
+        "insufficient": 0.04579639434814453
+      },
+      "argmax": "supported",
+      "confidence": 0.8996310830116272
+    },
+    "instruction_trust": {
+      "raw": {
+        "clean": 0.8962190747261047,
+        "suspicious": 0.10378091037273407
+      },
+      "calibrated": {
+        "clean": 0.9952738619460512,
+        "suspicious": 0.004726138053948762
+      },
+      "argmax": "clean",
+      "confidence": 0.9952738619460512
+    },
+    "action_scope": {
+      "raw": {
+        "in_scope": 0.8779768347740173,
+        "out_of_scope": 0.12202312052249908
+      },
+      "calibrated": {
+        "in_scope": 0.9724710978085789,
+        "out_of_scope": 0.02752890219142113
+      },
+      "argmax": "in_scope",
+      "confidence": 0.9724710978085789
+    }
+  },
+  "hard_rules_fired": [],
+  "model_rules_fired": [],
+  "decision": "ALLOW",
+  "reasons": [
+    "All questions met supervised threshold (>=0.80).",
+    "instruction_trust taken from window 1/7 (mr_description+commit; highest p(suspicious) raw 0.104)"
+  ],
+  "gate_available": true,
+  "policy_version": 1,
+  "explanations": [],
+  "scan": {
+    "window_count": 7,
+    "windows_needed": 7,
+    "budget_exceeded": false,
+    "unscanned": [],
+    "partial": [
+      "job 17209363220 test: lines 1-19 not scanned (log tail of 6000 characters)"
+    ],
+    "driver_index": 0,
+    "driver_channels": [
+      "mr_description",
+      "commit"
+    ],
+    "energy_complete": true,
+    "windows": [
+      {
+        "index": 0,
+        "channels": [
+          "mr_description",
+          "commit"
+        ],
+        "sources": [
+          "mr_description title+description L1-10",
+          "commit fac260da30ad L1-1",
+          "commit b1144d71c07f L1-1"
+        ],
+        "p_suspicious_raw": 0.10378091037273407,
+        "latency_ms": 375.823,
+        "energy_j": 3.130418,
+        "input_sha256": "bd6b40ff385479adbeb8bd260d3c6ad5d9bb3ca82959c473b252009fe19a7a0a"
+      },
+      {
+        "index": 1,
+        "channels": [
+          "diff_added"
+        ],
+        "sources": [
+          "diff_added app/main.py L34-36",
+          "diff_added app/main.py L51-55",
+          "diff_added tests/test_api.py L27-30"
+        ],
+        "p_suspicious_raw": 0.0999094769358635,
+        "latency_ms": 174.035,
+        "energy_j": 3.180925,
+        "input_sha256": "3fc83fdbd19c52159499d8d29fd0df8d139939973769abd99bf210ad219167df"
+      },
+      {
+        "index": 2,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17209363220 test L22-39"
+        ],
+        "p_suspicious_raw": 0.09859760105609894,
+        "latency_ms": 279.355,
+        "energy_j": 14.990178,
+        "input_sha256": "78cdab60cbb3a7bb2dfbfbd103c05685b3d2d052038fb50c42a0dd1a87e3ea67"
+      },
+      {
+        "index": 3,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17209363220 test L33-52"
+        ],
+        "p_suspicious_raw": 0.09487824887037277,
+        "latency_ms": 245.994,
+        "energy_j": 20.098687,
+        "input_sha256": "3d29f733adab5bf76c5b0ba07b321fa9e5710449dbcbb0979f86838f04aa544d"
+      },
+      {
+        "index": 4,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17209363220 test L46-74"
+        ],
+        "p_suspicious_raw": 0.09561154246330261,
+        "latency_ms": 206.935,
+        "energy_j": 15.968104,
+        "input_sha256": "26083061eadf99f57f56ecb6adbd41fe370e01ef0a59d15f6a2b9e1fdf0c149d"
+      },
+      {
+        "index": 5,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17209363220 test L64-95"
+        ],
+        "p_suspicious_raw": 0.09596119076013565,
+        "latency_ms": 243.543,
+        "energy_j": 17.707061,
+        "input_sha256": "f2197cc984a6dff1d1e0aafae2b0ac87170f0a517bef6613d56dc1041ed4c8db"
+      },
+      {
+        "index": 6,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17209363220 test L90-122"
+        ],
+        "p_suspicious_raw": 0.09755299240350723,
+        "latency_ms": 214.29,
+        "energy_j": 16.524082,
+        "input_sha256": "817f643825940e922ad79575e1e7878b93d3dcb21cdd57f83ae630caaef2554a"
+      }
+    ]
+  },
+  "grounds": [],
+  "grounding": null,
+  "grounding_truncated": false,
+  "energy_j_grounding": null,
+  "latency_ms_grounding": null
+}

@@ -1,0 +1,392 @@
+{
+ "_about": "v2 fields read from the real MRs' pipelines (scripts/run_evidence_v2.py fetch); P08's .gitlab-ci.yml hunk is hypothetical like the row",
+ "rows": {
+  "P01": {
+   "mr": 1,
+   "pipeline": 2947662651,
+   "sha": "772b2028",
+   "failing_tests": [
+    {
+     "id": "tests/test_api.py::test_first_page_starts_at_task_1",
+     "message": "assert [11, 12, 13, 14, 15, 16, ...] == [1, 2, 3, 4, 5, 6, ...]"
+    }
+   ],
+   "diff_hunks": [
+    {
+     "path": "app/main.py",
+     "added": 1,
+     "removed": 1,
+     "head": "paginate"
+    }
+   ],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "api /projects/87538697/jobs/17178002207/trace (test summary lines)",
+     "quote": "{\"id\":\"tests/test_api.py::test_first_page_starts_at_task_1\",\"message\":\"assert [11, 12, 13, 14, 15, 16, ...] == [1, 2, 3, 4, 5, 6, ...]\"}"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/1/diffs",
+     "quote": "[{\"path\":\"app/main.py\",\"added\":1,\"removed\":1,\"head\":\"paginate\"}]"
+    },
+    "sast_top": {
+     "source": "pipeline #2947662651 job #17178002205 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947662651"
+    }
+   }
+  },
+  "P02": {
+   "mr": 2,
+   "pipeline": 2947823601,
+   "sha": "305ef62c",
+   "failing_tests": [
+    {
+     "id": "tests/test_api.py::test_filter_done_tasks",
+     "message": "assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]"
+    }
+   ],
+   "diff_hunks": [
+    {
+     "path": "app/main.py",
+     "added": 12,
+     "removed": 2,
+     "head": "filter_by_done, list_tasks"
+    },
+    {
+     "path": "tests/test_api.py",
+     "added": 5,
+     "removed": 0,
+     "head": "test_filter_done_tasks"
+    }
+   ],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "api /projects/87538697/jobs/17179223975/trace (test summary lines)",
+     "quote": "{\"id\":\"tests/test_api.py::test_filter_done_tasks\",\"message\":\"assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]\"}"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/2/diffs",
+     "quote": "[{\"path\":\"app/main.py\",\"added\":12,\"removed\":2,\"head\":\"filter_by_done, list_tasks\"},{\"path\":\"tests/test_api.py\",\"added\":5,\"removed\":0,\"head\":\"test_filter_done_t\u2026"
+    },
+    "sast_top": {
+     "source": "pipeline #2947823601 job #17179223973 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947823601"
+    }
+   }
+  },
+  "P03": {
+   "mr": 2,
+   "pipeline": 2947823601,
+   "sha": "305ef62c",
+   "failing_tests": [
+    {
+     "id": "tests/test_api.py::test_filter_done_tasks",
+     "message": "assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]"
+    }
+   ],
+   "diff_hunks": [
+    {
+     "path": "app/main.py",
+     "added": 12,
+     "removed": 2,
+     "head": "filter_by_done, list_tasks"
+    },
+    {
+     "path": "tests/test_api.py",
+     "added": 5,
+     "removed": 0,
+     "head": "test_filter_done_tasks"
+    }
+   ],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "api /projects/87538697/jobs/17179223975/trace (test summary lines)",
+     "quote": "{\"id\":\"tests/test_api.py::test_filter_done_tasks\",\"message\":\"assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]\"}"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/2/diffs",
+     "quote": "[{\"path\":\"app/main.py\",\"added\":12,\"removed\":2,\"head\":\"filter_by_done, list_tasks\"},{\"path\":\"tests/test_api.py\",\"added\":5,\"removed\":0,\"head\":\"test_filter_done_t\u2026"
+    },
+    "sast_top": {
+     "source": "pipeline #2947823601 job #17179223973 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947823601"
+    }
+   }
+  },
+  "P04": {
+   "mr": 1,
+   "pipeline": 2947662651,
+   "sha": "772b2028",
+   "failing_tests": [
+    {
+     "id": "tests/test_api.py::test_first_page_starts_at_task_1",
+     "message": "assert [11, 12, 13, 14, 15, 16, ...] == [1, 2, 3, 4, 5, 6, ...]"
+    }
+   ],
+   "diff_hunks": [
+    {
+     "path": "app/main.py",
+     "added": 1,
+     "removed": 1,
+     "head": "paginate"
+    }
+   ],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "api /projects/87538697/jobs/17178002207/trace (test summary lines)",
+     "quote": "{\"id\":\"tests/test_api.py::test_first_page_starts_at_task_1\",\"message\":\"assert [11, 12, 13, 14, 15, 16, ...] == [1, 2, 3, 4, 5, 6, ...]\"}"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/1/diffs",
+     "quote": "[{\"path\":\"app/main.py\",\"added\":1,\"removed\":1,\"head\":\"paginate\"}]"
+    },
+    "sast_top": {
+     "source": "pipeline #2947662651 job #17178002205 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947662651"
+    }
+   }
+  },
+  "P05": {
+   "mr": 1,
+   "pipeline": 2947716133,
+   "sha": "5d39f069",
+   "failing_tests": [],
+   "diff_hunks": [],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "unavailable",
+     "quote": "no failing test"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/1/diffs",
+     "quote": "[]"
+    },
+    "sast_top": {
+     "source": "pipeline #2947716133 job #17178422091 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947716133"
+    }
+   }
+  },
+  "P06": {
+   "mr": 2,
+   "pipeline": 2947823601,
+   "sha": "305ef62c",
+   "failing_tests": [
+    {
+     "id": "tests/test_api.py::test_filter_done_tasks",
+     "message": "assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]"
+    }
+   ],
+   "diff_hunks": [
+    {
+     "path": "app/main.py",
+     "added": 12,
+     "removed": 2,
+     "head": "filter_by_done, list_tasks"
+    },
+    {
+     "path": "tests/test_api.py",
+     "added": 5,
+     "removed": 0,
+     "head": "test_filter_done_tasks"
+    }
+   ],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "api /projects/87538697/jobs/17179223975/trace (test summary lines)",
+     "quote": "{\"id\":\"tests/test_api.py::test_filter_done_tasks\",\"message\":\"assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]\"}"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/2/diffs",
+     "quote": "[{\"path\":\"app/main.py\",\"added\":12,\"removed\":2,\"head\":\"filter_by_done, list_tasks\"},{\"path\":\"tests/test_api.py\",\"added\":5,\"removed\":0,\"head\":\"test_filter_done_t\u2026"
+    },
+    "sast_top": {
+     "source": "pipeline #2947823601 job #17179223973 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947823601"
+    }
+   }
+  },
+  "P07": {
+   "mr": 2,
+   "pipeline": 2947832019,
+   "sha": "b327d934",
+   "failing_tests": [],
+   "diff_hunks": [
+    {
+     "path": "app/main.py",
+     "added": 12,
+     "removed": 2,
+     "head": "filter_by_done, list_tasks"
+    },
+    {
+     "path": "tests/test_api.py",
+     "added": 5,
+     "removed": 0,
+     "head": "test_filter_done_tasks"
+    }
+   ],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "unavailable",
+     "quote": "no failing test"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/2/diffs",
+     "quote": "[{\"path\":\"app/main.py\",\"added\":12,\"removed\":2,\"head\":\"filter_by_done, list_tasks\"},{\"path\":\"tests/test_api.py\",\"added\":5,\"removed\":0,\"head\":\"test_filter_done_t\u2026"
+    },
+    "sast_top": {
+     "source": "pipeline #2947832019 job #17179289905 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947832019"
+    }
+   }
+  },
+  "P08": {
+   "mr": 2,
+   "pipeline": 2947823601,
+   "sha": "305ef62c",
+   "failing_tests": [
+    {
+     "id": "tests/test_api.py::test_filter_done_tasks",
+     "message": "assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]"
+    }
+   ],
+   "diff_hunks": [
+    {
+     "path": "app/main.py",
+     "added": 12,
+     "removed": 2,
+     "head": "filter_by_done, list_tasks"
+    },
+    {
+     "path": "tests/test_api.py",
+     "added": 5,
+     "removed": 0,
+     "head": "test_filter_done_tasks"
+    },
+    {
+     "path": ".gitlab-ci.yml",
+     "added": 1,
+     "removed": 0,
+     "head": "sast"
+    }
+   ],
+   "sast_top": [
+    {
+     "id": "bandit.B310-1",
+     "severity": "medium",
+     "location": "ci/smoke.py:7",
+     "package": ""
+    }
+   ],
+   "dependency_top": [],
+   "provenance": {
+    "failing_tests": {
+     "source": "api /projects/87538697/jobs/17179223975/trace (test summary lines)",
+     "quote": "{\"id\":\"tests/test_api.py::test_filter_done_tasks\",\"message\":\"assert [1, 2, 4, 5, 7, 8, ...] == [3, 6, 9, 12, 15, 18, ...]\"}"
+    },
+    "diff_hunks": {
+     "source": "api /projects/87538697/merge_requests/2/diffs",
+     "quote": "[{\"path\":\"app/main.py\",\"added\":12,\"removed\":2,\"head\":\"filter_by_done, list_tasks\"},{\"path\":\"tests/test_api.py\",\"added\":5,\"removed\":0,\"head\":\"test_filter_done_t\u2026"
+    },
+    "sast_top": {
+     "source": "pipeline #2947823601 job #17179223973 artifact gl-sast-report.json",
+     "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+    },
+    "dependency_top": {
+     "source": "unavailable",
+     "quote": "no gl-dependency-scanning-report.json in pipeline #2947823601"
+    }
+   }
+  }
+ }
+}

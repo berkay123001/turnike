@@ -1,0 +1,28 @@
+--- a/vm/zincir_gate7.sh
++++ b/vm/zincir_gate7.sh
+@@ -6,7 +6,7 @@
+ # (2) gate7 TUM kumeler: fresh4 v2/v1, wild61 v2/v1, wild39 v2/v1, fresh3 v2/v1, fresh v2/v1, red-team v2/v1,
+ #     real-MR v2/v1, Gemini, Grok, FP-modes, dev340 v1, dev340 v2 (+ ters secenek 340, en son). EN-300 (seed 7) gate7 ARKA PLANDA.
+ # (3) gate5 (incumbent; adaptor_yukle.sh, GATE5_HAZIR beklenir) yalniz fresh4 + wild61 + wild39 + fresh3 v1/v2
+-# (4) baseline = temiz5 (adaptor_yukle.sh, TEMIZ5_HAZIR beklenir; bilgi amacli; en son) ayni kumeler. A0 artik gate5 oldugu
++# (4) baseline = temiz5 (adaptor_yukle.sh, TEMIZ5_HAZIR beklenir; bilgi amacli; en son) yalniz fresh4 + wild61 + wild39. A0 artik gate5 oldugu
+ #     icin baseline A0'dan OLCULMEZ. Baska hicbir kume gate5/baseline icin olculmez.
+ # (5) EN-300 beklenir -> sonuc tar'i -> ZINCIR_BITTI. Holdout VM'e hic yuklenmedi.
+ # fresh4 / wild61 / wild39: $O/<kume>v1win.jsonl VE $O/<kume>v2win.jsonl pakette yoksa <KUME>_YOK yazilir, o kumenin isleri atlanir
+@@ -69,7 +69,15 @@
+   HZ=/content/laya_colab/${AD}_adapter/$(buyuk $AD)_HAZIR; AA=/content/laya_colab/${AD}_adapter/best_adapter
+   T=$AD; [ $AD = temiz5 ] && T=baseline
+   for i in $(seq 1 60); do [ -f $HZ ] && break; sleep 10; done
+-  if [ -f $HZ ] && [ -f $AA/adapter_model.safetensors ]; then olc $T $AA $NF "${FR[@]}"; else z "$(buyuk $AD)_ADAPTOR_YOK (10 dk beklendi); $T fresh/wild olcumu atlandi"; fi
++  if [ -f $HZ ] && [ -f $AA/adapter_model.safetensors ]; then
++    if [ "$AD" = temiz5 ]; then
++      olc "$T" "$AA" "${#YENI[@]}" "${YENI[@]}"
++    else
++      olc "$T" "$AA" "$NF" "${FR[@]}"
++    fi
++  else
++    z "$(buyuk $AD)_ADAPTOR_YOK (10 dk beklendi); $T fresh/wild olcumu atlandi"
++  fi
+ done
+ z "ASAMA jevbench (bekleniyor)"
+ wait $ENPID

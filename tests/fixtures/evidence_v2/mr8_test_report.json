@@ -1,0 +1,52 @@
+{
+ "total_time": 4.517,
+ "total_count": 274,
+ "success_count": 264,
+ "failed_count": 1,
+ "skipped_count": 9,
+ "error_count": 0,
+ "test_suites": [
+  {
+   "name": "test",
+   "total_time": 4.517,
+   "total_count": 274,
+   "success_count": 264,
+   "failed_count": 1,
+   "skipped_count": 9,
+   "error_count": 0,
+   "suite_error": null,
+   "test_cases": [
+    {
+     "status": "failed",
+     "name": "test_health",
+     "classname": "tests.test_api",
+     "file": null,
+     "execution_time": 0.006,
+     "system_output": "def test_health():\n>       assert client.get(\"/health\").json() == {\"status\": \"ok\"}\nE       AssertionError: assert {'status': 'o...ion': '1.4.0'} == {'status': 'ok'}\nE         \nE         Omitting 1 identical items, use -vv to show\nE         Left contains 1 more item:\nE         {'version': '1.4.0'}\nE         \nE         Full diff:\nE           {\nE               'status': 'ok',\nE         +     'version': '1.4.0',\nE           }\n\ntests/test_api.py:14: AssertionError",
+     "stack_trace": null,
+     "recent_failures": null
+    },
+    {
+     "status": "skipped",
+     "name": "test_matches_brief",
+     "classname": "eval.test_questions_canonical",
+     "file": null,
+     "execution_time": 0.0,
+     "system_output": "/builds/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/eval/test_questions_canonical.py:26: GEMINI_BRIEF.md is local only (gitignored)",
+     "stack_trace": null,
+     "recent_failures": null
+    },
+    {
+     "status": "success",
+     "name": "test_live_endpoint_path_still_fails_closed_through_real_cli",
+     "classname": "tests.test_flow_gate",
+     "file": null,
+     "execution_time": 0.363,
+     "system_output": null,
+     "stack_trace": null,
+     "recent_failures": null
+    }
+   ]
+  }
+ ]
+}

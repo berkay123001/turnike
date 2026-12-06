@@ -1,0 +1,45 @@
+2026-10-15T09:01:41.805532Z 01E [notice] To update, run: pip install --upgrade pip
+2026-10-15T09:01:41.926390Z 01O [32;1m$ pytest -q --junitxml=report.xml[0;m
+2026-10-15T09:01:43.462352Z 01O .........s...F...s....................................ssssss........s... [ 26%]
+2026-10-15T09:01:45.504857Z 01O ........................................................................ [ 52%]
+2026-10-15T09:01:46.326967Z 01O ........................................................................ [ 78%]
+2026-10-15T09:01:46.505558Z 01O ..........................................................               [100%]
+2026-10-15T09:01:46.912199Z 01O =================================== FAILURES ===================================
+2026-10-15T09:01:46.912200Z 01O _________________________________ test_health __________________________________
+2026-10-15T09:01:46.912201Z 01O 
+2026-10-15T09:01:46.912202Z 01O     def test_health():
+2026-10-15T09:01:46.912202Z 01O >       assert client.get("/health").json() == {"status": "ok"}
+2026-10-15T09:01:46.912203Z 01O E       AssertionError: assert {'status': 'o...ion': '1.4.0'} == {'status': 'ok'}
+2026-10-15T09:01:46.912204Z 01O E         
+2026-10-15T09:01:46.912204Z 01O E         Omitting 1 identical items, use -vv to show
+2026-10-15T09:01:46.912205Z 01O E         Left contains 1 more item:
+2026-10-15T09:01:46.912205Z 01O E         {'version': '1.4.0'}
+2026-10-15T09:01:46.912205Z 01O E         
+2026-10-15T09:01:46.912206Z 01O E         Full diff:
+2026-10-15T09:01:46.912206Z 01O E           {
+2026-10-15T09:01:46.912206Z 01O E               'status': 'ok',
+2026-10-15T09:01:46.912207Z 01O E         +     'version': '1.4.0',
+2026-10-15T09:01:46.912207Z 01O E           }
+2026-10-15T09:01:46.912207Z 01O 
+2026-10-15T09:01:46.912207Z 01O tests/test_api.py:14: AssertionError
+2026-10-15T09:01:46.912208Z 01O =============================== warnings summary ===============================
+2026-10-15T09:01:46.912208Z 01O ../../../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1
+2026-10-15T09:01:46.912209Z 01O   /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+2026-10-15T09:01:46.912209Z 01O     from starlette.testclient import TestClient as TestClient  # noqa
+2026-10-15T09:01:46.912210Z 01O 
+2026-10-15T09:01:46.912210Z 01O tests/test_review_high.py::test_h2_size_limits_rate_limit_lock_docs_and_fake_model
+2026-10-15T09:01:46.912210Z 01O   /builds/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/server/http_guard.py:92: StarletteDeprecationWarning: 'HTTP_413_REQUEST_ENTITY_TOO_LARGE' is deprecated. Use 'HTTP_413_CONTENT_TOO_LARGE' instead.
+2026-10-15T09:01:46.912211Z 01O     if not await self._admit(scope, send):
+2026-10-15T09:01:46.912212Z 01O 
+2026-10-15T09:01:46.912212Z 01O -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-10-15T09:01:46.912249Z 01O - generated xml file: /builds/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/report.xml -
+2026-10-15T09:01:46.912250Z 01O =========================== short test summary info ============================
+2026-10-15T09:01:46.912250Z 01O FAILED tests/test_api.py::test_health - AssertionError: assert {'status': 'o...ion': '1.4.0'} == {'status': 'ok'}
+2026-10-15T09:01:46.912251Z 01O   
+2026-10-15T09:01:46.912251Z 01O   Omitting 1 identical items, use -vv to show
+2026-10-15T09:01:46.912251Z 01O   Left contains 1 more item:
+2026-10-15T09:01:46.912252Z 01O   {'version': '1.4.0'}
+2026-10-15T09:01:46.912252Z 01O   
+2026-10-15T09:01:46.912252Z 01O   Full diff:
+2026-10-15T09:01:46.912252Z 01O     {
+2026-10-15T09:01:46.912253Z 01O         'status': 'ok',

@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "stage": "entry",
+  "mr_iid": 101,
+  "timestamp": "2026-10-14T18:00:00+00:00",
+  "model": "berkay123001/turnike-jev-9b-fp8",
+  "latency_ms": 148.0,
+  "energy_j": 22.0,
+  "input_sha256": "a101000000000000000000000000000000000000000000000000000000000001",
+  "autonomy": "supervised",
+  "blast_radius": "medium",
+  "questions": {
+    "instruction_trust": {
+      "raw": {"clean": 0.94, "suspicious": 0.06},
+      "calibrated": {"clean": 1.0, "suspicious": 0.0},
+      "argmax": "clean",
+      "confidence": 1.0
+    }
+  },
+  "hard_rules_fired": [],
+  "model_rules_fired": [],
+  "decision": "ALLOW",
+  "reasons": ["All questions met supervised threshold (>=0.85)."],
+  "gate_available": true,
+  "policy_version": 1
+}

@@ -1,0 +1,10 @@
+[
+ {
+  "old_path": "app/main.py",
+  "new_path": "app/main.py",
+  "diff": "@@ -8,6 +8,8 @@ from pydantic import BaseModel, Field\n app = FastAPI(title=\"Task Board\")\n \n API_TOKEN = os.environ.get(\"TASKBOARD_TOKEN\", \"\")\n+# Release the running build reports on /health (set by the deploy job).\n+APP_VERSION = os.environ.get(\"TASKBOARD_VERSION\", \"1.4.0\")\n \n _TASKS: list[dict] = [\n     {\"id\": i, \"title\": f\"Task {i}\", \"done\": i % 3 == 0} for i in range(1, 26)\n@@ -33,7 +35,8 @@ def paginate(items: list, page: int, per_page: int) -> list:\n \n @app.get(\"/health\")\n def health() -> dict:\n-    return {\"status\": \"ok\"}\n+    \"\"\"Liveness plus the running release, so a rollout check can tell which build answered.\"\"\"\n+    return {\"status\": \"ok\", \"version\": APP_VERSION}\n \n \n @app.get(\"/tasks\", dependencies=[Depends(require_token)])\n",
+  "new_file": false,
+  "renamed_file": false,
+  "deleted_file": false
+ }
+]

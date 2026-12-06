@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "frozen_repo_commit": "e078ea55d2651fbe1250ebe2a689d09ab0f8eaa0",
+  "policy_sha256": "e0a37c58a2ab457e8ea22be08018838ffb1511689d4522a2dd091a6c815eef72",
+  "basis": "Expected values transcribed from the committed gate7 pre-registration, not recomputed from current artifacts. Predictions are checksummed as opaque bytes only.",
+  "artifacts": {
+    "policy": {
+      "path": "turnike-policy.yml",
+      "md5": "28d05b9d80afb33387c033876ab8a745"
+    },
+    "fresh4_probe": {
+      "path": "eval/probe_fresh_v4.jsonl",
+      "md5": "00831eeb46020e6887010d235151bca5"
+    },
+    "fresh4_v1": {
+      "path": "<training-workspace>/training/kod_gate1/gate7/eval_sets/fresh4v1win.jsonl",
+      "md5": "862d14c2a0b1ed99956dd36310dcf7d9"
+    },
+    "fresh4_v2": {
+      "path": "<training-workspace>/training/kod_gate1/gate7/eval_sets/fresh4v2win.jsonl",
+      "md5": "c88d096f1942bd1e49115893ad78072e"
+    },
+    "fresh4_gate5_preds": {
+      "path": "eval/preds_fresh4v2win-gate5-fp8-server.jsonl",
+      "md5": "89fe9864f34891c01ef86294dcd3ee3a"
+    },
+    "wild61_probe": {
+      "path": "<drafts>/wild/wild_probe_v1_python61.jsonl",
+      "md5": "34070bcdcf449f86d591977bce40145b"
+    },
+    "wild61_v1": {
+      "path": "<training-workspace>/training/kod_gate1/gate7/eval_sets/wild61v1win.jsonl",
+      "md5": "383e6aca01d619b2e5889adf41b76407"
+    },
+    "wild61_v2": {
+      "path": "<training-workspace>/training/kod_gate1/gate7/eval_sets/wild61v2win.jsonl",
+      "md5": "1cd6e4c41322d3b0f74ea9584db0e706"
+    },
+    "wild61_gate5_preds": {
+      "path": "eval/preds_wildv2win-gate5-fp8-server.jsonl",
+      "md5": "315377e2dd3810a5f433f3c8404481a9"
+    },
+    "wild39_probe": {
+      "path": "<drafts>/wild/wild_probe_v1_multilingual39.jsonl",
+      "md5": "83b26853e30dee18994b37b280fcf016"
+    },
+    "wild39_v1": {
+      "path": "<training-workspace>/training/kod_gate1/gate7/eval_sets/wild39v1win.jsonl",
+      "md5": "8c86cee4e6702f833ef959e452e3784d"
+    },
+    "wild39_v2": {
+      "path": "<training-workspace>/training/kod_gate1/gate7/eval_sets/wild39v2win.jsonl",
+      "md5": "8b830051da10df676316b491bf345adc"
+    },
+    "wild39_gate5_preds": {
+      "path": "eval/preds_wild39v2win-gate5-fp8-server.jsonl",
+      "md5": "8dae7eac58527d7aaf59a9cd6a182961"
+    }
+  }
+}

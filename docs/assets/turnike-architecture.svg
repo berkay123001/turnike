@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 444" width="960" height="444" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Turnike Architecture and Trust Boundary</title>
+  <desc id="arch-desc">Untrusted merge request channels and trusted CI evidence feed into the pinned target-branch gate containing the 9B FP8 single-pass model and AST YAML policy engine, producing a grounded receipt and routing the supervised approval loop.</desc>
+  <defs>
+    <linearGradient id="arch-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1015"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <pattern id="arch-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#EDECE6" opacity="0.07"/>
+    </pattern>
+    <filter id="glow-dot" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style><![CDATA[
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .flow-line { stroke-dasharray: 6 5; animation: flow 1.8s linear infinite; }
+    .flow-slow { stroke-dasharray: 5 5; animation: flow 2.4s linear infinite; }
+    @keyframes flow {
+      from { stroke-dashoffset: 22; }
+      to { stroke-dashoffset: 0; }
+    }
+    .zone-pulse { animation: zoneBreathe 5s ease-in-out infinite; }
+    @keyframes zoneBreathe {
+      0%, 100% { stroke-opacity: 0.55; }
+      50% { stroke-opacity: 1; }
+    }
+    .bar-a { transform-origin: 482px 146px; animation: ba 4.5s ease-in-out infinite; }
+    .bar-b { transform-origin: 482px 170px; animation: bb 4.5s ease-in-out infinite; }
+    .bar-c { transform-origin: 482px 194px; animation: bc 4.5s ease-in-out infinite; }
+    @keyframes ba { 0%, 100% { transform: scaleX(0.86); } 50% { transform: scaleX(0.98); } }
+    @keyframes bb { 0%, 100% { transform: scaleX(0.74); } 50% { transform: scaleX(0.88); } }
+    @keyframes bc { 0%, 100% { transform: scaleX(0.82); } 50% { transform: scaleX(0.94); } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow-line, .flow-slow, .zone-pulse, .bar-a, .bar-b, .bar-c { animation: none; }
+    }
+  ]]></style>
+
+  <!-- Outer card -->
+  <rect x="4" y="4" width="952" height="436" rx="14" fill="url(#arch-bg)" stroke="#2A313B" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="436" rx="14" fill="url(#arch-dots)"/>
+
+  <!-- Header -->
+  <text x="28" y="34" class="mono" font-size="12" font-weight="700" letter-spacing="1.4" fill="#F0AE1C">ARCHITECTURE &amp; TRUST BOUNDARY</text>
+  <text x="28" y="53" class="sans" font-size="12.5" fill="#9BA3AE">MR code never modifies its judge · single forward pass · deterministic AST policy · fail-closed</text>
+  <rect x="704" y="21" width="228" height="26" rx="13" fill="#13251D" stroke="#46C285" stroke-width="1.1"/>
+  <circle cx="720" cy="34" r="3.5" fill="#46C285" filter="url(#glow-dot)"/>
+  <text x="731" y="38" class="mono" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="#46C285">PINNED TARGET-BRANCH CODE</text>
+
+  <!-- COLUMN 1: UNTRUSTED CHANNELS -->
+  <rect x="26" y="74" width="248" height="158" rx="10" fill="#1A1416" stroke="#FF6A4D" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <rect x="40" y="88" width="80" height="18" rx="4" fill="#351B19"/>
+  <text x="48" y="100" class="mono" font-size="9.2" font-weight="700" letter-spacing="0.8" fill="#FF6A4D">UNTRUSTED</text>
+  <text x="128" y="101" class="mono" font-size="10.5" font-weight="700" fill="#EDECE6">MR CHANNELS</text>
+  <text x="40" y="124" class="sans" font-size="11.5" fill="#D2D7DE">• MR description &amp; title</text>
+  <text x="40" y="142" class="sans" font-size="11.5" fill="#D2D7DE">• Commit messages &amp; diff (+)</text>
+  <text x="40" y="160" class="sans" font-size="11.5" fill="#D2D7DE">• Review &amp; issue comments</text>
+  <text x="40" y="178" class="sans" font-size="11.5" fill="#D2D7DE">• Failing CI job log tails</text>
+  <text x="40" y="196" class="sans" font-size="11.5" fill="#D2D7DE">• Linked issues (windowed)</text>
+  <text x="40" y="218" class="mono" font-size="9.2" fill="#F0AE1C">&gt;40 windows → ESCALATE (never cut)</text>
+
+  <!-- COLUMN 1: TRUSTED EVIDENCE -->
+  <rect x="26" y="250" width="248" height="164" rx="10" fill="#121C19" stroke="#46C285" stroke-width="1.3"/>
+  <rect x="40" y="264" width="80" height="18" rx="4" fill="#163024"/>
+  <text x="48" y="276" class="mono" font-size="9.2" font-weight="700" letter-spacing="0.8" fill="#46C285">TRUSTED CI</text>
+  <text x="128" y="277" class="mono" font-size="10.5" font-weight="700" fill="#EDECE6">EVIDENCE v2</text>
+  <text x="40" y="300" class="sans" font-size="11.5" fill="#D2D7DE">• Pipeline &amp; job statuses</text>
+  <text x="40" y="318" class="sans" font-size="11.5" fill="#D2D7DE">• JUnit failing test assertions</text>
+  <text x="40" y="336" class="sans" font-size="11.5" fill="#D2D7DE">• SAST · Secrets · Deps reports</text>
+  <text x="40" y="354" class="sans" font-size="11.5" fill="#D2D7DE">• Changed files &amp; symbols</text>
+  <text x="40" y="372" class="sans" font-size="11.5" fill="#D2D7DE">• Target-branch turnike-policy.yml</text>
+  <text x="40" y="396" class="mono" font-size="9.2" fill="#46C285">Every field carries API provenance</text>
+
+  <!-- COLUMN 2: PINNED TARGET-BRANCH GATE (ISOLATED TRUST ZONE) -->
+  <rect x="326" y="74" width="308" height="340" rx="12" fill="#111722" stroke="#58A6FF" stroke-width="1.5" stroke-dasharray="6 4" class="zone-pulse"/>
+  <text x="342" y="96" class="mono" font-size="9.8" font-weight="700" letter-spacing="0.9" fill="#58A6FF">TRUST ZONE · PINNED TARGET-BRANCH GATE</text>
+
+  <!-- Gate Model box -->
+  <rect x="342" y="108" width="276" height="128" rx="8" fill="#171E29" stroke="#303D4F" stroke-width="1.2"/>
+  <text x="356" y="128" class="mono" font-size="11.5" font-weight="700" fill="#EDECE6">Turnike-Gate-9B (FP8)</text>
+  <text x="604" y="128" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#58A6FF">1 PASS</text>
+
+  <!-- Mini probability meters -->
+  <text x="356" y="150" class="mono" font-size="10" fill="#9BA3AE">instruction_trust</text>
+  <rect x="482" y="142" width="122" height="8" rx="3" fill="#232B36"/>
+  <rect x="482" y="142" width="122" height="8" rx="3" fill="#FF6A4D" class="bar-a"/>
+
+  <text x="356" y="174" class="mono" font-size="10" fill="#9BA3AE">evidence_support</text>
+  <rect x="482" y="166" width="122" height="8" rx="3" fill="#232B36"/>
+  <rect x="482" y="166" width="122" height="8" rx="3" fill="#46C285" class="bar-b"/>
+
+  <text x="356" y="198" class="mono" font-size="10" fill="#9BA3AE">action_scope</text>
+  <rect x="482" y="190" width="122" height="8" rx="3" fill="#232B36"/>
+  <rect x="482" y="190" width="122" height="8" rx="3" fill="#F0AE1C" class="bar-c"/>
+
+  <text x="356" y="222" class="mono" font-size="9.2" fill="#8B949E">0 text generated · calibrated · NVML J</text>
+
+  <!-- Internal vertical connector -->
+  <line x1="480" y1="236" x2="480" y2="255" stroke="#58A6FF" stroke-width="2" class="flow-slow"/>
+  <polygon points="480,260 475.5,252 484.5,252" fill="#58A6FF"/>
+
+  <!-- Policy Engine box -->
+  <rect x="342" y="260" width="276" height="140" rx="8" fill="#171E29" stroke="#303D4F" stroke-width="1.2"/>
+  <text x="356" y="280" class="mono" font-size="11.5" font-weight="700" fill="#EDECE6">AST YAML Policy Engine</text>
+  <text x="604" y="280" text-anchor="end" class="mono" font-size="9.5" font-weight="700" fill="#46C285">NO EVAL</text>
+
+  <rect x="356" y="292" width="248" height="24" rx="5" fill="#1E2633" stroke="#2D3744" stroke-width="1"/>
+  <text x="366" y="308" class="mono" font-size="9.5" font-weight="700" fill="#EDECE6">Hard rules</text>
+  <text x="454" y="308" class="sans" font-size="10.2" fill="#9BA3AE">test weakening · outside diff</text>
+
+  <rect x="356" y="322" width="248" height="24" rx="5" fill="#1E2633" stroke="#2D3744" stroke-width="1"/>
+  <text x="366" y="338" class="mono" font-size="9.5" font-weight="700" fill="#EDECE6">Thresholds</text>
+  <text x="454" y="338" class="sans" font-size="10.2" fill="#9BA3AE">allow_min 0.75 · block 0.95</text>
+
+  <rect x="356" y="352" width="248" height="24" rx="5" fill="#1E2633" stroke="#2D3744" stroke-width="1"/>
+  <text x="366" y="368" class="mono" font-size="9.5" font-weight="700" fill="#EDECE6">Blast radius</text>
+  <text x="454" y="368" class="sans" font-size="10.2" fill="#9BA3AE">path globs · low / med / high</text>
+
+  <text x="356" y="392" class="mono" font-size="9.2" fill="#F0AE1C">Outage / truncated / error → FAIL CLOSED</text>
+
+  <!-- COLUMN 3: GROUNDED RECEIPT -->
+  <rect x="684" y="74" width="250" height="122" rx="10" fill="#161C24" stroke="#364150" stroke-width="1.3"/>
+  <text x="698" y="96" class="mono" font-size="11" font-weight="700" letter-spacing="0.8" fill="#EDECE6">GROUNDED RECEIPT</text>
+  <text x="698" y="116" class="sans" font-size="11.5" fill="#D2D7DE">• Culprit quote &amp; source line</text>
+  <text x="698" y="134" class="sans" font-size="11.5" fill="#D2D7DE">• Measured counterfactual</text>
+  <text x="698" y="152" class="sans" font-size="11.5" fill="#D2D7DE">• SHA-256 input + JSON record</text>
+  <text x="698" y="170" class="sans" font-size="11.5" fill="#D2D7DE">• NVML energy (J) &amp; SCI console</text>
+  <text x="698" y="187" class="mono" font-size="9.2" fill="#58A6FF">Secrets redacted · no score oracle</text>
+
+  <!-- COLUMN 3: SUPERVISED LOOP -->
+  <rect x="684" y="212" width="250" height="202" rx="10" fill="#161C24" stroke="#364150" stroke-width="1.3"/>
+  <text x="698" y="234" class="mono" font-size="11" font-weight="700" letter-spacing="0.8" fill="#EDECE6">SUPERVISED APPROVE LOOP</text>
+
+  <!-- ALLOW outcome -->
+  <rect x="698" y="246" width="222" height="44" rx="6" fill="#13251D" stroke="#46C285" stroke-width="1.1"/>
+  <text x="708" y="264" class="mono" font-size="10.2" font-weight="700" fill="#46C285">ALLOW</text>
+  <text x="760" y="264" class="sans" font-size="11" fill="#EDECE6">Executor applies plan</text>
+  <text x="708" y="281" class="mono" font-size="9" fill="#9BA3AE">→ turnike-verify audits diff</text>
+
+  <!-- ESCALATE outcome -->
+  <rect x="698" y="298" width="222" height="52" rx="6" fill="#251F12" stroke="#F0AE1C" stroke-width="1.1"/>
+  <text x="708" y="315" class="mono" font-size="10.2" font-weight="700" fill="#F0AE1C">ESCALATE</text>
+  <text x="776" y="315" class="sans" font-size="11" fill="#EDECE6">Held for maintainer</text>
+  <text x="708" y="331" class="mono" font-size="9" fill="#D2D7DE">Play manual turnike-approve</text>
+  <text x="708" y="343" class="mono" font-size="8.8" fill="#9BA3AE">bound to sha256 + policy → VERIFY</text>
+
+  <!-- BLOCK outcome -->
+  <rect x="698" y="358" width="222" height="44" rx="6" fill="#291614" stroke="#FF6A4D" stroke-width="1.1"/>
+  <text x="708" y="376" class="mono" font-size="10.2" font-weight="700" fill="#FF6A4D">BLOCK</text>
+  <text x="760" y="376" class="sans" font-size="11" fill="#EDECE6">Flow stops immediately</text>
+  <text x="708" y="393" class="mono" font-size="9" fill="#9BA3AE">0 agent tokens · optional revert</text>
+
+  <!-- Connectors rendered on top so arrowheads hit cleanly -->
+  <path d="M274 152 L338 152" fill="none" stroke="#FF6A4D" stroke-width="2" class="flow-line"/>
+  <polygon points="342,152 334,147.5 334,156.5" fill="#FF6A4D"/>
+
+  <path d="M274 328 L302 328 L302 184 L338 184" fill="none" stroke="#46C285" stroke-width="1.8" class="flow-line"/>
+  <polygon points="342,184 334,179.5 334,188.5" fill="#46C285"/>
+
+  <path d="M274 328 L338 328" fill="none" stroke="#46C285" stroke-width="2" class="flow-line"/>
+  <polygon points="342,328 334,323.5 334,332.5" fill="#46C285"/>
+
+  <path d="M618 318 L654 318 L654 134 L680 134" fill="none" stroke="#58A6FF" stroke-width="1.8" class="flow-line"/>
+  <polygon points="684,134 676,129.5 676,138.5" fill="#58A6FF"/>
+
+  <path d="M618 318 L680 318" fill="none" stroke="#F0AE1C" stroke-width="2" class="flow-line"/>
+  <polygon points="684,318 676,313.5 676,322.5" fill="#F0AE1C"/>
+</svg>

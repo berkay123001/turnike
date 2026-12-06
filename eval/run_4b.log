@@ -1,0 +1,35 @@
+
+Loading weights:   0%|          | 0/723 [00:00<?, ?it/s]
+Loading weights:   8%|▊         | 60/723 [00:00<00:01, 577.84it/s]
+Loading weights:  18%|█▊        | 129/723 [00:00<00:00, 634.44it/s]
+Loading weights:  27%|██▋       | 197/723 [00:00<00:00, 621.86it/s]
+Loading weights:  37%|███▋      | 270/723 [00:00<00:00, 655.68it/s]
+Loading weights:  47%|████▋     | 339/723 [00:00<00:00, 639.93it/s]
+Loading weights:  56%|█████▋    | 407/723 [00:00<00:00, 651.17it/s]
+Loading weights:  72%|███████▏  | 521/723 [00:00<00:00, 799.52it/s]
+Loading weights:  89%|████████▉ | 642/723 [00:00<00:00, 916.76it/s]
+Loading weights: 100%|██████████| 723/723 [00:00<00:00, 812.41it/s]
+50/340 median 0.141s
+100/340 median 0.141s
+150/340 median 0.141s
+200/340 median 0.142s
+250/340 median 0.142s
+300/340 median 0.142s
+{
+ "name": "4b",
+ "adapter": "<training-workspace>/training/runs_qwen35_temiz5/best_adapter",
+ "taban": "<models>/Qwen3.5-4B",
+ "n_items": 340,
+ "n_invariance": 100,
+ "load_s": 17.5,
+ "median_latency_s": 0.1417,
+ "p90_latency_s": 0.1543,
+ "gpu_used_mib_before": 15,
+ "gpu_used_mib_after_load": 8321,
+ "gpu_used_mib_end": 8459,
+ "torch_max_allocated_mib": 8756,
+ "truncated_passes": 0,
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "torch": "2.11.0+cu128",
+ "command": "run_zeroshot.py --name 4b --adapter <training-workspace>/training/runs_qwen35_temiz5/best_adapter --taban <models>/Qwen3.5-4B"
+}

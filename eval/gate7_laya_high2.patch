@@ -1,0 +1,151 @@
+--- a/training/kod_gate1/gate7/gate7_baslat.sh
++++ b/training/kod_gate1/gate7/gate7_baslat.sh
+@@ -45,0 +46,3 @@
++# W4: herhangi bir yerel dizin veya Colab cagrisi ONCESINDE; tahminler yalniz opak bayt olarak hashlenir.
++python3 "$REPO/scripts/gate7_freeze.py" launch --repo "$REPO" --prereg "$ONKP" \
++  || { say "HATA: W4 donmus dosya/kod kontrolu basarisiz; baslatilmadi"; exit 1; }
+@@ -72,2 +75 @@
+-FPS=$(sed -n 's/^FROZEN_POLICY_SHA256: \([0-9a-f]\{64\}\)[[:space:]]*$/\1/p' "$ONKP" | head -1)
+-[ "$POLICY_SHA256" = "$FPS" ] || say "DEVIATION: turnike-policy.yml sha256 $POLICY_SHA256 != on-kayit FROZEN_POLICY_SHA256 '${FPS:-yok}' (kosu yine baslar; karar tekrari da DEVIATION basar)"
++# Donmus politika ve kod yukaridaki W4 kapisinda dogrulandi; uyusmazlikta devam edilmez.
+@@ -140,0 +143,3 @@
++# Paketleme/bakiye sorgusu sirasindaki eszamanli degisiklikleri de VM isteginden hemen once yakala.
++python3 "$REPO/scripts/gate7_freeze.py" launch --repo "$REPO" --prereg "$ONKP" \
++  || { say "HATA: W4 donmus dosya/kod kontrolu basarisiz; VM istenmedi"; rm -rf "$P"; exit 1; }
+--- a/training/kod_gate1/gate7/g4_ortak.py
++++ b/training/kod_gate1/gate7/g4_ortak.py
+@@ -7 +7 @@
+-politika + ice aktarilan uc betigi FROZEN_REPO_COMMIT ile karsilastirir; fark "DEVIATION:" satiri basar, kosu DURMAZ.
++politika + ice aktarilan uc betigi FROZEN_REPO_COMMIT ile karsilastirir; farkta FROZEN_STATE_ERROR ile durur.
+@@ -23,0 +24,8 @@
++
++from gate7_freeze import FrozenStateError, validate_replay  # noqa: E402
++
++# Uyusmayan gate kodu import edilmeden once reddedilir. Veri/tahmin okunmaz.
++try:
++    validate_replay(REPO)
++except FrozenStateError as exc:
++    raise SystemExit(f"FROZEN_STATE_ERROR: {exc}; INCOMPLETE") from exc
+@@ -69,0 +78 @@
++    freeze_check()
+@@ -112,21 +121,5 @@
+-    """Calisma anindaki politika (sha256) ve tekrar kodu donmus durumla ayni mi. Satirlar stderr'e yazilir ve dondurulur;
+-    her uyusmazlik satiri "DEVIATION:" ile baslar. Hicbir durumda durdurmaz (kosu surer, sapma raporla birlikte gider)."""
+-    st = frozen_state(onkayit)
+-    want = policy_sha or st.get("FROZEN_POLICY_SHA256")
+-    src = "--policy-sha" if policy_sha else f"{Path(onkayit).name} FROZEN_POLICY_SHA256"
+-    got = file_sha256(policy_path)
+-    if want is None:
+-        lines = [f"DEVIATION: no frozen policy sha256 (neither --policy-sha nor FROZEN_POLICY_SHA256 in {onkayit}); "
+-                 f"policy {policy_path} sha256 {got} is unchecked"]
+-    elif got != want:
+-        lines = [f"DEVIATION: policy {policy_path} sha256 {got} != frozen {want} ({src}); decision-level numbers are "
+-                 "NOT computed under the frozen policy"]
+-    else:
+-        lines = [f"policy {policy_path} sha256 {got} = frozen ({src})"]
+-    commit = st.get("FROZEN_REPO_COMMIT")
+-    if commit is None:
+-        lines.append(f"DEVIATION: no FROZEN_REPO_COMMIT in {onkayit}; replay code ({', '.join(FROZEN_PATHS)}) unchecked")
+-    else:
+-        drift = code_drift(commit, repo)
+-        lines.append(f"DEVIATION: replay code differs from frozen commit {commit}: {', '.join(drift)}" if drift else
+-                     f"replay code ({', '.join(FROZEN_PATHS)}) = frozen commit {commit}")
++    """Kod/politika uyusmazligini kabul hesabi veya rapor uretilmeden once reddeder."""
++    try:
++        lines = validate_replay(repo, onkayit, policy_path, policy_sha)
++    except FrozenStateError as exc:
++        raise SystemExit(f"FROZEN_STATE_ERROR: {exc}; INCOMPLETE") from exc
+--- a/training/kod_gate1/gate7/karar_tekrar.py
++++ b/training/kod_gate1/gate7/karar_tekrar.py
+@@ -12 +12 @@
+---policy-sha ile) ve tekrar kodu FROZEN_REPO_COMMIT ile karsilastirilir; fark stderr'e "DEVIATION:" satiri, kosu surer.
++--policy-sha ile) ve tekrar kodu FROZEN_REPO_COMMIT ile karsilastirilir; farkta FROZEN_STATE_ERROR ile durur; sonuc/kabul hesabi yapilmaz.
+@@ -141 +141 @@
+-                    help="donmus politika sha256'si (varsayilan: on-kayit FROZEN_POLICY_SHA256); fark DEVIATION basar")
++                    help="donmus politika sha256'si (varsayilan: on-kayit FROZEN_POLICY_SHA256); farkta hesap durur")
+--- a/training/kod_gate1/gate7/rapor_gate7.py
++++ b/training/kod_gate1/gate7/rapor_gate7.py
+@@ -20 +20 @@
+-FROZEN_REPO_COMMIT ile; fark stderr'e ve raporun basina "DEVIATION" satiri olarak yazilir, rapor yine uretilir.
++FROZEN_REPO_COMMIT ile; farkta FROZEN_STATE_ERROR ile durur, rapor uretilmez.
+@@ -561 +561 @@
+-                    help="donmus politika sha256'si (varsayilan: on-kayit FROZEN_POLICY_SHA256); fark DEVIATION basar")
++                    help="donmus politika sha256'si (varsayilan: on-kayit FROZEN_POLICY_SHA256); farkta hesap durur")
+--- a/training/kod_gate1/gate7/test_baslat_kapi.sh
++++ b/training/kod_gate1/gate7/test_baslat_kapi.sh
+@@ -20,0 +21,13 @@
++# Calisma agacindaki yeni kontrolu klona al; gercek repo commitlenmemis olabilir.
++cp "$GERCEK_REPO/scripts/gate7_freeze.py" "$W/repo/scripts/"
++cp "$GERCEK_REPO/eval/gate7_frozen_artifacts.json" "$W/repo/eval/"
++python3 - "$GERCEK_REPO/$ONK" "$W/repo/$ONK" <<'PYFIXTURE'
++from pathlib import Path
++import re,sys
++s=Path(sys.argv[1]).read_text()
++s=re.sub(r"^(\| F9 \|[^|]*\|)[^|]*(\|.*)$",r"\1 `__FILL__` \2",s,count=1,flags=re.M)
++s=re.sub(r"^[ \t]*F9: GO[ \t]*\n?", "", s, flags=re.M)
++Path(sys.argv[2]).write_text(s)
++PYFIXTURE
++git -C "$W/repo" add scripts/gate7_freeze.py eval/gate7_frozen_artifacts.json "$ONK"
++git -C "$W/repo" diff --cached --quiet || git -C "$W/repo" commit -qm "test: current freeze guard and pending-review fixture"
+@@ -73 +86 @@
+-elif ad in ("tamam", "commitsiz", "tamam_politika_farkli"):
++elif ad in ("tamam", "commitsiz", "tamam_politika_farkli", "tamam_kod_farkli", "tamam_gec_kod_farkli"):
+@@ -82,0 +96,3 @@
++  if [ "$1" = tamam_kod_farkli ]; then
++    echo "# test" >> "$W/repo/gate/policy.py"; git -C "$W/repo" commit -qam "test: kod degisti"
++  fi
+@@ -87,0 +104,4 @@
++  printf '#!/bin/bash\necho "$*" >> %s/colab.log\nexit 1\n' "$W" > "$W/cg_taklit.sh"
++  if [ "$1" = tamam_gec_kod_farkli ]; then
++    printf '#!/bin/bash\necho "$*" >> %s/colab.log\nif [ "$2" = usage ]; then echo "# test" >> %s/repo/gate/policy.py; echo "balance = 22"; exit 0; fi\nexit 1\n' "$W" "$W" > "$W/cg_taklit.sh"
++  fi
+@@ -137,6 +157,15 @@
+-echo "== tum kosullar dolu, politika donmus degerden farkli: baslar (DEVIATION loga), VM'e kadar ayni yol"
+-kos tamam_politika_farkli
+-log_var "DEVIATION: turnike-policy.yml sha256" && [ "$(head -1 "$W/colab.log" 2>/dev/null)" = "60 usage" ] \
+-  && ok "tamam_politika_farkli: DEVIATION loglandi, kapi gecti" || hata "tamam_politika_farkli: $(tail -2 "$W/gate7.log" | tr '\n' ' ')"
+-
+-echo "== g4_ortak.freeze_check (klonda; politika / kod / on-kayit degisince DEVIATION, hic durdurmaz)"
++echo "== politika veya kod farkli: W4 kapisi Colab ve yerel dizin ONCESINDE durdurmali"
++for ad in tamam_politika_farkli tamam_kod_farkli; do
++  kos "$ad"
++  if [ "$RC" -ne 0 ] && log_var "W4 donmus dosya/kod kontrolu basarisiz" && colab_yok && [ ! -e "$W/runs" ]; then
++    ok "$ad: reddedildi; Colab/VM/yerel dizin yok"
++  else hata "$ad: W4 durdurmadi; rc=$RC"; fi
++done
++
++echo "== ilk kontrol sonrasi kod degisti: VM isteginden once ikinci W4 kapisi durdurmali"
++kos tamam_gec_kod_farkli
++if [ "$RC" -ne 0 ] && log_var "VM istenmedi" && grep -q '^60 usage$' "$W/colab.log" && ! grep -q ' new ' "$W/colab.log"; then
++  ok "tamam_gec_kod_farkli: taklit usage sonrasi degisiklik yakalandi; VM new yok"
++else hata "tamam_gec_kod_farkli: rc=$RC; $(cat "$W/colab.log" | tr '\n' ';')"; fi
++
++echo "== g4_ortak.freeze_check (klonda; politika / kod / on-kayit degisince hata, hesap yapilmaz)"
+@@ -151,4 +180,7 @@
+-    lines = O.freeze_check(policy_path=pol, onkayit=onk, repo=r, **kw)
+-    dev = [l for l in lines if l.startswith("DEVIATION")]
+-    good = len(dev) == beklenen_dev
+-    print(f"  {'OK  ' if good else 'HATA'} freeze_check {ad}: {len(dev)} DEVIATION (beklenen {beklenen_dev})")
++    try:
++        O.freeze_check(policy_path=pol, onkayit=onk, repo=r, **kw)
++        stopped = False
++    except SystemExit as exc:
++        stopped = str(exc).startswith("FROZEN_STATE_ERROR:")
++    good = stopped == bool(beklenen_dev)
++    print(f"  {'OK  ' if good else 'HATA'} freeze_check {ad}: stopped={stopped}")
+--- a/training/kod_gate1/gate7/GATE7_LAUNCH_CHECKLIST.md
++++ b/training/kod_gate1/gate7/GATE7_LAUNCH_CHECKLIST.md
+@@ -123 +123 @@
+-yazılır; politika ön-kayıttaki `FROZEN_POLICY_SHA256`'dan farklıysa loga `DEVIATION` satırı düşer (başlatma durmaz).
++yazılır. W4 kontrolü artık yerel dizin ve Colab çağrısından önce politika/kod ile 13 donmuş dosyayı doğrular; farkta başlatma durur.
+@@ -126 +126 @@
+-aktarılan üç betiği `FROZEN_REPO_COMMIT` ile karşılaştırır; fark stderr'e ve raporun başına `DEVIATION`, koşu sürer.
++aktarılan üç betiği ve thresholds belgesini `FROZEN_REPO_COMMIT` ile karşılaştırır; farkta `FROZEN_STATE_ERROR` ile durur. `--policy-sha` ön kayıttaki değeri değiştiremez.
+@@ -164,0 +165,7 @@
++Güncel HIGH 2 düzeltmesi (Codex, 18 Oct): **27/27 başlatıcı kontrolü**, **65 pytest**.
++Politika/kod farkı Colab çağrısından ve yerel çalışma dizini oluşturulmasından önce reddedildi.
++W4'ün 13 gerçek dosyası hash düzeyinde doğrulandı; tahmin içerikleri ayrıştırılmadı.
++Karar tekrarı ve rapor, hash/kod uyumsuzluğunda hesap yapmadan duruyor.
++Aşağıdaki DEVIATION ile devam eden koşular tarihsel kayıttır; güncel davranış değildir.
++
++

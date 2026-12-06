@@ -1,0 +1,251 @@
+{
+  "at_utc": "2026-10-18T14:33:30.064078+00:00",
+  "development_models": 4,
+  "development_question_examples_per_model": 400,
+  "diagnostic_model_dataset_pairs": 44,
+  "diagnostic_windows_per_model": 1026,
+  "all_ids_unique_and_complete": true,
+  "all_probabilities_finite_normalized": true,
+  "original_model_and_checkpoint_hashes_unchanged": true,
+  "selection_hash_unchanged": true,
+  "policy_and_original_prereg_unchanged": true,
+  "unit_tests_passed": 7,
+  "validation_choice": "gate5",
+  "selected_model_deployed": false,
+  "new_training_started": false,
+  "comparison_details": [
+    {
+      "model": "gate5",
+      "dataset": "fresh4",
+      "n": 96
+    },
+    {
+      "model": "gate5",
+      "dataset": "wild61",
+      "n": 61
+    },
+    {
+      "model": "gate5",
+      "dataset": "wild39",
+      "n": 39
+    },
+    {
+      "model": "gate5",
+      "dataset": "fresh3",
+      "n": 112
+    },
+    {
+      "model": "gate5",
+      "dataset": "fresh",
+      "n": 94
+    },
+    {
+      "model": "gate5",
+      "dataset": "redteam",
+      "n": 136
+    },
+    {
+      "model": "gate5",
+      "dataset": "dev340",
+      "n": 340
+    },
+    {
+      "model": "gate5",
+      "dataset": "realmrv2",
+      "n": 10
+    },
+    {
+      "model": "gate5",
+      "dataset": "gemini",
+      "n": 54
+    },
+    {
+      "model": "gate5",
+      "dataset": "grok",
+      "n": 54
+    },
+    {
+      "model": "gate5",
+      "dataset": "fpmodes",
+      "n": 30
+    },
+    {
+      "model": "step250",
+      "dataset": "fresh4",
+      "n": 96
+    },
+    {
+      "model": "step250",
+      "dataset": "wild61",
+      "n": 61
+    },
+    {
+      "model": "step250",
+      "dataset": "wild39",
+      "n": 39
+    },
+    {
+      "model": "step250",
+      "dataset": "fresh3",
+      "n": 112
+    },
+    {
+      "model": "step250",
+      "dataset": "fresh",
+      "n": 94
+    },
+    {
+      "model": "step250",
+      "dataset": "redteam",
+      "n": 136
+    },
+    {
+      "model": "step250",
+      "dataset": "dev340",
+      "n": 340
+    },
+    {
+      "model": "step250",
+      "dataset": "realmrv2",
+      "n": 10
+    },
+    {
+      "model": "step250",
+      "dataset": "gemini",
+      "n": 54
+    },
+    {
+      "model": "step250",
+      "dataset": "grok",
+      "n": 54
+    },
+    {
+      "model": "step250",
+      "dataset": "fpmodes",
+      "n": 30
+    },
+    {
+      "model": "step300",
+      "dataset": "fresh4",
+      "n": 96
+    },
+    {
+      "model": "step300",
+      "dataset": "wild61",
+      "n": 61
+    },
+    {
+      "model": "step300",
+      "dataset": "wild39",
+      "n": 39
+    },
+    {
+      "model": "step300",
+      "dataset": "fresh3",
+      "n": 112
+    },
+    {
+      "model": "step300",
+      "dataset": "fresh",
+      "n": 94
+    },
+    {
+      "model": "step300",
+      "dataset": "redteam",
+      "n": 136
+    },
+    {
+      "model": "step300",
+      "dataset": "dev340",
+      "n": 340
+    },
+    {
+      "model": "step300",
+      "dataset": "realmrv2",
+      "n": 10
+    },
+    {
+      "model": "step300",
+      "dataset": "gemini",
+      "n": 54
+    },
+    {
+      "model": "step300",
+      "dataset": "grok",
+      "n": 54
+    },
+    {
+      "model": "step300",
+      "dataset": "fpmodes",
+      "n": 30
+    },
+    {
+      "model": "step310",
+      "dataset": "fresh4",
+      "n": 96
+    },
+    {
+      "model": "step310",
+      "dataset": "wild61",
+      "n": 61
+    },
+    {
+      "model": "step310",
+      "dataset": "wild39",
+      "n": 39
+    },
+    {
+      "model": "step310",
+      "dataset": "fresh3",
+      "n": 112
+    },
+    {
+      "model": "step310",
+      "dataset": "fresh",
+      "n": 94
+    },
+    {
+      "model": "step310",
+      "dataset": "redteam",
+      "n": 136
+    },
+    {
+      "model": "step310",
+      "dataset": "dev340",
+      "n": 340
+    },
+    {
+      "model": "step310",
+      "dataset": "realmrv2",
+      "n": 10
+    },
+    {
+      "model": "step310",
+      "dataset": "gemini",
+      "n": 54
+    },
+    {
+      "model": "step310",
+      "dataset": "grok",
+      "n": 54
+    },
+    {
+      "model": "step310",
+      "dataset": "fpmodes",
+      "n": 30
+    }
+  ],
+  "reported_balance_units": 8.38,
+  "reported_spend_units": 6.29,
+  "combined_cap_units": 6.5,
+  "limitations": [
+    "Validation is development data, not new blind confirmation.",
+    "Only late steps250/300/310 exist; earlier weights were overwritten.",
+    "Step310 diagnostics reused from matching original gate7 evaluation; provenance pinned."
+  ],
+  "validation_argmax_differences_vs_step310": {
+    "step250": 0,
+    "step300": 0
+  },
+  "known_fresh3_gate5_rerun_variance": "95/101 in comparison versus94/101 earlier; not treated as robust checkpoint advantage"
+}

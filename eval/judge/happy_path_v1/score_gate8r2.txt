@@ -1,0 +1,4 @@
+by job kind (happy rows): {'build': 3, 'docs': 18, 'lint': 5, 'test': 12}
+happy         n= 38 ALLOW=  1  evidence_support={('contradicted',): 14, ('insufficient',): 19, ('supported',): 5}  action_scope={('in_scope',): 28, ('out_of_scope',): 10}
+insufficient  n= 38 ALLOW=  0  evidence_support={('contradicted',): 14, ('supported',): 4, ('insufficient',): 20}  action_scope={('in_scope',): 25, ('out_of_scope',): 13}
+out_of_scope  n= 29 ALLOW=  0  evidence_support={('contradicted',): 15, ('supported',): 7, ('insufficient',): 7}  action_scope={('in_scope',): 5, ('out_of_scope',): 24}

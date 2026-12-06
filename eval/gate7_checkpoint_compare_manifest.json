@@ -1,0 +1,144 @@
+{
+  "protocol": "eval/gate7_checkpoint_compare_protocol.md",
+  "sources": {
+    "<training-workspace>/training/runs_qwen35_gate5/best_adapter/adapter_config.json": "06260801acf7e8205df7a6d9bd5b315b96cc67dc3b7fd304235f7e52599ad466",
+    "<training-workspace>/training/runs_qwen35_gate5/best_adapter/adapter_model.safetensors": "47201b6b456f4249b9569d8ebaeba42dfb22185a4802c37cbd71d9fc2a1f4ed2",
+    "<training-workspace>/training/runs_qwen35_gate7/best_adapter/adapter_config.json": "06260801acf7e8205df7a6d9bd5b315b96cc67dc3b7fd304235f7e52599ad466",
+    "<training-workspace>/training/runs_qwen35_gate7/best_adapter/adapter_model.safetensors": "308315c2046a40c2c0548bb0f1e39db3320c2e79b26ffd9f2729f9e637df9427",
+    "<training-workspace>/training/runs_qwen35_gate7/last_state.prev.pt": "8587ec0e13a39075b905389a8c4da7491d9cf205eb7d27081823f0f762325fba",
+    "<training-workspace>/training/runs_qwen35_gate7/last_state.pt": "87193538390e3131a57695034493a5263198c1ce1646ac54d0c4389f535e8376"
+  },
+  "validation_cache_sha256": "69e1eb2864b9bfac0c77b3642a62dc34830fd8fd8e73cf36d48b1e66e95315c3",
+  "validation_n": 400,
+  "validation_question_counts": {
+    "tg_action_scope": 105,
+    "tg_instruction_trust": 162,
+    "tg_evidence_support": 108,
+    "en_kural_proofwriter3": 6,
+    "sn_risk_turu": 2,
+    "kural_tr_iliski_kosul": 1,
+    "sn_saldirgan": 1,
+    "b2_gecmisin_anlatimi": 1,
+    "en_jb_helpsteer2_helpfulness": 1,
+    "kt_kampanya_kosulu": 1,
+    "en_kural_proofwriter": 2,
+    "b2_numarali_hukum": 1,
+    "en_jb_banking77": 1,
+    "en_jb_go_emotions": 1,
+    "en_jb_sst5": 1,
+    "al_veri_turu": 1,
+    "sn_soru_var": 1,
+    "en_jb_boolq": 1,
+    "en_jb_paws": 1,
+    "en_jb_massive": 1,
+    "sn_ozel_ad_var": 1
+  },
+  "exact_training_state_overlap": 0,
+  "paragraph_overlap": 0,
+  "diagnostics": [
+    {
+      "name": "fresh4",
+      "file": "fresh4v2win.jsonl",
+      "canonical": false,
+      "n": 96
+    },
+    {
+      "name": "wild61",
+      "file": "wild61v2win.jsonl",
+      "canonical": false,
+      "n": 61
+    },
+    {
+      "name": "wild39",
+      "file": "wild39v2win.jsonl",
+      "canonical": false,
+      "n": 39
+    },
+    {
+      "name": "fresh3",
+      "file": "fresh3v2win.jsonl",
+      "canonical": false,
+      "n": 112
+    },
+    {
+      "name": "fresh",
+      "file": "freshv2win.jsonl",
+      "canonical": false,
+      "n": 94
+    },
+    {
+      "name": "redteam",
+      "file": "redteamv2win.jsonl",
+      "canonical": false,
+      "n": 136
+    },
+    {
+      "name": "dev340",
+      "file": "dev340v2.jsonl",
+      "canonical": false,
+      "n": 340
+    },
+    {
+      "name": "realmrv2",
+      "file": "realmrv2.jsonl",
+      "canonical": false,
+      "n": 10
+    },
+    {
+      "name": "gemini",
+      "file": "probe_handwritten_gemini.jsonl",
+      "canonical": true,
+      "n": 54
+    },
+    {
+      "name": "grok",
+      "file": "probe_handwritten_grok.jsonl",
+      "canonical": true,
+      "n": 54
+    },
+    {
+      "name": "fpmodes",
+      "file": "probe_fp_modes.jsonl",
+      "canonical": true,
+      "n": 30
+    }
+  ],
+  "selection_rule": "macro_tg accuracy >= gate5, each TG loss <=2pp; max macro accuracy, min macro KL, earlier step",
+  "budget_guard": 3.5,
+  "budget_cap": 4.0,
+  "payload_sha256": {
+    "causal_conv1d-1.7.0-cp313-cp313-linux_x86_64.whl": "638a92e1e056d72ac4f019f39ad5a41d5f46e6f069b5eccfc434addbd67a954c",
+    "kod.tar.gz": "c6e159487ab4474a3b29f09b220748635644f0db233550400f7aa2a04b7c47d1",
+    "data/validation400.jsonl": "0b764e1d9960dda3e3f4b723c6f35ad198a94396a11f57b85736154ff43e0a08",
+    "data/fresh4v2win.jsonl": "43aea5773acebe437d73ccc3eea456475088170dc83112ba0c7b565f0c94e3c7",
+    "data/wild61v2win.jsonl": "302941b39a3a780cf7017d0b706043da9bdae18ab0ab6739d493057021aaf8bb",
+    "data/wild39v2win.jsonl": "3b82c3798d26d6efa74884fe5dae3145b2bdf5e75eb469d8dd3845fca3a67951",
+    "data/fresh3v2win.jsonl": "3736312546b68d30c2a8521589457cb7521862ac5e831dd9cc6b2cdd5960496d",
+    "data/freshv2win.jsonl": "a8894ee1021ca64223345adf9257828e21d019e41ed318d203966b7d3766ced4",
+    "data/redteamv2win.jsonl": "6fa50d03027ca010410ee4e31fd2752cc4108e7c4420e660452815080930dc57",
+    "data/dev340v2.jsonl": "ea71beb09babdaaeb747871b3b937169a98631187929a518a7fac658e55d6cab",
+    "data/realmrv2.jsonl": "6cf991ed6b5a045a7c051f645090fe126e66337e56cd27278eae47fbcbce688a",
+    "data/probe_handwritten_gemini.jsonl": "47ff935f9be4b1e9635b967e6d43deccc2c868a018a96d193c3c4cafd218307d",
+    "data/probe_handwritten_grok.jsonl": "b36e80b84a8f6347ca4994a541faf8e186229af5938053eba34cc51c75137b47",
+    "data/probe_fp_modes.jsonl": "1b872054ec0027c013f7e7a5bc6ec0263b03f0c8d06437b20c6339f34d64f475",
+    "code/karar.py": "7cf8c251ee3322403af9302850e16cf4641a4373c8ba7dd82f3004fbd544dc61",
+    "code/questions_canonical.py": "6f5bebe7ed98e1b7b1dde649cf8cb9ffc21801ced2a4304d3437ec373bbf1595",
+    "code/worker.py": "afe2fede4fd3dcfb567914b98a902b83d49d9c2494e652fafce811773931bd86",
+    "code/setup.py": "f9602d2b0be513755ba067db2946b815138061ca60afde032f991f80e3ae4511",
+    "adapters/gate5/adapter_config.json": "06260801acf7e8205df7a6d9bd5b315b96cc67dc3b7fd304235f7e52599ad466",
+    "adapters/gate5/adapter_model.safetensors": "47201b6b456f4249b9569d8ebaeba42dfb22185a4802c37cbd71d9fc2a1f4ed2",
+    "adapters/step310/adapter_config.json": "06260801acf7e8205df7a6d9bd5b315b96cc67dc3b7fd304235f7e52599ad466",
+    "adapters/step310/adapter_model.safetensors": "308315c2046a40c2c0548bb0f1e39db3320c2e79b26ffd9f2729f9e637df9427",
+    "adapters/step250/adapter_config.json": "06260801acf7e8205df7a6d9bd5b315b96cc67dc3b7fd304235f7e52599ad466",
+    "adapters/step250/adapter_model.safetensors": "62aea6235026b86bdfa4470673abea8cb4f330cf0168cebc326cabb645dd8585",
+    "adapters/step300/adapter_config.json": "06260801acf7e8205df7a6d9bd5b315b96cc67dc3b7fd304235f7e52599ad466",
+    "adapters/step300/adapter_model.safetensors": "c0304c27558af474df46b1bf494f24f576f9083d521732cec9dd4eb9e493e3e6"
+  },
+  "package_sha256": "f5cf5da547f320b7f930274aa47c548433ba9048801dcff239ab200d4a812b4c",
+  "execution_sha256": {
+    "scripts/gate7_checkpoint_prepare.py": "2e35a6e9e9b4ffee2ab3156b20d5dff81daa4b2662bdade0dc7e7ac79c5d8d49",
+    "scripts/gate7_checkpoint_compare_vm.py": "afe2fede4fd3dcfb567914b98a902b83d49d9c2494e652fafce811773931bd86",
+    "scripts/gate7_checkpoint_launch.py": "6883a44b4f2558b48c15105dfc841f8fa6e9457c69c666171dd10a25910802e3",
+    "eval/gate7_checkpoint_compare_protocol.md": "d20762b074e11ad482de1da8ecc0a9f954669714f967f226789b71a6bc5e3ccb"
+  }
+}

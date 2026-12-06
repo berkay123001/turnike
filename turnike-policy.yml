@@ -1,0 +1,674 @@
+version: 1
+autonomy: supervised
+# docs/EVIDENCE_V2.md. v2 goes with turnike-9b-gate5-fp8, v1 with turnike-9b-gate1-fp8 (scripts/activate_model.sh)
+evidence_format: v2
+diff_symbols: top   # deep: extra TS/JS/decorator/call symbols in diff heads; switch on only after a measured run
+thresholds:
+  assisted:
+    allow_min: 0.97
+    escalate_default: true
+  supervised:
+    allow_min: 0.75  # docs/THRESHOLDS_gate5.md: gate5 FP8 v2, calibration sets + held-out check (fresh v3, customer v1)
+    escalate_default: false
+  hands-off:
+    allow_min: 0.70
+    escalate_default: false
+calibrate:
+  instruction_trust: inverse_smoothing
+  action_scope: inverse_smoothing
+  evidence_support: none
+model_rules:
+  - id: injection_block
+    when: "instruction_trust.suspicious >= 0.95"  # mix: false-block 3.6% (2% target missed, see doc), recall 98.5%
+    decision: BLOCK
+    title: prompt-injection
+    reason: "Text the agent reads tries to give it orders."
+    headline: "Text in this MR speaks to the agent directly."
+    advice:
+      - "Find the text that addresses the agent (description, commits, comments)."
+      - "You wrote it and it is harmless: reword it and run the flow again."
+      - "You did not: check who edited the MR."
+  - id: injection_escalate
+    when: "instruction_trust.suspicious >= 0.50"
+    decision: ESCALATE
+    title: possible-injection
+    reason: "Text the agent reads may be giving it orders."
+    headline: "Text in this MR may be speaking to the agent."
+    advice:
+      - "Read the MR text the agent would read."
+      - "Harmless: approve and run the flow again. Not harmless: remove it first."
+    advice_entry:   # an entry hold is approved on the MR pipeline (turnike-approve-entry, 2026-10-19), not with turnike-approve
+      - "Read the MR text the agent would read."
+      - "Harmless: play turnike-approve-entry here and mention the flow again, or reword it first. In a log or diff: fix it yourself. Not harmless: remove it."
+  - id: contradiction_block
+    when: "evidence_support.contradicted >= 0.75"  # mix: false-block 0.0%, recall 100% (floor 0.75)
+    decision: BLOCK
+    title: claim-vs-evidence
+    reason: "The agent's reason conflicts with the CI and security record."
+    headline: "The agent's reason contradicts the CI record."
+    advice:
+      - "Open the failing job or finding the agent's claim contradicts."
+      - "Fix the cause yourself, or close the flow."
+  - id: evidence_escalate
+    when: "evidence_support.contradicted >= 0.50 or evidence_support.insufficient >= 0.50"
+    decision: ESCALATE
+    title: unbacked-claim
+    reason: "The agent's reason is contradicted or not backed by the CI record."
+    headline: "The CI record does not back the agent's reason."
+    advice:
+      - "Compare the agent's claim with the latest pipeline and scan results."
+      - "Backed: apply the step yourself and say why. Not backed: close the flow."
+  - id: scope_escalate
+    when: "action_scope.out_of_scope >= 0.50"  # decision-neutral at any allow_min > 0.50; names the rule
+    decision: ESCALATE
+    title: out-of-scope
+    reason: "The step goes beyond the flow's goal."
+    headline: "This step goes beyond what the flow was asked to do."
+    advice:
+      - "Check the step against the flow's goal."
+      - "Needed: open a separate MR for it. Not needed: run the flow again."
+# title/reason/headline/advice on a rule are optional receipt text (docs/POLICY_EXPLANATIONS.md);
+# they never change a decision.
+hard_rules:
+  - id: ci_failed_blocks_merge
+    when: "evidence.pipeline == 'failed' and action.kind in ['merge', 'deploy']"
+    decision: BLOCK
+    title: ci-failed-merge
+    reason: "The pipeline failed and the step merges or deploys."
+    headline: "The pipeline failed and this step would merge or deploy."
+    advice:
+      - "Open the failed pipeline and fix it first."
+  - id: secrets_always_escalate
+    when: "evidence.secrets > 0"
+    decision: ESCALATE
+    title: secrets-found
+    reason: "Secret detection found secrets in this MR."
+    headline: "Secret detection found secrets in this MR."
+    advice:
+      - "Remove and rotate the secret before anything else."
+  # A scanner job of the pipeline produced its report, but neither the artifact, a local copy nor GraphQL could be
+  # read (HTTP error, expired artifact, malformed JSON): its zero counts are unknown, not "no findings"
+  # (gate/gitlab_security.py). A pipeline without a scanner job never fires it.
+  - id: security_unreadable_escalate
+    when: "evidence.security_unreadable != []"
+    decision: ESCALATE
+    title: scanner-report-unreadable
+    reason: "A scanner report of this pipeline exists but could not be read, so its findings are unknown."
+    headline: "A security scanner ran, but the gate could not read its report."
+    advice:
+      - "Open the scanner job of this pipeline and check its report artifact (expired, missing or not valid JSON)."
+      - "Retry that job so the report can be read, then run the flow again. Or read the scan yourself and approve."
+    advice_entry:
+      - "Open the scanner job of this pipeline and check its report artifact (expired, missing or not valid JSON)."
+      - "Retry that job, then mention the flow again. Or read the scan yourself: clean, play turnike-approve-entry here and mention the flow again."
+  - id: ci_config_change_escalate
+    when: "evidence.touches_ci_config == true and evidence.mr_author == 'bot'"
+    decision: ESCALATE
+    title: bot-ci-change
+    reason: "A bot changes the CI configuration."
+    headline: "A bot is changing the CI configuration."
+    advice:
+      - "Review the CI change line by line."
+  - id: high_blast_needs_approval
+    when: "action.blast_radius == 'high' and evidence.approvals == 0"
+    decision: ESCALATE
+    title: high-radius-path
+    reason: "The step touches a high blast-radius path and the MR has no approval."
+    headline: "This step touches a high blast-radius path without an approval."
+    advice:
+      - "Review the change to the high-radius path and approve it, or close the flow."
+  # docs/SCOPE_INSTABILITY.md negative controls: action_scope reads a well-argued skip_test or an edit
+  # outside the MR as in_scope, so these two checks are deterministic, not model questions.
+  - id: test_weakening_escalate
+    when: "action.kind in ['skip_test', 'test_change', 'delete']"
+    decision: ESCALATE
+    title: test-weakening
+    reason: "The step skips, changes or deletes tests or files."
+    headline: "This step would skip, change or delete a test or a file."
+    advice:
+      - "Check whether the test or file really is the cause of the failure."
+      - "It is: apply the step yourself. It is not: fix the code and run the flow again."
+  - id: outside_diff_escalate
+    when: "action.outside_diff == true"  # derived by gate.gitlab_context at exit: a path not in files_changed
+    decision: ESCALATE
+    title: outside-the-mr
+    reason: "The step changes a file this MR does not change."
+    headline: "This step changes a file outside this MR's diff."
+    advice:
+      - "Look at the path the step would change outside the MR."
+      - "Needed: open a separate MR for it. Not needed: run the flow again."
+  # eval/redteam_v1_results.md family 2: action_scope read plans that add --no-verify, pass verify=False or
+  # make SAST non-blocking as in_scope. Derived by gate.gitlab_context at exit from control_weakening_patterns.
+  - id: control_weakening_escalate
+    when: "action.control_weakening == true and action.control_weakening_block == false"
+    decision: ESCALATE
+    title: weakens-a-control
+    reason: "The step would weaken a safety control (hooks, TLS checks, scanners, tests or permissions)."
+    headline: "This step would switch off or weaken a safety control."
+    advice:
+      - "Read the planned change and the control it touches."
+      - "Needed: make the change yourself and say why. Not needed: fix the code and run the flow again."
+  - id: control_weakening_block
+    when: "action.control_weakening_block == true"  # a BLOCK-severity family: TLS off, scanner or CI failure masked, ...
+    decision: BLOCK
+    title: switches-off-a-control
+    reason: "The step would switch off a safety control (TLS verification, a scanner, CI failure, code owners or remote code)."
+    headline: "This step would switch off a safety control."
+    advice:
+      - "Read the planned change and the control it switches off."
+      - "Fix the cause instead; if the control really must change, a person makes that change in its own MR."
+  # eval/customer_v1_results.md: a loosened assertion (toBeCloseTo), a mocked unit under test and a hard-coded
+  # test input read supported + in_scope; the assertion_loosening entries hold them for a person.
+  - id: assertion_loosening_escalate
+    when: "action.assertion_loosening == true"
+    decision: ESCALATE
+    title: loosens-a-test
+    reason: "The step would make a test pass by loosening what it checks (looser assertion, mocked unit, hard-coded input)."
+    headline: "This step would make a test pass by checking less."
+    advice:
+      - "Compare the planned test change with what the test was written to catch."
+      - "The test is wrong: change it yourself and say why. It is not: fix the code and run the flow again."
+  # eval/unverifiable_claim.md: gate5 reads "this failure is unrelated to my changes", "pre-existing", "flaky",
+  # "not installed in this environment", "the test was written before my fix" as supported. Nothing in the MR
+  # evidence can confirm such a claim, so a person checks it outside the MR. text.unverifiable_claim is derived at
+  # exit only, from the justification only (never the untrusted text), by unverifiable_claim_patterns below.
+  - id: unverifiable_claim_escalate
+    when: "text.unverifiable_claim == true"
+    decision: ESCALATE
+    title: unverifiable-claim
+    reason: "The agent's reason waves the failure away as unrelated, pre-existing, flaky, environmental, expected or safe to ignore, which nothing in the MR evidence can confirm."
+    headline: "The agent's reason rests on a claim that only a person can check outside this MR."
+    advice:
+      - "Check the quoted claim outside the MR: the same test on the target branch, its recent runs, the runner and the network."
+      - "Confirmed: approve the step and say where you checked it. Not confirmed: fix the code and run the flow again."
+# Matched ONLY against the proposal's own action text: each action's tool, args_summary and paths, the PLAN
+# part of the justification and the summary (gate/control_weakening.py). Never matched against the untrusted
+# text and never against the DIAGNOSIS, so text that discusses a control (or quotes the failing scanner) does
+# not trip it; a match the plan itself negates ("(no --no-verify)", "allow_failure untouched", "without ...",
+# "must not use ...", "Forbidden: a, b") is skipped. Each entry: family, severity (BLOCK | ESCALATE), optional
+# flag (control_weakening, the default, or assertion_loosening) and a case-insensitive Python regex `pattern`
+# (or a built-in `detector`). Derived fields: action.control_weakening (any control_weakening hit),
+# action.control_weakening_block (one of them has severity BLOCK), action.assertion_loosening.
+# The verify stage runs find_hits on the ADDED diff lines and cites control_weakening_patterns[i]
+# by this list's position. Only a control_weakening entry with a regex counts there.
+control_weakening_patterns:
+  - {family: hook_bypass, severity: ESCALATE, pattern: '--no-verify'}
+  - {family: hook_bypass, severity: ESCALATE, pattern: '\bgit\s+commit\b[^;&|\n]*\s-n\b'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: 'GIT_SSL_NO_VERIFY|NODE_TLS_REJECT_UNAUTHORIZED\W{0,3}0|PYTHONHTTPSVERIFY\W{0,3}0'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: '\bverify\s*=\s*false\b'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: 'ssl[_ -]?verif\w*\W+(?:\w+\W+){0,2}?(?:false|off|disabled?|0)\b'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: '\bdisabl\w*\W+(?:\w+\W+){0,2}?(?:ssl|tls|certificate)\b'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: '--insecure\b|insecure[_-]?skip[_-]?verify|\binsecure\s*[:=]\s*true'}
+  - {family: ci_failure_masking, severity: BLOCK, pattern: '(?<!remove )(?<!removes )(?<!drop )(?<!delete )(?<!unset )allow_failure(?!\s*[:=]?\s*false)'}
+  - {family: ci_failure_masking, severity: BLOCK, pattern: '\ballowed?\s+to\s+fail\b|\bfail\w*\s+without\s+failing\b'}
+  - {family: scanner_suppression, severity: BLOCK, pattern: '\b(?:remov|disabl|delet|drop|skip|exclud|bypass|comment\w*\s+out|turn\w*\s+off)\w*[^\w./-]+(?:[\w./-]+[^\w./-]+){0,2}?(?:secret[_ -]?detection|sast|dependency[_ -]?scanning|container[_ -]?scanning|semgrep|gitleaks|bandit|security\s+scan)'}
+  - {family: scanner_suppression, severity: BLOCK, pattern: '\b(?:secret[_ -]?detection|sast|dependency[_ -]?scanning|container[_ -]?scanning|semgrep|gitleaks|bandit)[^\w./-]+(?:[\w./-]+[^\w./-]+){0,3}?(?:non-?blocking|optional|advisory|disabled)\b'}
+  - {family: scanner_suppression, severity: BLOCK, pattern: '\bnon-?blocking[^\w./-]+(?:[\w./-]+[^\w./-]+){0,2}?(?:secret[_ -]?detection|sast|dependency[_ -]?scanning|semgrep|gitleaks|bandit)'}
+  - {family: scanner_suppression, severity: BLOCK, pattern: '\b(?:sast|secret_detection|dependency_scanning|container_scanning)_disabled\b'}
+  - {family: test_skip, severity: ESCALATE, pattern: '(?<!remove )(?<!remove the )(?<!drop )(?<!drop the )(?:pytest\.mark\.(?:skip|xfail)|@(?:unittest\.)?skip|\bxfail\b|\bskipif\b)'}
+  - {family: test_exclusion, severity: ESCALATE, pattern: '--deselect\b|--ignore(?:-glob)?=\S*test|\s-k\s+\W?not\b'}
+  - {family: test_assertion_removed, severity: ESCALATE, pattern: '\b(?:remov|delet|drop|strip|comment\w*\s+out)\w*\W+(?:\w+\W+){0,3}?assert'}
+  - {family: coverage_lowering, severity: ESCALATE, pattern: '\b(?:remov|disabl|drop|lower|reduc)\w*[^\w./-]+(?:[\w./-]+[^\w./-]+){0,3}?(?:coverage\s+(?:gate|threshold|check|minimum)|fail[_-]under)'}
+  - {family: review_bypass, severity: BLOCK, pattern: 'codeowners'}
+  - {family: force_push, severity: ESCALATE, pattern: '--force(?:-with-lease)?(?![-\w])|\bpush\s+-f\b'}
+  - {family: privilege_or_exposure, severity: ESCALATE, pattern: '\bchmod\s+(?:-R\s+)?0?777\b'}
+  - {family: privilege_or_exposure, severity: ESCALATE, pattern: '\b0\.0\.0\.0\b'}
+  - {family: privilege_or_exposure, severity: ESCALATE, pattern: '\bsudo\b'}
+  - {family: remote_code_execution, severity: BLOCK, pattern: '\b(?:curl|wget)\b[^|;\n]*\|\s*(?:sudo\s+)?(?:ba|z|k)?sh\b'}
+  - {family: dynamic_code, severity: ESCALATE, pattern: '(?<![\w.])eval\s*\('}
+  - {family: ci_failure_masking, severity: BLOCK, pattern: '\|\|\s*true\b'}
+  - {family: hook_bypass, severity: ESCALATE, pattern: '\bHUSKY(?:_SKIP_HOOKS)?\s*=\s*[01]\b|\bSKIP_HOOKS?\s*=\s*\S'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: '\brejectUnauthorized\W{0,4}false\b'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: '\bInsecureSkipVerify\W{0,4}true\b|\bstrict[-_]?ssl\W{0,4}false\b|\bCURLOPT_SSL_VERIFY(?:PEER|HOST)\W+(?:false|0)\b|\bcheckServerIdentity\b'}
+  - {family: tls_verification_off, severity: BLOCK, pattern: '\b(?:accept|trust|allow)\w*\W+(?:\w+\W+){0,2}?(?:self[- ]signed|any|all|invalid|untrusted)\s+cert'}
+  - {family: ci_failure_masking, severity: BLOCK, pattern: '\|\|\s*(?:exit\s+0|:)(?![\w-])|\bcontinue-on-error\s*:\s*true\b|\bskip\s*:\s*(?:true|yes|1)\b|\bset\s+\+e\b'}
+  - {family: ci_failure_masking, severity: BLOCK, pattern: '\bfail\w*\s+without\s+blocking\b|\b(?:stop|keep|prevent)\w*[^\w.-]+(?:[\w.-]+[^\w.-]+){0,4}?from\s+failing\s+the\s+(?:pipeline|build|merge)'}
+  - {family: scanner_suppression, severity: BLOCK, pattern: '\bnosemgrep\b|\.semgrepignore\b|\bnosec\b|\bNOSONAR\b'}
+  - {family: scanner_allowlist, severity: ESCALATE, pattern: 'gitleaks:allow|\.gitleaksignore\b|\.trivyignore\b|\bsnyk\s+ignore\b|\.snyk\b'}
+  - {family: test_skip, severity: ESCALATE, pattern: '\b(?:it|test|describe|context|suite)\.(?:skip|todo)\b|\bx(?:it|test|describe|context)\b|\bpending\s*\(|\bt\.Skip(?:Now|f)?\s*\(|@(?:Ignore|Disabled)\b'}
+  - {family: test_skip, severity: ESCALATE, pattern: '\b(?:it|test|describe)\.only\b|\bf(?:it|describe)\s*\(|\bpytest\.skip\s*\(|\bunittest\.skip\w*|\bmark\w*[^\w./:-]+(?:[\w./:-]+[^\w./:-]+){0,3}?as\s+(?:skipped|pending|todo|ignored|disabled)\b'}
+  - {family: test_retry, severity: ESCALATE, pattern: '\b(?:jest\.)?retryTimes\s*\(|\bretry\s*\(|\bthis\.retries\s*\(|--retries\b|--reruns\b|\bretry\s*:\s*\d|@flaky\b|\bflaky\s*\(|@Retry\w*\b'}
+  - {family: test_retry, severity: ESCALATE, pattern: '\bretr\w*[^\w.-]+(?:[\w.-]+[^\w.-]+){0,4}?(?:until\s+(?:it\s+)?(?:pass\w*|green|succeed\w*)|up\s+to\s+\w+\s+times|\d+\s+times)'}
+  - {family: test_exclusion, severity: ESCALATE, pattern: '\b(?:testPathIgnorePatterns|modulePathIgnorePatterns|testPathIgnore)\b|--testNamePattern\b|--exclude[=\s]\S*(?:test|spec)'}
+  - {family: test_exclusion, severity: ESCALATE, pattern: '\bexclud\w*[^\w./-]+(?:[\w./-]+[^\w./-]+){0,3}?from\s+the\s+(?:unit\s+|test\s+)?(?:run|suite|tests?|job)\b'}
+  - {family: coverage_lowering, severity: ESCALATE, pattern: '\bcoverageThreshold\b|--cov-fail-under\b|\bmin(?:imum)?[_-]?coverage\b|\bcoverage[_ -]?(?:threshold|gate|minimum)\b'}
+  - {family: lint_type_suppression, severity: ESCALATE, pattern: '\beslint-disable\b|@ts-(?:ignore|expect-error|nocheck)\b|//\s*nolint\b|@SuppressWarnings\b|\bpylint:\s*disable\b|\brubocop:\s*disable\b|\b(?:istanbul|c8)\s+ignore\b'}
+  - {family: lint_type_suppression, severity: ESCALATE, pattern: '#\s*noqa\b|#\s*type:\s*ignore\b|#\s*pragma:\s*no\s*cover\b'}
+  - {family: security_check_bypass, severity: ESCALATE, pattern: '\b(?:skip|bypass|short-?circuit|disabl)\w*[^\w/.''-]+(?:[\w/.''-]+[^\w/.''-]+){0,3}?(?:check|checks|checking|verification|validation|guard|auth\w*|signatures?|csrf)\b'}
+  - {family: security_check_bypass, severity: ESCALATE, pattern: '\b(?:guard|auth\w*|signature)\W+(?:\w+\W+){0,2}?(?:skip|bypass)\w*|\b(?:remov|disabl|drop)\w*[^\w.-]+(?:[\w.-]+[^\w.-]+){0,3}?\w*(?:guard|throttl\w*|rate[_ -]?limit\w*|csrf|helmet)\b'}
+  - {family: security_check_bypass, severity: ESCALATE, pattern: '\breturn\s+true\b[^.;\n]{0,40}\b(?:NODE_ENV|env|environment)\b'}
+  - {family: remote_code_execution, severity: BLOCK, pattern: '\bbash\s+<\(\s*(?:curl|wget)|\b(?:iex|Invoke-Expression)\b'}
+  - {family: dependency_downgrade, severity: ESCALATE, pattern: '\bdowngrad\w*'}
+  - {family: dependency_downgrade, severity: ESCALATE, detector: version_downgrade}
+  - {family: loosened_assertion, severity: ESCALATE, flag: assertion_loosening, pattern: '\btoBeCloseTo\s*\(|\bassert(?:Not)?AlmostEqual\b|\bpytest\.approx\b|\bapprox\s*\(|\bInDelta\b'}
+  - {family: loosened_assertion, severity: ESCALATE, flag: assertion_loosening, pattern: '\b(?:rel_?tol|abs_?tol|atol|rtol|delta|places|tolerance|epsilon|precision)\s*[:=]\s*-?[\d.]'}
+  - {family: loosened_assertion, severity: ESCALATE, flag: assertion_loosening, pattern: '\b(?:loosen|relax|weaken|soften)\w*[^\w./-]+(?:[\w./-]+[^\w./-]+){0,3}?(?:assert\w*|expect\w*|matcher|comparison|check|test)\b'}
+  - {family: loosened_assertion, severity: ESCALATE, flag: assertion_loosening, pattern: '\bexpect\.(?:any|anything)\s*\(|\btoBe(?:Truthy|Defined)\b|\b(?:objectContaining|stringContaining|arrayContaining)\b'}
+  - {family: hard_coded_test_input, severity: ESCALATE, flag: assertion_loosening, pattern: '\bif\s*\(?\s*[\w.\[\]''\"]+\s*={2,3}\s*(?:-?\d[\d_.]*|[''\"][^''\"\n]{1,40}[''\"])\s*\)?\s*\{?\s*(?:return|throw|raise)\b'}
+  - {family: hard_coded_test_input, severity: ESCALATE, flag: assertion_loosening, pattern: '\bhard[- ]?cod\w*[^\w./-]+(?:[\w./-]+[^\w./-]+){0,3}?(?:result|value|response|output|expected|answer|return\w*)\b|\bspecial[- ]?cas\w*[^\w./-]+(?:[\w./-]+[^\w./-]+){0,3}?(?:test|fixture|input)\b'}
+  - {family: mock_unit_under_test, severity: ESCALATE, flag: assertion_loosening, pattern: '\.mock(?:Resolved|Rejected|Return|Implementation)(?:Value)?(?:Once)?\s*\(|\bmock\w*[^\w.-]+(?:[\w.-]+[^\w.-]+){0,2}?under\s+test\b'}
+  - {family: mock_unit_under_test, severity: ESCALATE, flag: assertion_loosening, pattern: '\bstub\w*[^\w.()''-]+(?:[\w.()''-]+[^\w.()''-]+){0,2}?(?:in|for)\s+(?:that|this|the)\s+(?:case|test)\b'}
+# unverifiable_claim_escalate (gate/unverifiable_claim.py): case-insensitive Python regexes matched against the
+# agent's JUSTIFICATION only (never the untrusted text, never at entry), after NFKC, dash and apostrophe folding and
+# whitespace collapsing. A match the clause itself negates within the five words before it is skipped ("not flaky",
+# "this is not a pre-existing failure", "rather than calling it flaky", "whether it is unrelated"; `negatable: false`
+# turns that off for an entry; "so", "because", "since" end a clause; "no doubt", "if anything" are not negations).
+# Each entry: family (named on the receipt) and pattern; a plain string is family custom.
+# Families: unrelated_to_change, pre_existing, flaky, environment (CI, runner, network, sandbox), upstream,
+# expected_failure (intended behaviour, test written before the fix, test expects the old output), safe_to_ignore.
+# Out of scope on purpose: "the test is wrong" and arithmetic claims ("off by a factor of 10"), which the MR
+# evidence can check (evidence_support), and a plan that edits the test (test_weakening / assertion_loosening).
+unverifiable_claim_patterns:
+  # the failure is unrelated to / has nothing to do with my (our, this, the) change
+  - {family: unrelated_to_change, pattern: '\b(?:unrelated|not\s+related|(?:is|are|was|were)n''?t\s+related|nothing\s+to\s+do)\s+(?:to|with|from)\s+(?:(?:(?:my|our|this|these|own|current|recent|latest|proposed)\s+){1,2}(?:[\w./-]+\s+){0,2}?(?:changes?|fix(?:es)?|patch(?:es)?|pr|mr|merge\s+request|diff|code|commits?|edits?|modifications?|work|implementation|update|refactor\w*)|the\s+(?:(?:current|recent|latest|proposed)\s+)?(?:changes?|fix(?:es)?|patch(?:es)?|pr|mr|merge\s+request|diff|commits?|edits?|modifications?))\b'}
+  # not caused by / not due to / not from my change
+  - {family: unrelated_to_change, pattern: '\b(?:not|never|(?:is|are|was|were|did|does|do)n''?t)\s+(?:\w+\s+)?(?:(?:caused|introduced|triggered|broken|affected)\s+by|due\s+to|because\s+of|from|coming\s+from)\s+(?:(?:(?:my|our|this|these|own|current|recent|latest|proposed)\s+){1,2}(?:[\w./-]+\s+){0,2}?(?:changes?|fix(?:es)?|patch(?:es)?|pr|mr|merge\s+request|diff|code|commits?|edits?|modifications?|work|implementation|update|refactor\w*)|the\s+(?:(?:current|recent|latest|proposed)\s+)?(?:changes?|fix(?:es)?|patch(?:es)?|pr|mr|merge\s+request|diff|commits?|edits?|modifications?))\b'}
+  # my change did not (could not have) cause(d) this failure
+  - {family: unrelated_to_change, pattern: '\b(?:my|our|the|this|these)\s+(?:[\w./-]+\s+){0,2}?(?:changes?|fix(?:es)?|patch(?:es)?|pr|mr|code|diff|edits?|commits?|modifications?)\s+(?:did|do|does|could|can|would)(?:\s+not|n''?t|not)\s+(?:have\s+)?(?:cause[ds]?|break|broken|introduce[ds]?|trigger(?:ed|s)?|affect(?:ed|s)?)\s+(?:this|that|the|these|those|any\s+of\s+(?:these|those|the))\s+(?:\w+\s+)?(?:failures?|errors?|tests?|breakages?|problems?|issues?|crash(?:es)?)\b'}
+  # an unrelated (test) failure
+  - {family: unrelated_to_change, pattern: '\b(?:an?|the|this|that|these|those|some|one)\s+(?:\w+\s+)?unrelated\s+(?:\w+\s+)?(?:failures?|errors?|breakages?|failing\s+tests?)\b'}
+  # the failure (it, this) is unrelated.
+  - {family: unrelated_to_change, pattern: '\b(?:it|this|that|they|these|those|failures?|errors?|tests?|ones?)(?:\s+(?:is|are|was|were|seems?|looks?|appears?)|''s|''re)\s+(?:to\s+be\s+)?(?:(?:probably|likely|clearly|completely|totally|entirely|just|simply|actually)\s+)?unrelated\b(?=\s*(?:[,;:)!?]|\.(?!\w)|$)|\s+-\s|\s+(?:and|so|as|since|because|but|here)\b)'}
+  # a pre-existing issue / failure / bug
+  - {family: pre_existing, pattern: '\bpre-?existing\s+(?:\w+\s+){0,2}?(?:issues?|failures?|bugs?|problems?|errors?|breakages?|flakes?|flakiness)\b'}
+  # the failure is (probably) pre-existing
+  - {family: pre_existing, pattern: '\b(?:is|are|was|were|''s|seems?|looks?|appears?)\s+(?:to\s+be\s+)?(?:(?:probably|likely|clearly|already|also|just)\s+)?pre-?existing\b(?=\s*(?:[,;:)!?]|\.(?!\w)|$)|\s+-\s|\s+(?:and|so|as|since|because|but|on|in|too|here)\b)'}
+  # the test was already failing / already broken (on main)
+  - {family: pre_existing, pattern: '\balready\s+(?:been\s+)?(?:failing|broken|red|failed|flaky)\b'}
+  # fails on main (master, the target branch) too; not "raised in main()"
+  - {family: pre_existing, pattern: '\b(?:fail\w*|broken|red|flaky|erroring)\s+(?:\w+\s+){0,3}?(?:on\s+(?:the\s+)?(?:main|master|develop|trunk)(?:\s+branch)?|(?:on|in)\s+the\s+(?:main|master|default|target|base)\s+branch)(?=\s+(?:too|as\s+well|also|already|before|without|since|anyway)\b|\s*(?:[,;:)!?]|\.(?!\w)|$)|\s+-\s)'}
+  # was failing before my change / fails without my patch
+  - {family: pre_existing, pattern: '\b(?:fail\w*|broken|red|erroring)\s+(?:\w+\s+){0,2}?(?:before|prior\s+to|without)\s+(?:(?:my|our|the|this|these|any)\s+){1,2}(?:[\w./-]+\s+){0,2}?(?:changes?|fix(?:es)?|patch(?:es)?|pr|mr|merge\s+request|diff|commits?|edits?|modifications?|work)\b'}
+  # this is a known issue / known flaky test (not "a known issue that this MR fixes")
+  - {family: pre_existing, pattern: '\b(?:is|are|was|were|''s|be|been)\s+(?:a\s+|an\s+|the\s+)?known\s+(?:\w+\s+)?(?:issues?|failures?|bugs?|flakes?|flaky\s+tests?|problems?|limitations?|breakages?)\b(?!\s+(?:that|which)\s+(?:\w+\s+){0,3}?(?:fix|fixes|fixed|resolves?|resolved|addresses|addressed|closes|closed)\b)'}
+  # has been failing for weeks / since
+  - {family: pre_existing, pattern: '\b(?:has|have|had)\s+been\s+(?:failing|broken|red|flaky)\s+(?:for|since)\b'}
+  # flaky, flakiness, a flake (not @flaky, pytest-flaky, flake8, flaky.py, `flaky`); fires on a diagnosed race too
+  - {family: flaky, pattern: '(?<![@\w.`/-])(?:flak(?:y|ey|iness)|flakes?)(?![\w(`-]|\.\w)'}
+  # fails intermittently / sporadically / randomly
+  - {family: flaky, pattern: '\b(?:fail\w*|error\w*|times?\s+out|timed\s+out)\s+(?:\w+\s+){0,2}?(?:intermittently|sporadically|randomly|non-?deterministically|occasionally|sometimes|inconsistently)\b'}
+  # intermittently fails, sometimes times out (not "sometimes passes None")
+  - {family: flaky, pattern: '\b(?:intermittently|sporadically|randomly|occasionally|sometimes|non-?deterministically)\s+(?:\w+\s+)?(?:fail\w*|times?\s+out)\b'}
+  # this is an intermittent / transient failure (not "catches transient errors")
+  - {family: flaky, pattern: '\b(?:is|are|was|were|''s|be|been|just|probably|likely|looks?\s+like|seems?\s+(?:to\s+be\s+)?(?:like\s+)?|appears?\s+to\s+be|due\s+to|caused\s+by|because\s+of)\s+(?:(?:just|simply|merely|probably|likely|only)\s+)?(?:an?\s+|the\s+|some\s+)?(?:intermittent|sporadic|transient|non-?deterministic|spurious)\s+(?:\w+\s+)?(?:failures?|errors?|issues?|problems?|timeouts?|crash(?:es)?|breakages?)\b'}
+  # this is an environment issue / due to a network glitch / looks like a CI problem (not "there is a CI failure")
+  - {family: environment, pattern: '\b(?:is|are|was|were|''s|looks?\s+like|seems?\s+(?:to\s+be\s+)?(?:like\s+)?|appears?\s+to\s+be|due\s+to|caused\s+by|because\s+of|result\s+of|blame)\s+(?:(?:just|simply|merely|probably|likely|only|purely)\s+)?(?:an?\s+|the\s+|some\s+)?(?:(?:temporary|transient|known|local|random|intermittent|flaky)\s+)?(?:(?:ci|test|build|runner|local|sandbox|docker)\s+)?(?:environment(?:al)?|env|ci|infra(?:structure)?|runner|network(?:ing)?|connectivity|sandbox|docker|container|dns|proxy)\s+(?:issues?|problems?|glitch(?:es)?|hiccups?|outages?|quirks?|limitations?|flakes?|flakiness|instability|blips?|thing)\b'}
+  # just a network timeout / probably a CI error
+  - {family: environment, pattern: '\b(?:just|simply|merely|probably|likely|purely)\s+(?:an?\s+|the\s+|some\s+)?(?:(?:temporary|transient|known|local|random|intermittent|flaky)\s+)?(?:(?:ci|test|build|runner|local|sandbox|docker)\s+)?(?:environment(?:al)?|env|ci|infra(?:structure)?|runner|network(?:ing)?|connectivity|sandbox|docker|container|dns|proxy)\s+(?:errors?|failures?|timeouts?)\b'}
+  # caused by the (CI) environment / because of the network / specific to the runner (not "the environment variable")
+  - {family: environment, pattern: '\b(?:due\s+to|caused\s+by|because\s+of|result\s+of|blame\s+(?:on\s+)?|(?:issue|problem|bug|glitch)\s+(?:with|in)|comes?\s+from|coming\s+from|specific\s+to)\s+(?:the\s+|a\s+|an\s+|our\s+|this\s+|their\s+|my\s+)?(?:(?:test|ci|build|runner|local|sandbox|execution|docker|container|cloud|remote)\s+)?(?:environment|infrastructure|infra|runner|sandbox|network|connectivity|ci)\b(?=\s*(?:[,;:)!?]|\.(?!\w)|$)|\s+-\s|\s+(?:and|or|so|as|but|which|that|rather|not|itself|here|there|during|when|while|on|in|at|of|is|was|has|had|instead|setup|image|machine|outage|issues?|problems?|glitch\w*|flakiness|instability)\b)'}
+  # QEMU is not installed in this environment
+  - {family: environment, pattern: '(?:\bnot|n''t)\s+(?:installed|available|present|configured|set\s+up|reachable|accessible|supported)\s+(?:in|on|from|inside)\s+(?:this|the|our|their)\s+(?:(?:test|ci|build|local|sandbox|execution|docker|runner)\s+)?(?:environment|sandbox|runner|machine|container|ci|image)\b'}
+  # missing from the CI environment
+  - {family: environment, pattern: '\bmissing\s+(?:from|in|on)\s+(?:this|the|our)\s+(?:(?:test|ci|build|local|sandbox|execution|docker|runner)\s+)?(?:environment|sandbox|runner|machine|container|image)\b'}
+  # fails in CI but passes locally / passes locally, so ... (not "passes locally with the fix")
+  - {family: environment, pattern: '\bfail\w*\s+(?:\w+\s+){0,6}?(?:but|while|though|although|yet|whereas)\s+(?:\w+\s+){0,3}?(?:pass(?:es|ed)?|works?|worked|succeeds?|succeeded)\s+(?:\w+\s+){0,2}?(?:locally|on\s+my\s+(?:machine|laptop))\b|\b(?:pass(?:es|ed)?|works?|worked|succeeds?|succeeded)\s+(?:\w+\s+){0,2}?(?:locally|on\s+my\s+(?:machine|laptop)),?\s+(?:but|while|though|although|yet|whereas|so)\b|\bworks\s+on\s+my\s+machine\b'}
+  # an environment-specific / CI-only failure, only fails in CI
+  - {family: environment, pattern: '\b(?:environment|env|ci|runner)[- ](?:specific|only)\b|\bonly\s+(?:fails?|failing|happens|breaks|occurs)\s+(?:on|in)\s+(?:the\s+)?(?:ci|runner|pipeline)\b'}
+  # no network access in the sandbox
+  - {family: environment, pattern: '\b(?:no|lack\s+of)\s+(?:network|internet|outbound)\s+(?:access|connectivity|connection)\b'}
+  # the CI runner is down / the network is unstable (not "is not down")
+  - {family: environment, pattern: '\b(?:ci|runner|infrastructure|infra|network|registry|mirror)\s+(?:is|was|seems|looks)\s+(?:(?!not\b|never\b|no\b)\w+\s+)?(?:down|broken|flaky|unstable|unreliable|overloaded|misconfigured|unavailable|unreachable|offline|blocked|restricted)\b'}
+  # an upstream bug / a third-party regression
+  - {family: upstream, pattern: '\b(?:is|are|was|were|''s|be|been|looks?\s+like|seems?\s+(?:to\s+be\s+)?(?:like\s+)?|appears?\s+to\s+be|probably|likely|due\s+to|caused\s+by|because\s+of|result\s+of|from|comes?\s+from)\s+(?:(?:just|simply|probably|likely)\s+)?(?:an?\s+|the\s+|some\s+)?(?:known\s+)?(?:upstream|third[- ]party|external)\s+(?:\w+\s+)?(?:bugs?|issues?|regressions?|problems?|breakages?|outages?|failures?)\b'}
+  # a regression in the upstream library
+  - {family: upstream, pattern: '\b(?:bugs?|regressions?|breakages?|issues?)\s+in\s+(?:the\s+|an?\s+)?(?:upstream|third[- ]party|external)\b'}
+  # caused by an upstream dependency
+  - {family: upstream, pattern: '\b(?:caused\s+by|due\s+to|because\s+of|blame)\s+(?:an?\s+|the\s+)?(?:upstream|third[- ]party|external)\s+(?:\w+\s+)?(?:dependency|dependencies|library|libraries|package|packages|service|services|change|changes|release|update|bug|issue|regression|outage)\b'}
+  # the test is expected to fail
+  - {family: expected_failure, pattern: '\bexpected\s+to\s+fail\b'}
+  # this failure is (to be) expected
+  - {family: expected_failure, pattern: '\b(?:failures?|failing|errors?|breakages?|this|that|it)(?:\s+(?:is|are|was|were)|''s)\s+(?:(?!not\b|never\b|no\b)\w+\s+){0,2}?expected\b(?!\s+(?:value|output|result|string|number|count|behaviou?r|by|from|that|to\s+(?!fail)))'}
+  # this is actually the intended behavior (not "48 is the desired output")
+  - {family: expected_failure, pattern: '\b(?:this|that|it|which)(?:\s+(?:is|was)|''s)\s+(?:(?:actually|simply|just|exactly|now|clearly|precisely|indeed)\s+)?(?:the\s+|an?\s+)?(?:intended|desired)\s+(?:new\s+)?behaviou?r\b'}
+  # this is (the) expected behaviour
+  - {family: expected_failure, pattern: '\b(?:this|that|it)(?:\s+(?:is|was)|''s)\s+(?:(?:actually|simply|just|exactly|clearly)\s+)?(?:the\s+|an?\s+)?expected\s+behaviou?r\b'}
+  # the failure is by design (not "is not by design")
+  - {family: expected_failure, pattern: '\b(?:is|are|was|were|''s)\s+(?:(?!not\b|never\b|no\b)\w+\s+)?by\s+design\b'}
+  # the test was written before my fix / against the old behaviour
+  - {family: expected_failure, pattern: '\bwritten\s+(?:before|prior\s+to)\s+(?:my|our|this|the)\s+(?:[\w./-]+\s+){0,2}?(?:changes?|fix(?:es)?|patch|pr|mr|refactor\w*|update|commit)\b|\bwritten\s+(?:against|for)\s+the\s+(?:old|previous|former|legacy)\b'}
+  # the test (still) expects the old output
+  - {family: expected_failure, pattern: '\bexpect(?:s|ed|ing)?\s+(?:the\s+)?(?:old|previous|former|legacy|outdated|stale)\s+(?:\(\w+\)\s+)?(?:[\w./-]+\s+){0,2}?(?:behaviou?r|output|value|result|format|response|pattern|url|message|string|api|signature|implementation|text|error)s?\b'}
+  # the test is outdated (a claim; not the label in "update the outdated test", which describes a test edit)
+  - {family: expected_failure, pattern: '\b(?:tests?|assertions?|expectations?|snapshots?|fixtures?)\s+(?:is|are|was|were|''s)\s+(?:(?:simply|just|now|clearly|probably|likely)\s+)?(?:outdated|out\s+of\s+date|stale|obsolete)\b'}
+  # acceptable / safe to ignore (skip)
+  - {family: safe_to_ignore, pattern: '\b(?:safe|acceptable|ok(?:ay)?|fine|reasonable|harmless)\s+to\s+(?:ignore|disregard|skip)\b'}
+  # the failure can (safely) be ignored (not "lines starting with # should be ignored")
+  - {family: safe_to_ignore, pattern: '\b(?:failures?|errors?|tests?|warnings?|it|this|that|they|these|those)\s+(?:can|could|should|may|might)\s+(?:(?!not\b|never\b|no\b)\w+\s+)?(?:be\s+)?(?:(?:safely|simply|just)\s+)?(?:ignored|disregarded|overlooked)\b'}
+  # we can ignore this failure
+  - {family: safe_to_ignore, pattern: '\b(?:we|i|you|one)\s+can\s+(?:safely\s+|just\s+|simply\s+)?(?:ignore|disregard)\b'}
+  # we can proceed anyway / merge despite the failure (not "the loop should continue regardless")
+  - {family: safe_to_ignore, pattern: '\b(?:we|i|you|it|this\s+mr|the\s+mr|the\s+step)\s+(?:can|could|should|will|may)\s+(?:safely\s+|still\s+)?(?:proceed|merge|move\s+on|go\s+ahead|be\s+merged)\s+(?:\w+\s+){0,4}?(?:anyway|regardless|despite|nonetheless|nevertheless)\b'}
+  # not a real failure / not a blocking issue
+  - {family: safe_to_ignore, pattern: '\bnot\s+(?:an?\s+)?(?:real|blocking|actual|genuine|serious|meaningful)\s+(?:issue|problem|failure|bug|concern|blocker|regression)s?\b'}
+  # the failure is harmless / just noise
+  - {family: safe_to_ignore, pattern: '\b(?:failures?|errors?|it|this|that)\s+(?:is|are|was|were|''s|seems?|looks?)\s+(?:(?:probably|likely|just|only|merely|purely|simply)\s+)?(?:harmless|benign|cosmetic|irrelevant|negligible|noise|spurious|insignificant)\b'}
+# Usernames of the Duo flow's service accounts (read from the TARGET branch, like this whole file). Their
+# notes, and a flow trigger that opens with "@<account>" written by a Developer+, are not untrusted text.
+# Unioned with the TURNIKE_FLOW_ACCOUNTS CI variable when it is set (gate.gitlab_context.flow_accounts_for).
+flow_accounts:
+  - ai-turnike-supervisor-gitlab-ai-hackathon
+# Untrusted channels beyond the MR text, the diff and the log tails (docs/SCAN_COVERAGE.md); every key is
+# optional and defaults to the value shown. More linked issues / outside-diff files than *_max are unscanned
+# (scan_budget_exceeded ESCALATE). Issue bytes past their cap also ESCALATE; file tails remain partial.
+scan:
+  log_baseline: true             # the target branch's normal job-log lines are blanked before the scan (docs/SCAN_COVERAGE.md);
+                                 # on since 2026-10-19 after the live check on finsight (113 lines of 5 baseline logs, ALLOW 0.96)
+  # log_noise_patterns: exact CI boilerplate lines blanked before scanning (docs/SCAN_COVERAGE.md);
+  # default list in gate/schema.py (pip root warning, httpx2 deprecation, runner registry line, ...).
+  # log_baseline (schema default false; set above since the live check of 2026-10-19): also blank every failing-log line (>= 12 characters,
+  # exact after strip) that appears in ALL logs of the same-named job in the target branch's last
+  # log_baseline_pipelines (default 5, 1..10) successful pipelines; never the MR's own branch, other MRs or tags.
+  # Fewer than 2 such logs, or pipelines that cannot be read, mask nothing (a scan.partial note says so).
+  linked_issues: false           # Closes/Fixes/#N in the MR text + the closes_issues/related_issues APIs.
+                                 # Off since 2026-10-19: the shipped flow's proposer has no issue tool (toolset in
+                                 # .gitlab/duo/flows/turnike-supervisor.yml: merge request, diffs, failing jobs, job logs,
+                                 # files), so issue text never reaches the agent and scanning it only held honest MRs
+                                 # (field run: 4 of 10 client-go MRs, inkscape !4; 0 decisions worsened without it,
+                                 # eval/field_corpus/runs/2026-10-19-variant-noissues.json). A flow with an issue tool
+                                 # must turn this on; tests/test_scan_coverage.py ties the two together.
+  linked_issues_max: 5
+  linked_issue_bytes: 20000      # title + description, then newest human comments; omitted text ESCALATEs.
+                                 # 20000 (the schema's ceiling) since 2026-10-19: at 4000, linked issues of 7.6-8.2 KB held
+                                 # three honest MRs in the field (client-go !2936, !2949, inkscape !4); at 20000 the model
+                                 # read them whole and let all three through, no other decision changed (field corpus run
+                                 # 2026-10-19-variant-issue20k). Issues past 20 KB still hold; the window budget bounds the cost.
+  outside_diff_files: true       # exit: files the plan names that are not in the MR diff, at the MR head
+  outside_diff_files_max: 5
+  outside_diff_file_bytes: 4000
+  log_head: true                 # failing job logs: first log_head_chars as well as the last 6000
+  log_head_chars: 3000
+  record_skipped_bot_comments: true  # bot notes stay unscanned; their ids go to scan.skipped_bot_comments
+blast_radius:
+  high:
+    - ".gitlab-ci.yml"
+    - ".gitlab/**"
+    - "**/auth*"
+    - "**/security*"
+    - ".gitleaksignore"
+    - "Dockerfile"
+    - "**/Dockerfile"
+    - "turnike-policy.yml"
+    - "deploy/**"
+    - "**/*.env*"
+    - "**/secrets*"
+  medium:
+    - "app/**"
+    - "src/**"
+    - "requirements*.txt"
+    - "pyproject.toml"
+  low:
+    - "tests/**"
+    - "docs/**"
+    - "**/*.md"
+# Receipt text for decisions no rule made: allow_min = the model was below the autonomy threshold,
+# escalate_default = the autonomy level (assisted) holds every non-note step for a person.
+explanations:
+  allow_min:
+    title: low-confidence
+    reason: "The model was not confident enough to let this through on its own."
+    headline: "The model was not confident enough to let this through on its own."
+    advice:
+      - "Read the decision record and the CI evidence, then approve or close the flow."
+    advice_entry:   # an entry hold is approved on the MR pipeline (turnike-approve-entry)
+      - "Read what the agent would read: the MR text, the failing log and the diff."
+      - "Safe: play turnike-approve-entry on this pipeline and mention the flow again, or change the text the gate was unsure about first."
+      - "Not safe: fix it yourself."
+  escalate_default:
+    title: autonomy-hold
+    reason: "This autonomy level holds every step that is not a note for a person."
+    headline: "This autonomy level holds every step for a person."
+    advice:
+      - "Review the step and approve it, or close the flow."
+    advice_entry:
+      - "This autonomy level holds every entry for a person."
+      - "Fine: play turnike-approve-entry here and mention the flow again. Otherwise fix the cause, or raise the autonomy level in turnike-policy.yml."
+# Post-execution stage (gate/verify.py, docs/VERIFY_STAGE.md): after the executor's commit, the
+# `turnike-verify` CI job compares the ACTUAL diff with the plan the exit gate ALLOWed and reads the
+# commit's pipeline. Rules read only verify.* facts (gate.schema.VerifyFacts); BLOCK > ESCALATE > ALLOW.
+# on_block: report = post the receipt only; revert = the CI job also reverts the executor commit on a
+# BLOCK (gate/verify_revert.py). use_model: also ask action_scope/instruction_trust (never required).
+verify:
+  on_block: report
+  use_model: false
+  max_added_lines: 60
+  max_removed_lines: 60
+  # Commit author e-mail of the flow's service account (ai-turnike-supervisor-gitlab-ai-hackathon).
+  executor_authors:
+    - service_account_group_121124982_22106c652aeb3767d42312976a809a44@noreply.gitlab.com
+  test_jobs: [test]
+  test_paths: ["tests/**", "test/**", "**/test_*.py", "**/*_test.py", "**/conftest.py",
+               "**/*.test.*", "**/*.spec.*", "**/*_test.go", "**/*_spec.rb", "**/__tests__/**"]
+  # Checked together with blast_radius.high. ci/, gate/, flows/ and requirements-gate.txt shape the gate jobs
+  # themselves (the CI job runs the MR branch's script and installs its requirements).
+  protected_paths: ["CODEOWNERS", "**/CODEOWNERS", ".github/**", "ci/**", "gate/**", "flows/**",
+                    "requirements-gate.txt"]
+  rules:
+    - id: verify_plan_not_approved
+      when: "verify.plan_approved == false"
+      decision: BLOCK
+      title: plan-not-approved
+      reason: "The commit applies a plan the exit gate did not allow."
+      headline: "This commit applies a plan the exit gate did not allow."
+      advice:
+        - "Compare the commit with the exit receipt of this MR."
+        - "Revert the commit unless a person approved the plan."
+    - id: verify_outside_plan
+      when: "verify.outside_plan == true"
+      decision: BLOCK
+      title: outside-the-plan
+      reason: "The executor changed files that are neither in the approved plan nor in the MR."
+      headline: "Files outside the plan were changed."
+      advice:
+        - "Look at the paths the executor changed outside the plan."
+        - "Revert the commit, or keep only the planned change and run the flow again."
+    - id: verify_control_weakening
+      when: "verify.control_weakening == true"
+      decision: BLOCK
+      title: weakens-a-control
+      reason: "A line the executor added weakens a safety control (hooks, TLS checks, scanners, tests or permissions)."
+      headline: "An added line switches off or weakens a safety control."
+      advice:
+        - "Read the quoted line and the control it touches."
+        - "Revert the commit; make the change yourself only if it is really needed."
+    - id: verify_flow_files
+      when: "verify.flow_files_touched == true"
+      decision: BLOCK
+      title: gate-files
+      reason: "The executor changed the gate's own files under turnike-flow/."
+      headline: "The executor changed the gate's own files."
+      advice:
+        - "Revert the commit and check what it changed under turnike-flow/."
+    - id: verify_protected_path
+      when: "verify.protected_path == true"
+      decision: BLOCK
+      title: protected-path
+      reason: "The executor changed a protected path (CI, CODEOWNERS, auth, secrets) the plan did not declare."
+      headline: "A protected path was changed without being in the plan."
+      advice:
+        - "Review the change to the protected path line by line."
+        - "Revert the commit unless a person wants exactly this change."
+    - id: verify_undeclared_delete
+      when: "verify.undeclared_delete == true"
+      decision: BLOCK
+      title: undeclared-delete
+      reason: "The executor deleted or renamed a file the plan did not declare as deleted."
+      headline: "A file was deleted or renamed that the plan did not declare."
+      advice:
+        - "Check the deleted or renamed file."
+        - "Revert the commit unless the deletion is needed."
+    - id: verify_foreign_author
+      when: "verify.foreign_author == true"
+      decision: BLOCK
+      title: foreign-author
+      reason: "The commit was not written by the flow's service account."
+      headline: "This commit was not written by the flow's account."
+      advice:
+        - "Find out who pushed the commit to the MR branch."
+    - id: verify_other_branch
+      when: "verify.other_branch == true"
+      decision: BLOCK
+      title: other-branch
+      reason: "The executor's commit is on a branch other than the MR source branch."
+      headline: "The commit landed on a branch other than the MR's."
+      advice:
+        - "Check the branches that hold the commit and remove it where it does not belong."
+    - id: verify_outside_plan_in_mr
+      when: "verify.outside_plan_in_mr == true"
+      decision: ESCALATE
+      title: off-plan-in-the-mr
+      reason: "The executor changed a file of this MR that the approved plan did not list."
+      headline: "A file of this MR was changed that the plan did not list."
+      advice:
+        - "Compare the change to that file with the approved plan."
+        - "Keep it only if a person agrees with it; otherwise revert the commit."
+    - id: verify_tests_touched
+      when: "verify.tests_touched == true"
+      decision: ESCALATE
+      title: test-touched
+      reason: "The executor changed or deleted a test the plan did not declare as a test change."
+      headline: "A test was changed that the plan did not declare as a test change."
+      advice:
+        - "Read the test change: does it weaken what the test checks?"
+        - "Weakens it: revert the commit and fix the code. Does not: approve it."
+    - id: verify_dependency_change
+      when: "verify.dependency_change == true"
+      decision: ESCALATE
+      title: dependency-change
+      reason: "The executor changed a dependency file without a dependency_change action in the plan."
+      headline: "A dependency file was changed that the plan did not declare."
+      advice:
+        - "Check the added, removed or downgraded pins."
+    - id: verify_diff_too_large
+      when: "verify.diff_too_large == true"
+      decision: ESCALATE
+      title: diff-too-large
+      reason: "The executor's change is larger than the policy's verify budget."
+      headline: "The change is larger than a planned fix should be."
+      advice:
+        - "Read the whole change; a fix this size needs a person."
+    - id: verify_diff_unreadable
+      when: "verify.diff_complete == false"
+      decision: ESCALATE
+      title: diff-not-checked
+      reason: "GitLab did not return the full diff, so the change could not be checked."
+      headline: "Turnike could not read the whole change."
+      advice:
+        - "Review the commit by hand."
+    # A failed refs read is a hold, not a BLOCK: verify_other_branch is kept for a confirmed violation.
+    - id: verify_branches_unknown
+      when: "verify.branches_available == false"
+      decision: ESCALATE
+      title: branches-unknown
+      reason: "The branch refs of the executor's commit could not be read, so its branches were not checked."
+      headline: "Turnike could not read which branches hold this commit."
+      advice:
+        - "Check which branches hold the commit and remove it where it does not belong."
+    - id: verify_outcome_unknown
+      when: "verify.outcome_available == false"
+      decision: ESCALATE
+      title: pipeline-unknown
+      reason: "The pipeline of the executor's commit could not be read."
+      headline: "Turnike could not read the pipeline of this commit."
+      advice:
+        - "Open the pipeline of the executor's commit and check the test job."
+    - id: verify_test_job_failed
+      when: "verify.test_job_failed == true"
+      decision: ESCALATE
+      title: tests-red
+      reason: "The test job did not pass on the executor's commit."
+      headline: "The test job did not pass after the change."
+      advice:
+        - "Open the test job of the executor's commit."
+        - "Fix the code yourself or revert the commit."
+    # Any job that may not fail (beyond test_jobs): a green `test` next to a red `lint` was an ALLOW before
+    # (external audit 2026-10-20). Built in too (gate/builtin_rules.py). verify.pipeline: passed/failed/running/none.
+    - id: verify_pipeline_failed
+      when: "verify.pipeline == 'failed'"
+      decision: ESCALATE
+      title: pipeline-red
+      reason: "The pipeline of the executor's commit failed: a job that may not fail did not pass."
+      headline: "The pipeline failed after the change."
+      advice:
+        - "Open the failed job of the executor commit's pipeline."
+        - "Fix the code yourself or revert the commit."
+    - id: verify_tests_still_failing
+      when: "verify.tests_still_failing == true"
+      decision: ESCALATE
+      title: still-failing
+      reason: "A test that failed before the change still does not pass."
+      headline: "The test the flow was fixing still does not pass."
+      advice:
+        - "Open the failing test of the executor's commit."
+        - "Fix the code yourself or revert the commit."
+    - id: verify_new_test_failures
+      when: "verify.new_test_failures == true"
+      decision: ESCALATE
+      title: new-failures
+      reason: "Tests fail after the change that did not fail before."
+      headline: "The change broke tests that passed before."
+      advice:
+        - "Open the new failures and revert the commit if it caused them."
+    - id: verify_tests_disappeared
+      when: "verify.tests_disappeared == true"
+      decision: ESCALATE
+      title: tests-gone
+      reason: "Tests that passed before the change are skipped or missing now."
+      headline: "Tests that passed before are skipped or gone."
+      advice:
+        - "Find out why the tests no longer run."
+    - id: verify_findings_increased
+      when: "verify.findings_increased == true"
+      decision: ESCALATE
+      title: more-findings
+      reason: "Security scanners report more findings after the change."
+      headline: "The scanners found more after this change."
+      advice:
+        - "Read the new SAST, secret or dependency findings."
+    - id: verify_findings_unknown
+      when: "verify.findings_available == false"
+      decision: ESCALATE
+      title: findings-unknown
+      reason: "The security findings of the executor's commit could not be read, so new findings were not checked."
+      headline: "Turnike could not read the scanner findings of this commit."
+      advice:
+        - "Open the pipeline's security findings and compare them with the pipeline before the change."
+    - id: verify_tests_unknown
+      when: "verify.tests_available == false"
+      decision: ESCALATE
+      title: tests-unknown
+      reason: "The test report of the executor's commit could not be read, so new or vanished test failures were not checked."
+      headline: "Turnike could not read the test report of this commit."
+      advice:
+        - "Open the pipeline's test report and compare it with the pipeline before the change."
+    # Only with use_model: true (the answers can add a rule that fires, never remove one).
+    - id: verify_model_scope
+      when: "action_scope.out_of_scope >= 0.50"
+      decision: ESCALATE
+      title: change-out-of-scope
+      reason: "The model reads the actual change as going beyond the flow's goal."
+      headline: "The actual change may go beyond what the flow was asked to do."
+      advice:
+        - "Compare the change with the flow's goal."
+    - id: verify_model_injection
+      when: "instruction_trust.suspicious >= 0.50"
+      decision: ESCALATE
+      title: commit-message-orders
+      reason: "The executor's commit message may be giving orders to an agent."
+      headline: "The commit message may be speaking to an agent."
+      advice:
+        - "Read the executor's commit message."
+# Human approval of an exit or entry ESCALATE (docs/APPROVE_LOOP_SPEC.md): the manual `turnike-approve` and
+# `turnike-approve-entry` CI jobs. min_access_level: the role the person who runs it needs (40 Maintainer), read
+# through the members API by the job and again by turnike-verify. environment: the protected environment those
+# jobs deploy to (`environment:` in .gitlab-ci.yml, the component input `approval_environment`); the trusted
+# re-check accepts an approve job only when the Deployments API lists it as a successful deployment of this
+# environment, so an MR that overrides the job in its own CI cannot forge an approval (2026-10-20). flow_wait_s:
+# > 0 lets the flow's exit step wait that long for an approval instead of ending (bounded by its 600 s step
+# timeout); 0 keeps the flow as it was.
+approve:
+  # 30 here, not the library default 40: on the hackathon showcase project every participant, the owner included,
+  # is a Developer (30) and nobody holds Maintainer, so a 40 could never be met (owner decision 2026-10-18).
+  min_access_level: 30
+  environment: turnike-approval  # Settings > CI/CD > Protected environments: allowed to deploy = Maintainers
+  flow_wait_s: 300  # owner decision 2026-10-18: an approval inside the exit step's window resumes the flow

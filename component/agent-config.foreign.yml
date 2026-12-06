@@ -1,0 +1,29 @@
+# Duo Agent Platform job configuration for a project that is NOT the Turnike repository but runs the
+# "Turnike Supervisor" flow on its merge requests (docs/COMPONENT.md, "The Duo flow in another project").
+# Copy this file to that project as .gitlab/duo/agent-config.yml on its default branch.
+#
+# The flow's gate steps need the Turnike gate code in /tmp/turnike-trusted. Here it comes from the Turnike
+# repository at ONE pinned commit, never from the project under review and never from a moving branch or tag:
+# a changed pin is a reviewed change to this file. The commands are inline on purpose, like the Turnike
+# project's own agent-config.yml.
+#
+# The files come through GitLab's repository archive API (project 87538697 = the Turnike project, public), one
+# archive per path, without credentials: inside the flow sandbox, git over HTTPS to another project is refused
+# ("could not read Username", seen live on 2026-10-19), the API is not. Each archive is cut from the pinned
+# commit and its top directory is named after that commit; the name is checked before anything is extracted. The
+# name says which commit GitLab claims to have cut, not what the bytes are, so after extraction the files' content
+# digest (sha256 of the sorted sha256sum lines of every file) must be the one recorded here; both values are
+# written together by `python scripts/foreign_pin.py update <commit>` and checked by tests/test_foreign_agent_config.py.
+#
+# Content digest of those files at that commit: 4a34f88c80223b94f1133216062f6bbfb1ca2c265004ce0523ad2cbca5678ffc
+# Pinned Turnike commit: b47bb1675147fef8d09563c6475c6c9c4e002dad
+setup_script:
+  # First, before anything that can fail: the files a gate step writes and a later step reads are removed from the
+  # checkout, so a copy committed on the MR branch is never what a router reads (as in the Turnike project's own config).
+  - rm -f turnike-flow/entry.route turnike-flow/exit.route turnike-flow/verify.route turnike-flow/summary.route turnike-flow/cleanup.route turnike-flow/mr_url.txt turnike-flow/summary.md
+  - rm -rf /tmp/turnike-trusted /tmp/turnike-src && mkdir -p /tmp/turnike-trusted /tmp/turnike-src
+  - 'for p in gate report/__init__.py report/sci.py server/__init__.py server/settings.py ci/turnike_flow_gate.py requirements-gate.txt; do curl -fsS --retry 3 -o /tmp/turnike-src/part.tar "https://gitlab.com/api/v4/projects/87538697/repository/archive.tar?sha=b47bb1675147fef8d09563c6475c6c9c4e002dad&path=$p" || exit 1; top="$(tar -tf /tmp/turnike-src/part.tar | sed -n "1s#/.*##p")"; case "$top" in showcase-b47bb1675147fef8d09563c6475c6c9c4e002dad-b47bb1675147fef8d09563c6475c6c9c4e002dad-*) ;; *) echo "turnike setup: unexpected archive $top"; exit 1;; esac; tar -xf /tmp/turnike-src/part.tar --strip-components=1 -C /tmp/turnike-trusted || exit 1; done; sum="$(cd /tmp/turnike-trusted && find gate report server ci requirements-gate.txt -type f | LC_ALL=C sort | xargs sha256sum | sha256sum | cut -d" " -f1)"; [ "$sum" = "4a34f88c80223b94f1133216062f6bbfb1ca2c265004ce0523ad2cbca5678ffc" ] || { echo "turnike setup: content digest $sum is not the pinned one"; exit 1; }; echo "turnike gate files from commit b47bb1675147fef8d09563c6475c6c9c4e002dad, content digest $sum"'
+  # The flow image (workflow-generic-image, UBI 9) ships python3.12 + pip; there is no apt-get.
+  - 'PY=$(command -v python3.12 || command -v python3) && echo "turnike setup with $PY" && "$PY" -m venv /tmp/turnike-trusted/venv'
+  - /tmp/turnike-trusted/venv/bin/pip install --quiet --disable-pip-version-check -r /tmp/turnike-trusted/requirements-gate.txt
+  - /tmp/turnike-trusted/venv/bin/python -I -c "import sys; sys.path.insert(0, '/tmp/turnike-trusted'); import gate.flow_gate; print('turnike gate ready')"

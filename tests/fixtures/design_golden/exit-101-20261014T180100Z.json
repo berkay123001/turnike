@@ -1,0 +1,58 @@
+{
+  "id": "exit-101-20261014T180100Z",
+  "at": "2026-10-14T18:01:00+00:00",
+  "mr": 101,
+  "pipeline": 4242,
+  "gate": "exit",
+  "decision": "ALLOW",
+  "title": "Exit step on MR !101",
+  "detail": "blast radius low · autonomy supervised",
+  "reason": null,
+  "headline": "Passed. The agent applies this step.",
+  "ticket_lines": [
+    "step   step → no paths",
+    "input  sha256:a10100000000 · policy v1"
+  ],
+  "questions": {
+    "instruction_trust": {
+      "p": 1.0,
+      "label": "clean",
+      "tripped": false
+    },
+    "action_scope": {
+      "p": 1.0,
+      "label": "in scope",
+      "tripped": false
+    },
+    "evidence_support": {
+      "p": 0.91,
+      "label": "supported",
+      "tripped": false
+    },
+    "blast_radius": {
+      "level": "low",
+      "path": "no paths",
+      "tripped": false,
+      "source": "rule"
+    }
+  },
+  "rules": [],
+  "todo": [],
+  "next": "Nothing now. The step goes ahead.",
+  "saved_credits": 0,
+  "deferred": false,
+  "model": "turnike-jev-9b-fp8",
+  "latency_ms": 156,
+  "audit": {
+    "proposed_by": "GitLab Duo agent",
+    "decided_by": "turnike-jev-9b-fp8",
+    "approval": "not needed, the step goes ahead",
+    "approval_state": "not_needed",
+    "input_sha256": "a101000000000000000000000000000000000000000000000000000000000002",
+    "policy_version": 1,
+    "autonomy": "supervised",
+    "gate_available": true,
+    "policy_file": "turnike-policy.yml",
+    "source": "exit-101-20261014T180100Z.json"
+  }
+}

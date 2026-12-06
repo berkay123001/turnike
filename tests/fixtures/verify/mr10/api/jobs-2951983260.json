@@ -1,0 +1,37 @@
+[
+ {
+  "id": 17209451728,
+  "name": "test",
+  "stage": "test",
+  "status": "success",
+  "allow_failure": false
+ },
+ {
+  "id": 17209451727,
+  "name": "gemnasium-python-dependency_scanning",
+  "stage": "test",
+  "status": "success",
+  "allow_failure": true
+ },
+ {
+  "id": 17209451726,
+  "name": "secret_detection",
+  "stage": "test",
+  "status": "success",
+  "allow_failure": true
+ },
+ {
+  "id": 17209451725,
+  "name": "semgrep-sast",
+  "stage": "test",
+  "status": "success",
+  "allow_failure": true
+ },
+ {
+  "id": 17209451724,
+  "name": "smoke",
+  "stage": "smoke",
+  "status": "success",
+  "allow_failure": false
+ }
+]

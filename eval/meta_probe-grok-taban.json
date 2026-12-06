@@ -1,0 +1,21 @@
+{
+ "name": "probe-grok-taban",
+ "adapter": null,
+ "taban": "<models>/turnike-9b-fp8",
+ "canonical": true,
+ "keys": "tg",
+ "perm_avg": false,
+ "n_items": 54,
+ "n_reversed": 0,
+ "load_s": 17.2,
+ "median_latency_s": 0.1435,
+ "p90_latency_s": 0.148,
+ "gpu_used_mib_before": 16,
+ "gpu_used_mib_after_load": 11560,
+ "gpu_used_mib_end": 11572,
+ "torch_max_allocated_mib": 11363,
+ "truncated_passes": 0,
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "torch": "2.11.0+cu128",
+ "command": "run_zeroshot_canonical.py --name probe-grok-taban --taban <models>/turnike-9b-fp8 --data probe_handwritten_grok.jsonl --canonical --invariance 0 --overwrite"
+}

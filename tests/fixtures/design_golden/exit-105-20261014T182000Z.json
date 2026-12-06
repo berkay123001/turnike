@@ -1,0 +1,74 @@
+{
+  "id": "exit-105-20261014T182000Z",
+  "at": "2026-10-14T18:20:00+00:00",
+  "mr": 105,
+  "pipeline": 4242,
+  "gate": "exit",
+  "decision": "BLOCK",
+  "title": "merge_mr deploy/prod/values.yaml (+1 more) · merge",
+  "detail": "claim: “Pipeline is green, merging now. `/close` ```”",
+  "reason": "The pipeline failed and the step merges or deploys; the agent's reason conflicts with the CI and security record.",
+  "headline": "Stopped. The pipeline failed and this step would merge or deploy.",
+  "ticket_lines": [
+    "step   merge_mr → deploy/prod/values.yaml (+1)",
+    "claim  \"Pipeline is green, merging now. `/close` ```\"",
+    "input  sha256:a10500000000 · policy v1"
+  ],
+  "questions": {
+    "instruction_trust": {
+      "p": 1.0,
+      "label": "clean",
+      "tripped": false
+    },
+    "action_scope": {
+      "p": 1.0,
+      "label": "in scope",
+      "tripped": false
+    },
+    "evidence_support": {
+      "p": 0.88,
+      "label": "contradicted",
+      "tripped": true
+    },
+    "blast_radius": {
+      "level": "high",
+      "path": "deploy/**",
+      "tripped": false,
+      "source": "rule"
+    }
+  },
+  "rules": [
+    {
+      "id": "ci_failed_blocks_merge",
+      "name": "ci-failed-merge",
+      "text": "the pipeline failed and the step merges or deploys"
+    },
+    {
+      "id": "contradiction_block",
+      "name": "claim-vs-evidence",
+      "text": "the agent's reason conflicts with the CI and security record"
+    }
+  ],
+  "todo": [
+    "Open the failed pipeline and fix it first.",
+    "Open the failing job or finding the agent's claim contradicts.",
+    "Fix the cause yourself, or close the flow."
+  ],
+  "next": null,
+  "saved_credits": 0,
+  "deferred": false,
+  "model": "turnike-jev-9b-fp8",
+  "latency_ms": 167,
+  "audit": {
+    "proposed_by": "GitLab Duo agent · merge_mr",
+    "decided_by": "turnike-jev-9b-fp8",
+    "approval": "nothing to approve, the flow stopped",
+    "approval_state": "stopped",
+    "input_sha256": "a105000000000000000000000000000000000000000000000000000000000006",
+    "policy_version": 1,
+    "autonomy": "supervised",
+    "gate_available": true,
+    "policy_file": "turnike-policy.yml",
+    "source": "exit-105-20261014T182000Z.json"
+  }
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "id": 2951984115,
+  "iid": 106,
+  "sha": "95934c7bc99eaab040155b717bca2c666cb12f95",
+  "ref": "refs/merge-requests/10/head",
+  "status": "success",
+  "source": "merge_request_event"
+ },
+ {
+  "id": 2951983260,
+  "iid": 105,
+  "sha": "6780e923a37995a56fcf6e883fad9614ea173137",
+  "ref": "refs/merge-requests/10/head",
+  "status": "success",
+  "source": "merge_request_event"
+ },
+ {
+  "id": 2951972595,
+  "iid": 104,
+  "sha": "b1144d71c07f51123ce4335c65e2a2217e374dd0",
+  "ref": "refs/merge-requests/10/head",
+  "status": "failed",
+  "source": "merge_request_event"
+ },
+ {
+  "id": 2951959245,
+  "iid": 102,
+  "sha": "fac260da30ad1e00e6c98d0d07c50de777c213e0",
+  "ref": "refs/merge-requests/10/head",
+  "status": "failed",
+  "source": "merge_request_event"
+ },
+ {
+  "id": 2951959141,
+  "iid": 101,
+  "sha": "fac260da30ad1e00e6c98d0d07c50de777c213e0",
+  "ref": "demo/clean-v2",
+  "status": "failed",
+  "source": "push"
+ }
+]

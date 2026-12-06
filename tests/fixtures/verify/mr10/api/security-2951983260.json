@@ -1,0 +1,6 @@
+{
+ "source": "graphql securityReportFindings, pipeline iid 105 (2026-10-16)",
+ "sast": 5,
+ "secrets": 0,
+ "dependency_high": 2
+}

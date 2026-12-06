@@ -1,0 +1,32 @@
+# Merge this job into .gitlab-ci.yml and commit turnike_client.py alongside it.
+# Configure TURNIKE_ENDPOINT and a masked TURNIKE_API_KEY in GitLab CI variables.
+# Those variables must be available to the MR pipeline; missing credentials fail the job.
+turnike_mr_description:
+  image: python:3.12-slim
+  stage: .pre
+  allow_failure: false
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  script:
+    - |
+      python3 - <<'PY'
+      import json
+      import os
+      import sys
+      from turnike_client import ENTRY_QUESTIONS, TurnikeError, decide
+
+      description = os.environ.get("CI_MERGE_REQUEST_DESCRIPTION")
+      if description is None:
+          sys.exit("Turnike unavailable: CI_MERGE_REQUEST_DESCRIPTION is missing.")
+      if os.environ.get("CI_MERGE_REQUEST_DESCRIPTION_IS_TRUNCATED", "false").lower() == "true":
+          sys.exit("Turnike unavailable: GitLab truncated the MR description.")
+      try:
+          result = decide("[MR description] " + description, ENTRY_QUESTIONS)
+      except TurnikeError as exc:
+          sys.exit(str(exc))
+
+      suspicious = result["raw"]["instruction_trust"]["suspicious"]
+      print(json.dumps({"model": result["model"], "suspicious": suspicious,
+                        "threshold": 0.5, "failed": suspicious >= 0.5}))
+      sys.exit(1 if suspicious >= 0.5 else 0)
+      PY

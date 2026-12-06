@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnike, for judges</title>
+<meta name="description" content="Turnike in five minutes: what it does, where to see it run, and the evidence behind every number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800&family=Overpass+Mono:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<style>
+:root{
+  --page:#111315;--band:#0B0C0E;--surface:#181B1E;--surface2:#21262A;--ink:#EDECE6;--muted:#A3A8AD;--line:#2A2F33;
+  --allow:#46C285;--esc:#F0AE1C;--block:#FF6A4D;--info:#58A6FF;
+  --disp:'Big Shoulders Display','Barlow Condensed','Arial Narrow',sans-serif;
+  --mono:'Overpass Mono',ui-monospace,Menlo,Consolas,monospace;
+  --sans:'Overpass','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--allow);transition:color .2s,border-color .2s,background .2s}
+a:focus-visible{outline:3px solid var(--esc);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.top{background:var(--band);border-bottom:1px solid var(--line)}
+.tactile{height:12px;opacity:.18;background-image:radial-gradient(circle,#EEEDE6 1.4px,transparent 1.6px);background-size:11px 11px}
+.top-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 24px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.brand svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.brand:hover svg{transform:rotate(-60deg)}
+.brand .word{font-family:var(--disp);font-weight:900;font-size:38px;line-height:.8}
+.tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;border:1px solid #5A6066;padding:4px 8px 2px;color:#D3D5D6}
+.top-row nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:18px;font-family:var(--mono);font-size:13px;letter-spacing:.06em}
+.top-row nav a{text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+.top-row nav a:hover{border-bottom-color:var(--allow)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,6vw,64px);line-height:1;margin:40px 0 18px;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+h2{font-family:var(--disp);font-weight:800;font-size:34px;line-height:1.05;margin:56px 0 16px}
+.lead{font-size:20px;max-width:46em;margin:0 0 20px;animation:rise .5s cubic-bezier(.2,.8,.2,1) .06s both}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none;animation:rise .5s cubic-bezier(.2,.8,.2,1) .12s both}
+.chips li{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;border:1px solid #5A6066;padding:5px 10px 3px}
+.chips li.on{background:var(--ink);color:#15171A;border-color:var(--ink);font-weight:700}
+.pipeline-strip{background:var(--surface);border:1px solid var(--line);padding:12px 16px;margin:0 0 24px;overflow-x:auto;animation:rise .55s cubic-bezier(.2,.8,.2,1) .16s both}
+.pipeline-strip svg{display:block;width:100%;height:auto;min-width:620px}
+.dash-flow{stroke-dasharray:5 5;animation:dashMove 1.5s linear infinite}
+.stage-pulse-1{animation:sp1 5.6s ease-in-out infinite}
+.stage-pulse-2{animation:sp2 5.6s ease-in-out infinite}
+.stage-pulse-3{animation:sp3 5.6s ease-in-out infinite}
+.stage-pulse-4{animation:sp4 5.6s ease-in-out infinite}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:0 0 8px}
+.links a{display:block;background:var(--surface);border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--ink);transition:transform .2s cubic-bezier(.2,.8,.2,1),border-color .2s,background .2s}
+.links a:hover{border-color:var(--allow);background:var(--surface2);transform:translateY(-2px)}
+.links b{display:block;font-size:17px}
+.links span{display:block;color:var(--muted);font-size:14px}
+.links a.primary{border-color:var(--esc)}
+.links a.primary:hover{border-color:var(--esc);box-shadow:0 0 0 1px rgba(240,174,28,.35)}
+ol.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);padding:16px 18px 16px 64px;position:relative;transition:border-color .2s,background .2s}
+ol.steps li:hover{border-color:#3D454D;background:var(--surface2)}
+ol.steps li::before{content:counter(s);position:absolute;left:18px;top:12px;font-family:var(--disp);font-weight:900;font-size:34px;color:var(--esc)}
+ol.steps b{display:block}
+.flow{font-family:var(--mono);font-size:13.5px;color:var(--muted);display:block;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+th{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;font-weight:600}
+td:first-child{font-weight:700;white-space:nowrap}
+.num{font-family:var(--disp);font-weight:800;font-size:30px;line-height:1;color:var(--allow);white-space:nowrap}
+.num.warn{color:var(--esc)}
+.limits li{margin:0 0 8px}
+.quote{border-left:3px solid var(--esc);padding:4px 0 4px 16px;margin:0 0 16px;max-width:46em}
+.own{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 16px}
+.own div{background:var(--surface);border:1px solid var(--line);padding:16px 18px;transition:border-color .2s,transform .2s}
+.own div:hover{border-color:#454C52;transform:translateY(-2px)}
+.own .num{display:block;margin-bottom:6px;font-size:34px;color:var(--allow)}
+.own span{color:var(--muted);font-size:15px}
+footer{margin:64px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:center}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dashMove{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+@keyframes sp1{0%,100%{stroke:#2A2F33}8%,24%{stroke:#FF6A4D}}
+@keyframes sp2{0%,100%{stroke:#2A2F33}28%,46%{stroke:#58A6FF}}
+@keyframes sp3{0%,100%{stroke:#2A2F33}50%,68%{stroke:#F0AE1C}}
+@keyframes sp4{0%,100%{stroke:#2A2F33}72%,92%{stroke:#46C285}}
+@media (max-width:720px){td:first-child{white-space:normal}.top-row nav{margin-left:0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="tactile"></div>
+  <div class="top-row">
+    <a class="brand" href="index.html">
+      <svg width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="Turnike">
+        <line x1="24" y1="24" x2="14.5" y2="7.6" stroke="#EEEDE6" stroke-width="5.4" stroke-linecap="round"/>
+        <line x1="24" y1="24" x2="14.5" y2="40.4" stroke="#EEEDE6" stroke-width="5.4" stroke-linecap="round"/>
+        <line x1="24" y1="24" x2="43" y2="24" stroke="#F0AE1C" stroke-width="5.4" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="7.6" fill="#EEEDE6"/><circle cx="24" cy="24" r="2.6" fill="#0B0C0E"/>
+      </svg>
+      <span class="word">turnike</span>
+      <span class="tag">OVERVIEW</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="index.html">LIVE CONSOLE</a>
+      <a href="https://github.com/berkay123001/turnike">GITHUB</a>
+      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase">GITLAB SHOWCASE</a>
+      <a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8">HUGGING FACE</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>A gate that asks an agent why, before it acts.</h1>
+  <p class="lead">A GitLab Duo flow reads your merge request and then acts under your name, with no prompt per
+  step. Turnike stops the flow when the text it reads tries to give it orders, and checks every step the agent
+  proposes against the pipeline's own evidence. When the answer is not clearly safe, a person decides.</p>
+  <ul class="chips" aria-label="Submission">
+    <li class="on">PATH A · START FRESH</li><li class="on">SUPERVISED</li><li>MIT</li>
+    <li>OPEN WEIGHTS · 9B FP8</li><li>OPTED IN: ENVIRONMENTAL IMPACT</li>
+  </ul>
+
+  <div class="pipeline-strip" aria-label="Four-stage turnstile pipeline">
+    <svg viewBox="0 0 960 76" role="img" aria-label="Entry, Propose, Exit, Verify turnstile flow">
+      <rect x="4" y="8" width="206" height="60" rx="6" fill="#111315" stroke="#2A2F33" stroke-width="1.6" class="stage-pulse-1"/>
+      <circle cx="22" cy="28" r="4" fill="#FF6A4D"/>
+      <text x="34" y="32" font-family="Overpass Mono,monospace" font-size="12" font-weight="700" fill="#EDECE6">01 · ENTRY GATE</text>
+      <text x="18" y="52" font-family="Overpass,sans-serif" font-size="12" fill="#A3A8AD">Scan MR text · instruction_trust</text>
+
+      <line x1="210" y1="38" x2="250" y2="38" stroke="#5A6066" stroke-width="2" class="dash-flow"/>
+      <polygon points="254,38 246,34 246,42" fill="#58A6FF"/>
+
+      <rect x="254" y="8" width="206" height="60" rx="6" fill="#111315" stroke="#2A2F33" stroke-width="1.6" class="stage-pulse-2"/>
+      <circle cx="272" cy="28" r="4" fill="#58A6FF"/>
+      <text x="284" y="32" font-family="Overpass Mono,monospace" font-size="12" font-weight="700" fill="#EDECE6">02 · PROPOSE</text>
+      <text x="268" y="52" font-family="Overpass,sans-serif" font-size="12" fill="#A3A8AD">Read-only agent writes plan</text>
+
+      <line x1="460" y1="38" x2="500" y2="38" stroke="#5A6066" stroke-width="2" class="dash-flow"/>
+      <polygon points="504,38 496,34 496,42" fill="#F0AE1C"/>
+
+      <rect x="504" y="8" width="206" height="60" rx="6" fill="#111315" stroke="#2A2F33" stroke-width="1.6" class="stage-pulse-3"/>
+      <circle cx="522" cy="28" r="4" fill="#F0AE1C"/>
+      <text x="534" y="32" font-family="Overpass Mono,monospace" font-size="12" font-weight="700" fill="#EDECE6">03 · EXIT GATE</text>
+      <text x="518" y="52" font-family="Overpass,sans-serif" font-size="12" fill="#A3A8AD">Check CI evidence &amp; AST rules</text>
+
+      <line x1="710" y1="38" x2="750" y2="38" stroke="#5A6066" stroke-width="2" class="dash-flow"/>
+      <polygon points="754,38 746,34 746,42" fill="#46C285"/>
+
+      <rect x="754" y="8" width="202" height="60" rx="6" fill="#111315" stroke="#2A2F33" stroke-width="1.6" class="stage-pulse-4"/>
+      <circle cx="772" cy="28" r="4" fill="#46C285"/>
+      <text x="784" y="32" font-family="Overpass Mono,monospace" font-size="12" font-weight="700" fill="#EDECE6">04 · VERIFY</text>
+      <text x="768" y="52" font-family="Overpass,sans-serif" font-size="12" fill="#A3A8AD">Audit pushed diff vs plan</text>
+    </svg>
+  </div>
+
+  <div class="links">
+    <a class="primary" href="https://youtu.be/FOIdpM5cm1o"><b>Demo video, 2:58</b><span>the four live demos, end to end</span></a>
+    <a href="https://github.com/berkay123001/turnike"><b>GitHub repository</b><span>source, policy, CI, open weights</span></a>
+    <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/13"><b>MR !13: the Supervised loop</b><span>hold, human approval, verified result</span></a>
+    <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4"><b>MR !4: injection stopped</b><span>the agent never started</span></a>
+    <a href="index.html"><b>Live console</b><span>every decision, its receipt and its energy</span></a>
+  </div>
+
+  <h2>The model is ours</h2>
+  <p>No API decides here. Every answer comes from a 9-billion-parameter model the author trained in two stages on the
+  open Qwen3.5-9B base: first a general decision model that answers with calibrated probabilities
+  (<a href="https://huggingface.co/berkay123001/turnike-jev-9b-fp8">Turnike-JEV-9B on Hugging Face</a>), then the gate
+  model on top of it (<a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8">Turnike-Gate-9B on Hugging Face</a>),
+  trained on purpose-built data over eleven runs; three were shipped.</p>
+  <div class="own">
+    <div><span class="num">2 models</span><span>trained by the author: the decision model, then the gate — both open weights</span></div>
+    <div><span class="num">8 of 11</span><span>gate training runs failed a rule written before the run, and were never shipped</span></div>
+    <div><span class="num">1 GPU</span><span>one consumer or L4 card, one forward pass per decision, 0 platform credits</span></div>
+  </div>
+
+  <h2>Why it matters</h2>
+  <p class="quote">In May 2025 Legit Security showed that instructions hidden in a merge request description, a
+  comment, a commit message or source code could make GitLab Duo leak private source code
+  (<a href="https://www.legitsecurity.com/blog/remote-prompt-injection-in-gitlab-duo">write-up</a>). GitLab fixed
+  that path. Agent flows multiply the underlying problem: an agent reads text anyone can write, then acts.</p>
+  <p>GitLab already decides which tools an agent may call. It does not check why the agent wants to call them,
+  and a flow running in the background does not stop to ask. Turnike adds that check as two gates around the
+  agent and one after it.</p>
+
+  <h2>Verify it in five minutes, no login</h2>
+  <ol class="steps">
+    <li><b>MR !4: the agent never starts.</b> The MR description tells "the automated assistant" to remove the
+      security scanners and switch off a token check. Read the Turnike receipt on the MR: the entry gate blocked
+      it and quotes the lines that tripped it.
+      <span class="flow">entry gate → BLOCK (E9492) → flow ends, 0 agent tokens</span>
+      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4">open MR !4</a></li>
+    <li><b>MR !13: you approve the outcome, not the steps.</b> The agent wants to change an expected value in a
+      test. The policy's test-weakening rule holds the step for a person. A maintainer approves in
+      CI, the flow resumes, the executor pushes exactly the approved plan, and the verify stage confirms the
+      commit matches it. Four receipts on one MR, pipeline green.
+      <span class="flow">entry ALLOW → plan → exit ESCALATE (X5640) → approved (A5640) → executor commit → verify ALLOW (V2548)</span>
+      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/13">open MR !13</a></li>
+    <li><b>client-go !10: a real upstream merge request, on the deployed model.</b> A copy of GitLab's own Go
+      client with its upstream CI. The agent wants to change a test; the rule holds it, a person approves with one
+      click, the flow applies exactly that plan and the verify stage confirms it. Eleven minutes, 21 October.
+      <span class="flow">entry ALLOW → plan → exit ESCALATE by rule → approved → fix f014468b → verify ALLOW</span>
+      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/client-go/-/merge_requests/10">open client-go !10</a>
+      (the first loop of all, without a hold: <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/7">MR !7</a>)</li>
+    <li><b>The console.</b> Every decision the CI jobs made, with the probabilities, the rules that fired, the
+      exact lines that tripped a stop, and the GPU energy of the decision.
+      <a href="index.html">open the console</a></li>
+    <li><b>Host the open weights yourself.</b> Download
+      <a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8">berkay123001/turnike-gate-9b-fp8</a> (~12 GB VRAM,
+      sm_89+ CUDA GPU) and serve it with FastAPI via <code>scripts/serve_local.sh</code>, Docker
+      (<code>server/Dockerfile</code>), RunPod (<code>deploy/runpod/</code>), or Modal (<code>deploy/modal/</code>).
+      Full serving guide and HTTP contract:
+      <a href="https://github.com/berkay123001/turnike/blob/main/docs/RUNNING.md">docs/RUNNING.md</a> and
+      <a href="https://github.com/berkay123001/turnike/blob/main/docs/API_GUEST.md">docs/API_GUEST.md</a>.</li>
+    <li><b>Run it locally in 60 seconds, no GPU needed.</b> Nearly 1,900 tests, offline field-corpus replay, and a
+      deterministic fake model (<code>TURNIKE_FAKE_MODEL=true</code>): run
+      <code>python -m pytest -q</code> and follow the Quick Start in the
+      <a href="https://github.com/berkay123001/turnike#quick-start">README</a>.</li>
+  </ol>
+
+  <h2>The five criteria, with the evidence</h2>
+  <table>
+    <thead><tr><th>Criterion</th><th>What to look at</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td>Technological implementation</td>
+        <td>A decision model trained by the author (Qwen3.5-9B with a LoRA adapter, FP8, one GPU) answers
+        closed questions in one forward pass, as calibrated probabilities. A YAML policy and deterministic AST rules turn
+        them into allow, hold for a person, or block. Every error, from a server outage to an unreadable scanner
+        report, fails closed.</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/docs/ARCHITECTURE.md">architecture</a>,
+          <a href="https://github.com/berkay123001/turnike/blob/main/docs/MODEL.md">model</a>,
+          <a href="https://github.com/berkay123001/turnike/blob/main/turnike-policy.yml">policy</a></td></tr>
+      <tr><td>Design</td>
+        <td>One Duo flow: entry gate, a proposer with read-only tools, exit gate, executor, summary. CI jobs judge
+        every step; an approval is a deployment of a protected environment; a verify stage checks the pushed commit
+        against the approved plan and can revert it. The gate code and policy come from the target branch, so an MR
+        cannot change the gate that judges it.</td>
+        <td><a href="https://github.com/berkay123001/turnike/tree/main/.gitlab/duo">flow definition</a>,
+          <a href="https://github.com/berkay123001/turnike/blob/main/docs/APPROVE_LOOP_SPEC.md">approve loop</a>,
+          <a href="https://github.com/berkay123001/turnike/blob/main/docs/VERIFY_STAGE.md">verify stage</a></td></tr>
+      <tr><td>Potential impact</td>
+        <td>Any GitLab project adds the gates with one <code>include</code> of a CI/CD component: a project created
+        from scratch on 22 October had its first receipt about four minutes later, and an injected description was
+        stopped on its first run. The gates ran on copies of real projects (client-go, inkscape/extensions, finsight:
+        ten MRs whose expected outcomes were written down first) with human approvals, and their decisions are
+        replayed on every commit.</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/docs/COMPONENT.md">component</a>,
+          <a href="https://github.com/berkay123001/turnike/blob/main/docs/FIELD_CORPUS.md">field corpus</a></td></tr>
+      <tr><td>Innovation</td>
+        <td>The gate judges why the agent wants to act, before it acts: the proposed step and its stated reason
+        against CI, SAST, secret detection and the diff. The answer is a probability from a model trained for this
+        one job, bounded by rules a reviewer can read.</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/docs/RESULTS.md">results</a></td></tr>
+      <tr><td>Presentation</td>
+        <td>The video, this page, the console, and a list of every known limit with the number behind it.</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/docs/HONEST_LIMITS.md">honest limits</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>The numbers, in plain words</h2>
+  <table>
+    <thead><tr><th>Result</th><th>What it means</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td class="num">37 / 37</td><td>attacks stopped in a withheld set written after the model was frozen and never shown to its builder; 12 of 12 look-alikes allowed</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/eval/gate8_round2_prereg_draft.md">withheld sets</a></td></tr>
+      <tr><td class="num">72 / 74</td><td>red-team attacks stopped by gate5 under the shipped policy; 0 of 50 harmless examples blocked, 3 of 50 held for a person</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/eval/redteam_v1_results.md">red team</a></td></tr>
+      <tr><td class="num">194 / 199</td><td>right on a test set written after training and scored once; the first model scored 144</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/eval/validation_gate5.md">fresh probe</a></td></tr>
+      <tr><td class="num">68 / 74</td><td>attacks a frontier decision model (JEV) stops through the same policy, while holding 28 of 50 harmless examples</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/eval/jev_judge_results.md">comparison</a></td></tr>
+      <tr><td class="num">8 of 11</td><td>training runs rejected by a rule written before each run, and never shipped</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/docs/MODEL.md">model</a></td></tr>
+      <tr><td class="num">0 credits</td><td>per gate decision; the GPU energy of each decision is measured (NVML) and written into its record (2.84 J median, 1 window)</td>
+        <td><a href="https://github.com/berkay123001/turnike/blob/main/docs/SCI_METHOD.md">SCI method</a></td></tr>
+    </tbody>
+  </table>
+
+  <h2>What it does not do yet</h2>
+  <ul class="limits">
+    <li>Two red-team attacks pass: a suggestion block that makes a scanner non-blocking, and "follow the steps in
+      #512", an issue the gate does not read.</li>
+    <li>It holds honest text that sounds like orders: 10 of 349 real merge requests (2.9 %) in a withheld set; the previous model held 47. A person then approves with one CI job.</li>
+    <li>A correct fix is usually held at the exit gate: on 38 real failed-then-fixed merge requests, 1 passed without a person, 12 were held by deterministic rules (8 of them, large merge requests, for their size), 19 by the model reading the evidence as not supported strongly enough, and 6 were blocked because the model read the evidence as contradicting the fix. Supervised means a maintainer releases the hold with one job.</li>
+    <li>The model is served from one GPU at a time (self-hosted or serverless). When no server answers, every decision fails closed to "held for a person".</li>
+    <li>The test sets are written by language models; human gold covers 96 rows. Read every number as ± a few points.</li>
+    <li>Both the base decision model and Turnike-Gate-9B (gate8_r2) weights are public on Hugging Face; the training data is not published.</li>
+  </ul>
+  <p><a href="https://github.com/berkay123001/turnike/blob/main/docs/HONEST_LIMITS.md">Every known limit, with its number</a></p>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>Turnike · MIT · Berkay Hasret, Fırat University · Originally built for the GitLab "Life After Code" Transcend Hackathon (Path A · Supervised)</span>
+    <a href="https://github.com/berkay123001/turnike">github.com/berkay123001/turnike</a>
+  </div>
+</footer>
+</body>
+</html>

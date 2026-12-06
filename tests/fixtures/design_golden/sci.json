@@ -1,0 +1,29 @@
+{
+  "functional_unit": "decision",
+  "timing": {
+    "turnike_ms": 154,
+    "frontier_run_s": 75.0,
+    "frontier_run_credits": 2.5
+  },
+  "turnike": {
+    "joule_per_decision": 24.0,
+    "kind": "measured",
+    "method": "NVML power sampled per request (server/energy.py), mean of 5 measured decisions, GPU only"
+  },
+  "frontier_run": {
+    "joule_range": [
+      1500.0,
+      1500.0
+    ],
+    "kind": "estimate",
+    "source": "https://arxiv.org/abs/2311.16863 + https://arxiv.org/abs/2310.03003 + https://epoch.ai/gradient-updates/how-much-energy-does-chatgpt-use"
+  },
+  "grid_gco2_per_kwh": 441.0,
+  "embodied_g_per_decision": 0.000186295,
+  "run": {
+    "decisions": 6,
+    "mrs": 5,
+    "flows_blocked_at_entry": 1,
+    "flows_deferred_at_entry": 1
+  }
+}

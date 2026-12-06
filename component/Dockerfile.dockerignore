@@ -1,0 +1,12 @@
+# Build context of component/Dockerfile (BuildKit reads <Dockerfile>.dockerignore): only what it copies.
+*
+!gate/
+!server/__init__.py
+!server/settings.py
+!report/__init__.py
+!report/sci.py
+!component/turnike-component.sh
+!requirements-gate.txt
+!turnike-policy.yml
+**/__pycache__
+**/*.pyc

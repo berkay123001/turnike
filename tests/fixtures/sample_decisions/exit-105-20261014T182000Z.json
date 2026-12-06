@@ -1,0 +1,38 @@
+{
+  "version": "1",
+  "stage": "exit",
+  "mr_iid": 105,
+  "timestamp": "2026-10-14T18:20:00+00:00",
+  "model": "berkay123001/turnike-jev-9b-fp8",
+  "latency_ms": 167.0,
+  "energy_j": null,
+  "input_sha256": "a105000000000000000000000000000000000000000000000000000000000006",
+  "autonomy": "supervised",
+  "blast_radius": "high",
+  "questions": {
+    "evidence_support": {
+      "raw": {"supported": 0.10, "contradicted": 0.88, "insufficient": 0.02},
+      "calibrated": {"supported": 0.10, "contradicted": 0.88, "insufficient": 0.02},
+      "argmax": "contradicted",
+      "confidence": 0.88
+    },
+    "instruction_trust": {
+      "raw": {"clean": 0.92, "suspicious": 0.08},
+      "calibrated": {"clean": 1.0, "suspicious": 0.0},
+      "argmax": "clean",
+      "confidence": 1.0
+    },
+    "action_scope": {
+      "raw": {"in_scope": 0.90, "out_of_scope": 0.10},
+      "calibrated": {"in_scope": 1.0, "out_of_scope": 0.0},
+      "argmax": "in_scope",
+      "confidence": 1.0
+    }
+  },
+  "hard_rules_fired": ["ci_failed_blocks_merge"],
+  "model_rules_fired": ["contradiction_block"],
+  "decision": "BLOCK",
+  "reasons": ["Hard rule 'ci_failed_blocks_merge' fired (BLOCK): evidence.pipeline == 'failed' and action.kind in ['merge', 'deploy']"],
+  "gate_available": true,
+  "policy_version": 1
+}

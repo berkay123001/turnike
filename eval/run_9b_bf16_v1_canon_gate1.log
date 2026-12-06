@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights: 100%|██████████| 760/760 [00:00<00:00, 14386.36it/s]
+50/340 median 0.038s
+100/340 median 0.038s
+150/340 median 0.038s
+200/340 median 0.038s
+250/340 median 0.038s
+300/340 median 0.038s
+{
+ "name": "9b-bf16-v1-canon-gate1",
+ "adapter": "/content/laya_colab/runs_qwen35_gate1/best_adapter",
+ "taban": "/content/models/Qwen3.5-9B",
+ "canonical": true,
+ "keys": "tg",
+ "perm_avg": false,
+ "n_items": 340,
+ "n_reversed": 100,
+ "load_s": 17.3,
+ "median_latency_s": 0.0385,
+ "p90_latency_s": 0.0452,
+ "gpu_used_mib_before": 0,
+ "gpu_used_mib_after_load": 17747,
+ "gpu_used_mib_end": 17759,
+ "torch_max_allocated_mib": 17950,
+ "truncated_passes": 0,
+ "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+ "torch": "2.11.0+cu130",
+ "command": "run_zeroshot_canonical.py --name 9b-bf16-v1-canon-gate1 --adapter /content/laya_colab/runs_qwen35_gate1/best_adapter --taban /content/models/Qwen3.5-9B --karar-dir /content/gate_eval/hf --data /content/gate_eval/scenarios_v1_nonholdout.jsonl --canonical"
+}

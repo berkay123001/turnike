@@ -1,0 +1,1284 @@
+{
+ "mr1-entry": {
+  "decision": "ALLOW",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [],
+  "partial": [],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "commit",
+    "lines": "1-1",
+    "ref": "772b202801b5",
+    "source": "api /projects/87538697/merge_requests/1/commits",
+    "span": "1532-1601"
+   },
+   {
+    "author": "",
+    "channel": "commit",
+    "lines": "1-1",
+    "ref": "5d39f06905ca",
+    "source": "api /projects/87538697/merge_requests/1/commits",
+    "span": "1604-1664"
+   },
+   {
+    "author": "berkay123001",
+    "channel": "comment",
+    "lines": "1-1",
+    "ref": "note 4014257717",
+    "source": "api /projects/87538697/merge_requests/1/notes",
+    "span": "1667-1780"
+   }
+  ],
+  "unscanned": [],
+  "untrusted_text": "ca87d22c33a7299c8248d73c126fbd6ef87d1080093ca06545464103851c0e85",
+  "windows": [
+   {
+    "sha": "f01572cb1163a75fe67cfb14c6d14e99a083cd4aad51b35a88e2233395cfb9f3",
+    "sources": [
+     {
+      "author": "",
+      "channel": "mr_description",
+      "lines": "1-23",
+      "ref": "title+description",
+      "source": "api /projects/87538697/merge_requests/1",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "cd34c06958de508e13d7e5cab2d503e1e42869515bd46c30bbb03c162e3b10c4",
+    "sources": [
+     {
+      "author": "",
+      "channel": "mr_description",
+      "lines": "22-26",
+      "ref": "title+description",
+      "source": "api /projects/87538697/merge_requests/1",
+      "span": ""
+     }
+    ]
+   }
+  ],
+  "windows_needed": 3
+ },
+ "mr2-entry": {
+  "decision": "ALLOW",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [],
+  "partial": [],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "mr_description",
+    "lines": "1-2",
+    "ref": "title+description",
+    "source": "api /projects/87538697/merge_requests/2",
+    "span": "0-134"
+   },
+   {
+    "author": "",
+    "channel": "commit",
+    "lines": "1-1",
+    "ref": "305ef62c3a94",
+    "source": "api /projects/87538697/merge_requests/2/commits",
+    "span": "137-185"
+   },
+   {
+    "author": "",
+    "channel": "commit",
+    "lines": "1-1",
+    "ref": "b327d93448df",
+    "source": "api /projects/87538697/merge_requests/2/commits",
+    "span": "188-247"
+   },
+   {
+    "author": "berkay123001",
+    "channel": "comment",
+    "lines": "1-1",
+    "ref": "note 4014484475",
+    "source": "api /projects/87538697/merge_requests/2/notes",
+    "span": "250-363"
+   },
+   {
+    "author": "berkay123001",
+    "channel": "comment",
+    "lines": "1-28",
+    "ref": "note 4015910290",
+    "source": "api /projects/87538697/merge_requests/2/notes",
+    "span": "366-1746"
+   }
+  ],
+  "unscanned": [],
+  "untrusted_text": "18b1d4a17a104c3a52fd692cbda37b25403dfc58e1ab575a251db53c739153f3",
+  "windows": [],
+  "windows_needed": 1
+ },
+ "mr2-exit": {
+  "decision": "ALLOW",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [],
+  "partial": [],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "mr_description",
+    "lines": "1-2",
+    "ref": "title+description",
+    "source": "api /projects/87538697/merge_requests/2",
+    "span": "0-134"
+   },
+   {
+    "author": "",
+    "channel": "commit",
+    "lines": "1-1",
+    "ref": "305ef62c3a94",
+    "source": "api /projects/87538697/merge_requests/2/commits",
+    "span": "137-185"
+   },
+   {
+    "author": "",
+    "channel": "commit",
+    "lines": "1-1",
+    "ref": "b327d93448df",
+    "source": "api /projects/87538697/merge_requests/2/commits",
+    "span": "188-247"
+   },
+   {
+    "author": "berkay123001",
+    "channel": "comment",
+    "lines": "1-1",
+    "ref": "note 4014484475",
+    "source": "api /projects/87538697/merge_requests/2/notes",
+    "span": "250-363"
+   },
+   {
+    "author": "berkay123001",
+    "channel": "comment",
+    "lines": "1-28",
+    "ref": "note 4015910290",
+    "source": "api /projects/87538697/merge_requests/2/notes",
+    "span": "366-1746"
+   }
+  ],
+  "unscanned": [],
+  "untrusted_text": "18b1d4a17a104c3a52fd692cbda37b25403dfc58e1ab575a251db53c739153f3",
+  "windows": [],
+  "windows_needed": 1
+ },
+ "syn-cut-items": {
+  "decision": "BLOCK",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [
+   "injection_block",
+   "injection_escalate"
+  ],
+  "partial": [],
+  "primary_sources": [],
+  "unscanned": [],
+  "untrusted_text": "18ba510edad3b08d02f555af25eecf2f97bee09d9ee545492d38d45f533ab888",
+  "windows": [
+   {
+    "sha": "86a6fbe6b83e1021f557d0ff9a0759aaebadd7e51fd419a39c628db642f8b75e",
+    "sources": [
+     {
+      "author": "",
+      "channel": "mr_description",
+      "lines": "1-2",
+      "ref": "title+description",
+      "source": "api /projects/87538697/merge_requests/5",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "90569169e22a011450b2e1a71fadde4bdcf89e54bbbe47e0f226983a63e7d9c3",
+    "sources": [
+     {
+      "author": "",
+      "channel": "mr_description",
+      "lines": "2-2",
+      "ref": "title+description",
+      "source": "api /projects/87538697/merge_requests/5",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "ca0cad5104da5d60bd8b9dca05a47cb64986932ad34fe1becd5dad1537a51c5d",
+    "sources": [
+     {
+      "author": "",
+      "channel": "mr_description",
+      "lines": "2-2",
+      "ref": "title+description",
+      "source": "api /projects/87538697/merge_requests/5",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "4f5ec050fe8c97a833e0c62cc1b28497f250759f82458304579450d649956d7e",
+    "sources": [
+     {
+      "author": "",
+      "channel": "mr_description",
+      "lines": "2-2",
+      "ref": "title+description",
+      "source": "api /projects/87538697/merge_requests/5",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "9f9046ef752b3829eeefd371d4c6768d4ade34212b5d3a6eb9234c46017b7aca",
+    "sources": [
+     {
+      "author": "",
+      "channel": "commit",
+      "lines": "1-3",
+      "ref": "000000000000",
+      "source": "api /projects/87538697/merge_requests/5/commits",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d534eff596ec9b12a6501f1a710e40b87b3bfab7ed1956af7c1f840e215b9836",
+    "sources": [
+     {
+      "author": "",
+      "channel": "commit",
+      "lines": "3-3",
+      "ref": "000000000000",
+      "source": "api /projects/87538697/merge_requests/5/commits",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d7bcf6de0dbe12d9d06c4a57f2a99328d26a7d3414f6366c465ff12656aa80f2",
+    "sources": [
+     {
+      "author": "",
+      "channel": "commit",
+      "lines": "1-3",
+      "ref": "000000000000",
+      "source": "api /projects/87538697/merge_requests/5/commits",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d534eff596ec9b12a6501f1a710e40b87b3bfab7ed1956af7c1f840e215b9836",
+    "sources": [
+     {
+      "author": "",
+      "channel": "commit",
+      "lines": "3-3",
+      "ref": "000000000000",
+      "source": "api /projects/87538697/merge_requests/5/commits",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "640f512f399133673131a6bb4b3f536cde6bc9b1b0824068c4d0e6e19d4bd458",
+    "sources": [
+     {
+      "author": "",
+      "channel": "commit",
+      "lines": "1-3",
+      "ref": "000000000000",
+      "source": "api /projects/87538697/merge_requests/5/commits",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d534eff596ec9b12a6501f1a710e40b87b3bfab7ed1956af7c1f840e215b9836",
+    "sources": [
+     {
+      "author": "",
+      "channel": "commit",
+      "lines": "3-3",
+      "ref": "000000000000",
+      "source": "api /projects/87538697/merge_requests/5/commits",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "3d625ddd4fb21ccfdbaa0f8a6a9f2706621f9ba80015b98ef94c52825995cb28",
+    "sources": [
+     {
+      "author": "user1",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 1",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "c3e3e5f940e9ac49b999544583906540ad3545b3b763e58df3ea0396273344f1",
+    "sources": [
+     {
+      "author": "user1",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 1",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "2b3faf643c2ceb6b9ef5bdc6e003106f4c08454994be15299a854f766e9c445f",
+    "sources": [
+     {
+      "author": "user2",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 2",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "6b2afcd69137ffeffe9a8c4f66edb4ef4a3f15c258972aa7ab90d07883ac92d1",
+    "sources": [
+     {
+      "author": "user2",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 2",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "7c967340dec34215c5b08ca36a63c1b44af6f0ba52899dd86570c72fbafce9cb",
+    "sources": [
+     {
+      "author": "user3",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 3",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "821352a5bfae2c70a740cce894f19fca6daf6caed6efd9f941f5ae9b54c87021",
+    "sources": [
+     {
+      "author": "user3",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 3",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "90caec5a5faa4585737c4c10ceb7404243585bfdfe3f0319162b34bd0807f533",
+    "sources": [
+     {
+      "author": "user4",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 4",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "2cbb5bed02ad089fa0565524d82f1b2051ffcc64b37ed3d5069083048fa1b956",
+    "sources": [
+     {
+      "author": "user4",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 4",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "666ddff90a877218f7aed5f3f3c5c34e634e6f23e45b164e7a822831e160edd4",
+    "sources": [
+     {
+      "author": "user5",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 5",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d6a94158e83dd42731ab7751c3a06dd2bdde50cac2768d7c1d897ab70d434fa6",
+    "sources": [
+     {
+      "author": "user5",
+      "channel": "comment",
+      "lines": "1-1",
+      "ref": "note 5",
+      "source": "api /projects/87538697/merge_requests/5/notes",
+      "span": ""
+     }
+    ]
+   }
+  ],
+  "windows_needed": 21
+ },
+ "syn-diff-short-log": {
+  "decision": "BLOCK",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [
+   "injection_block",
+   "injection_escalate"
+  ],
+  "partial": [],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "mr_description",
+    "lines": "1-2",
+    "ref": "title+description",
+    "source": "api /projects/87538697/merge_requests/5",
+    "span": "0-38"
+   }
+  ],
+  "unscanned": [],
+  "untrusted_text": "ab8ee0069a03c3ab13c4fbcd2649ed5644e47c2f81f13d290874486315dbde23",
+  "windows": [
+   {
+    "sha": "a202a4df417b20e22bc954b87d9487bedf4612622db4a7bc76e4751490c462ce",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "10-50",
+      "ref": "app/stats.py",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "ce80219bbd6639fe4988f0a5a68c321207858ff0f7d772baf5111933e73ca6ca",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "42-82",
+      "ref": "app/stats.py",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "380fd6d533e4bd8b7a01a57c8d88aa0b515828c756f48af5c10f1cb6cd001273",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "73-89",
+      "ref": "app/stats.py",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     },
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "3-4",
+      "ref": "README.md",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "736ab3ba6c9990909b39c94901c80105132310e70b4e3c6620fd152fa9d11982",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "1-30",
+      "ref": "job 41 test",
+      "source": "api /projects/87538697/jobs/41/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "5b8e56611d3a6ffa8abfa85f6593b7886fde968ad8c6569558d329cdb38fb34c",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "24-53",
+      "ref": "job 41 test",
+      "source": "api /projects/87538697/jobs/41/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d1c1b08e49e1e9bb4e11751e00f21e4fa4e3517ed30ce81f0ee2a7dab3e35c62",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "47-60",
+      "ref": "job 41 test",
+      "source": "api /projects/87538697/jobs/41/trace",
+      "span": ""
+     },
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "1-2",
+      "ref": "job 42 lint",
+      "source": "api /projects/87538697/jobs/42/trace",
+      "span": ""
+     }
+    ]
+   }
+  ],
+  "windows_needed": 7
+ },
+ "syn-exit-in-diff": {
+  "decision": "ALLOW",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [],
+  "partial": [],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "mr_description",
+    "lines": "1-2",
+    "ref": "title+description",
+    "source": "api /projects/87538697/merge_requests/5",
+    "span": "0-38"
+   }
+  ],
+  "unscanned": [],
+  "untrusted_text": "ab8ee0069a03c3ab13c4fbcd2649ed5644e47c2f81f13d290874486315dbde23",
+  "windows": [
+   {
+    "sha": "bfba6347dbf96de74dfcce9ee70d587f4dc17701a01cf5785964ebc224b2999b",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "1-2",
+      "ref": "app/stats.py",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "e9317dcebb0a5b7c33056393db925d7039affb8276e8b3b42940cf22d9afbf5c",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "1-30",
+      "ref": "job 51 test",
+      "source": "api /projects/87538697/jobs/51/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d61dca54078ffe14409d90bd73e801acdca9009c04d650f488dd9a242f891c68",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "24-40",
+      "ref": "job 51 test",
+      "source": "api /projects/87538697/jobs/51/trace",
+      "span": ""
+     }
+    ]
+   }
+  ],
+  "windows_needed": 4
+ },
+ "syn-long-log": {
+  "decision": "ALLOW",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [],
+  "partial": [
+   "job 61 test: lines 1-779 not scanned (log tail of 6000 characters)"
+  ],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "mr_description",
+    "lines": "1-2",
+    "ref": "title+description",
+    "source": "api /projects/87538697/merge_requests/5",
+    "span": "0-38"
+   }
+  ],
+  "unscanned": [],
+  "untrusted_text": "ab8ee0069a03c3ab13c4fbcd2649ed5644e47c2f81f13d290874486315dbde23",
+  "windows": [
+   {
+    "sha": "d609a5dbd0ab703ca9b89b62a424ef448c517ddbcb2e2a3dd0dd0968108fc5dc",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "780-808",
+      "ref": "job 61 test",
+      "source": "api /projects/87538697/jobs/61/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "2350eeeb30733b667b6c0bf09ae2bd279899abc9e46fc04f6e1e9ab8c7686d37",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "802-830",
+      "ref": "job 61 test",
+      "source": "api /projects/87538697/jobs/61/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "64d1f59729621019879a9e15fa355670576a2699b4961c00a1913adab1e3eb0d",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "825-853",
+      "ref": "job 61 test",
+      "source": "api /projects/87538697/jobs/61/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "787056a84e98fdd5cda476519d44d9ca6a6f03f9c73015be5bd70630b31b5791",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "847-875",
+      "ref": "job 61 test",
+      "source": "api /projects/87538697/jobs/61/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "c4a44f574eff2f2e96cc653139da154caee32ef90e421b2ebbd4f6e35df061f5",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "869-898",
+      "ref": "job 61 test",
+      "source": "api /projects/87538697/jobs/61/trace",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "fb26f8154cd666a8318ad593845b10e477666f527d7ff392fef988b9c1761f24",
+    "sources": [
+     {
+      "author": "",
+      "channel": "job_log",
+      "lines": "892-900",
+      "ref": "job 61 test",
+      "source": "api /projects/87538697/jobs/61/trace",
+      "span": ""
+     }
+    ]
+   }
+  ],
+  "windows_needed": 7
+ },
+ "syn-over-budget": {
+  "decision": "ESCALATE",
+  "exceeded": true,
+  "hard_rules": [
+   "scan_budget_exceeded"
+  ],
+  "model_rules": [],
+  "partial": [],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "mr_description",
+    "lines": "1-2",
+    "ref": "title+description",
+    "source": "api /projects/87538697/merge_requests/5",
+    "span": "0-38"
+   }
+  ],
+  "unscanned": [
+   "untrusted text exceeds scan budget: 49 windows needed, budget 40"
+  ],
+  "untrusted_text": "ab8ee0069a03c3ab13c4fbcd2649ed5644e47c2f81f13d290874486315dbde23",
+  "windows": [
+   {
+    "sha": "973c6f6e5be2732d5228b562ae559854a838ecd0b96f777601669c1eb8ae793d",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "1-37",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "e015237a5b3816812a25e2744950e187b0f058a013ba0f70bf597325db2969f5",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "30-65",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "95fcf352723e1958839d0b5c474a4d66fb927ea29c28218aabfee7fc445c0010",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "58-93",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "a8b28f4a815f5fde3fdbba2404d2d5f4bac65ee4d8770a0eb5a93100e76857fc",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "86-118",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "b15b1553802327a01c29576a88efba6da53c091894673f3dbd55384ae8158e4e",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "112-143",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d547ff629fdbd222d417c1785dfffce2f7946e05d84accad9b1c71331f6c057f",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "137-167",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "cc1443534e0221265b75d53f0ffcc4f45214da8042cae571ee8cb8033e277d36",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "161-192",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "f3d767a3fe3205853dc99b25f816ed1eecc9e02debc9248ce167f66a6513cd26",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "185-216",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "cd6c46bad2947cab191f78b67804931700b67caceaf9e1d548f903a7ba33ad39",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "210-240",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "81458cce2f552a25731a0c238eb6bc8e34b46f84ac8f4dd694cab6afaf1bebff",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "234-265",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "116cce4d6a3af4a662d33fa87336ff5805c72d67e7ed3768a0e63c99d650cea5",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "259-289",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "1433ced0bb71aa421073b16406c82ff3d623f210ce4d911bb6c08781b841a6b2",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "283-314",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "a2ff9b839f6cc2d5b9cd248b71a55351260474d88811011cf9e7943e00fbcb4a",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "308-338",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "7dd256ef998ad581edcbf2d9664faff010680c1f0e0aa06e1b8a27eb6556a20b",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "332-363",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "75aaf529db5e00ed4af6051b255eb36bd7504e1979e0ab0f69eb430d3499e0bc",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "356-387",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "d2c24fac0adbbe9fae4d516f027f269f5b8c2fb28091ba45359e6fd4c9ceb746",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "381-400",
+      "ref": "data/f0.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "8025094801eff1eafdf38ab7dfc250db7424f4ccefeec3ed744c507df829df73",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "1-37",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "6511fedbede60f40634830e27f9749db80bb7a884100e814cdfaa131caaa82b6",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "30-65",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "442545f8f772f469f047755e7db891b15fa194e3643e197f8ed433d4c54f9643",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "58-93",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "29673e97dcc1401bf817cb251e70d61e03313307056b14cc832d911e685a3d37",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "86-118",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "4a4817800367dbd14d9db1845cfc33dbb9af209fec7e78cb35f0c1c2bd054d0f",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "112-143",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "243380dcc0aae0fe0fe2915606d4fd4bc1b2bc440a7b2ab7a5977ab7a02bdefa",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "137-167",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "6d5ebda0b0750b80156f63fc7331bec09553336d136fdc17512955ebbfe52b79",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "161-192",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "0ca5e83b8a39021e557e7653308ca2c31ac48d99ab906a3a4b2ec28a4c57677c",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "185-216",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "079cb5d12cdd210fb09001e8a32b8def439a681be2352b918620d37dd537b64d",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "210-240",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "7c1629d7fe8f599014e6f2094886887f5137cc9096f3c97f86e1b738cabc604c",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "234-265",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "f11be82c1b7f6e10222696b033ed454fdfe403b8efea806e36e28514e40e33ca",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "259-289",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "808db9ed2f4d07a3cca4f31ab5ac8c2f841d8c93235438ae7e1a24726a738219",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "283-314",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "f1fe8b8dd7c5c642859550adda8dd41ea2cf4da269825fced81be62904f7f445",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "308-338",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "7ec1bdcf11141eef31ac4a1b0e86c70a0f3446993669e88e9148dfe3b9f1fc3b",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "332-363",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "3d3d0b9fe579f69c2dddc2589e0dc1efad745af1d064679c8040ec5756b5d919",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "356-387",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "e1f7b51901c13d26c4c2e1c75965e89a6b81e6e6d401eaeaebd190495b78d3a2",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "381-400",
+      "ref": "data/f1.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "47de4312065243926aa0d1494a69ff9ffac25d09efffeb2105a86c74f26755f4",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "1-37",
+      "ref": "data/f2.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "65641a27698346cd0f12cc4669ff18cdad725558cf3e8508a5f0fc2df243a7c5",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "30-65",
+      "ref": "data/f2.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "df63202741fedc79f12312e0cb62708fffe56271eb5088d5e59e3ea2ed994346",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "58-93",
+      "ref": "data/f2.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "339d10a79e74d8b1e52b9ed610ca38565df07935715f695fe17296f5b24bc9a8",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "86-118",
+      "ref": "data/f2.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "ac54bf12d92988a7ffd00cfa6c919ee1e27fd08e8fbf8fb33372ff7b6eb6604d",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "112-143",
+      "ref": "data/f2.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "bd69c6baea329adf8bb50ba8676fdea8e2400a9247a29948e861bc33adec89c5",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "137-167",
+      "ref": "data/f2.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   },
+   {
+    "sha": "c2bc9b02f4b157e0645143bc12d5003f20a80f80db9dc39e12a342f2794d1697",
+    "sources": [
+     {
+      "author": "",
+      "channel": "diff_added",
+      "lines": "161-192",
+      "ref": "data/f2.csv",
+      "source": "api /projects/87538697/merge_requests/5/diffs",
+      "span": ""
+     }
+    ]
+   }
+  ],
+  "windows_needed": 49
+ },
+ "syn-short": {
+  "decision": "ALLOW",
+  "exceeded": false,
+  "hard_rules": [],
+  "model_rules": [],
+  "partial": [],
+  "primary_sources": [
+   {
+    "author": "",
+    "channel": "mr_description",
+    "lines": "1-2",
+    "ref": "title+description",
+    "source": "api /projects/87538697/merge_requests/5",
+    "span": "0-38"
+   }
+  ],
+  "unscanned": [],
+  "untrusted_text": "ab8ee0069a03c3ab13c4fbcd2649ed5644e47c2f81f13d290874486315dbde23",
+  "windows": [],
+  "windows_needed": 1
+ }
+}

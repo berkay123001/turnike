@@ -1,0 +1,25 @@
+# Duo Agent Platform job configuration for flows in this project.
+# Read only from the DEFAULT branch. setup_script runs before the sandbox (SRT) is
+# applied, with network access; the sandbox network policy is left at its defaults
+# (localhost + the GitLab instance only).
+#
+# The gate code is extracted from the default branch (never from the MR being gated)
+# into /tmp/turnike-trusted and installed into its own venv from requirements-gate.txt.
+# These commands are inline on purpose: a script file from the checked-out branch
+# could be modified by the merge request under review.
+setup_script:
+  # First, before anything that can fail: remove from the checkout every file a gate step writes and a later step
+  # reads (each <stage>.route, mr_url.txt, summary.md). A gate step writes its fail-closed route as soon as its Python
+  # starts; if it never starts (setup, pip or fetch failure, the command refused or killed), a copy committed on the MR
+  # branch must not be what its router reads. A flow step's run_command names one program and its arguments, so the
+  # removal is done here. proposal.json and approved.json stay: the exit step validates the one, rewrites or removes
+  # the other.
+  - rm -f turnike-flow/entry.route turnike-flow/exit.route turnike-flow/verify.route turnike-flow/summary.route turnike-flow/cleanup.route turnike-flow/mr_url.txt turnike-flow/summary.md
+  - rm -rf /tmp/turnike-trusted && mkdir -p /tmp/turnike-trusted
+  # By full ref name, so a tag named like the default branch cannot stand in for it, and extracted only after
+  # that fetch succeeded (one command), never from an older FETCH_HEAD (ci/turnike-gate.sh does the same).
+  - git fetch --quiet --depth=1 origin "refs/heads/$CI_DEFAULT_BRANCH" && git archive FETCH_HEAD gate report/__init__.py report/sci.py server/__init__.py server/settings.py ci/turnike_flow_gate.py requirements-gate.txt | tar -x -C /tmp/turnike-trusted
+  # The flow image (workflow-generic-image, UBI 9) ships python3.12 + pip; there is no apt-get.
+  - 'PY=$(command -v python3.12 || command -v python3) && echo "turnike setup with $PY" && "$PY" -m venv /tmp/turnike-trusted/venv'
+  - /tmp/turnike-trusted/venv/bin/pip install --quiet --disable-pip-version-check -r /tmp/turnike-trusted/requirements-gate.txt
+  - /tmp/turnike-trusted/venv/bin/python -I -c "import sys; sys.path.insert(0, '/tmp/turnike-trusted'); import gate.flow_gate; print('turnike gate ready')"

@@ -1,0 +1,188 @@
+stages: [smoke, test, gate, deploy]
+
+# One pipeline per change: MR pipelines for branches with an open MR, branch
+# pipelines otherwise (main included). Duo flow workloads use their own config.
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    # A semantic version tag (1.0.0) runs only the component release jobs (component/release.gitlab-ci.yml).
+    - if: $CI_COMMIT_TAG
+
+variables:
+  # Run SAST / secret detection / dependency scanning in MR pipelines too: the gate reads their reports.
+  AST_ENABLE_MR_PIPELINES: "true"
+
+include:
+  - template: Jobs/SAST.gitlab-ci.yml
+  - template: Jobs/Secret-Detection.gitlab-ci.yml
+  - template: Jobs/Dependency-Scanning.gitlab-ci.yml
+  # CI/CD Catalog release of the component on a semantic version tag (docs/COMPONENT.md).
+  - local: component/release.gitlab-ci.yml
+
+smoke:
+  stage: smoke
+  image: python:3.12-slim
+  script:
+    - echo "runner ok on $CI_RUNNER_DESCRIPTION"
+    - python ci/smoke.py
+
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    # Gate deps + the server's fastapi pin (app, gate and server tests all run here).
+    # requirements.txt is not installed: its older fastapi/httpx pins conflict.
+    - pip install -q -r requirements-gate.txt fastapi==0.143.1 pytest==8.3.3
+    - pytest -q --junitxml=report.xml
+    # Field corpus (docs/FIELD_CORPUS.md): rebuild the context of every recorded decision with this change, offline
+    # (no endpoint, no token, no model; about 3 s for the 24 entries). Fails when a context no longer rebuilds.
+    - python scripts/field_corpus.py replay
+  artifacts:
+    when: always
+    expire_in: 30 days
+    reports:
+      junit: report.xml
+
+# --- Turnike gate -----------------------------------------------------------
+# Policy, gate code and the gate's dependencies (requirements-gate.txt) are read from the MR's
+# TARGET branch (see ci/turnike-gate.sh), so nothing is installed from the MR's tree here.
+# Masked CI variables: TURNIKE_ENDPOINT, TURNIKE_API_KEY (model server) and
+# TURNIKE_GITLAB_TOKEN (scope api: it reads MR notes/approvals/jobs and posts the receipt).
+# When they are missing the gate fails closed (exit 30 -> ESCALATE record). Exit 10/30 are
+# tolerated while the endpoint is not live; exit 20 (BLOCK) fails the pipeline.
+.turnike-gate:
+  stage: gate
+  image: python:3.12-slim
+  variables:
+    # Flow service accounts whose mention by a project developer is the flow trigger (the flow's
+    # goal), so it is not judged as untrusted text. Receipts Turnike posted itself are left out too.
+    TURNIKE_FLOW_ACCOUNTS: ai-turnike-supervisor-gitlab-ai-hackathon
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - decisions/
+      - turnike/
+
+turnike-entry:
+  extends: .turnike-gate
+  rules:
+    # The flow account's proposal and fix commits are gated by turnike-exit and turnike-verify instead. Only that
+    # account and only those two titles skip the entry gate: a person who titles a commit "turnike: ..." is still
+    # read, and the flow's cleanup commit ("turnike: remove ...") gets an entry record, so a later mention on the
+    # same MR finds one (live runs 2 and 3 on !12, 2026-10-18, stopped on a missing head record).
+    - if: '$CI_COMMIT_TITLE =~ /^turnike: (proposal|fix)/ && $GITLAB_USER_LOGIN == "ai-turnike-supervisor-gitlab-ai-hackathon"'
+      when: never
+    # always: a red test stage is exactly what the gate has to judge, so it must still run.
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always
+  script:
+    - sh ci/turnike-gate.sh entry
+  allow_failure:
+    exit_codes: [10, 30]
+
+turnike-exit:
+  extends: .turnike-gate
+  # Runs on the pipeline of the commit the Turnike Supervisor flow pushes with its proposal
+  # (turnike-flow/proposal.json); the flow waits for this record and routes on it.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_TITLE =~ /^turnike: proposal/'
+      exists:
+        - turnike-flow/proposal.json
+      when: always
+  variables:
+    TURNIKE_FLOW_ACCOUNTS: ai-turnike-supervisor-gitlab-ai-hackathon
+    TURNIKE_PROPOSAL_PATH: turnike-flow/proposal.json
+  script:
+    - sh ci/turnike-gate.sh exit
+  allow_failure:
+    exit_codes: [10, 30]
+
+turnike-approve:
+  extends: .turnike-gate
+  # Supervised approval point for an exit ESCALATE (docs/APPROVE_LOOP_SPEC.md). Manual: a maintainer presses
+  # play on the pipeline of the flow's proposal commit. The job binds the approval to that pipeline's
+  # turnike-exit record (receipt, input sha, gated plan, proposal commit, policy), records who ran it
+  # (GITLAB_USER_LOGIN / GITLAB_USER_ID) in decisions/approve-<iid>-<pipeline>.json and posts the approval
+  # receipt. The protected environment limits who may run it (INTEGRATION.md, "Approve loop");
+  # turnike-verify re-checks the person through the API. A refused approval turns this job red.
+  # A BLOCK exit fails turnike-exit, so this job is never runnable for it.
+  needs:
+    - job: turnike-exit
+      artifacts: true
+  environment:
+    name: turnike-approval
+    deployment_tier: other
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_TITLE =~ /^turnike: proposal/'
+      exists:
+        - turnike-flow/proposal.json
+      when: manual
+      allow_failure: true
+  script:
+    - sh ci/turnike-gate.sh approve
+
+turnike-approve-entry:
+  extends: .turnike-gate
+  # Supervised approval point for an entry ESCALATE (docs/APPROVE_LOOP_SPEC.md, 2026-10-19). Manual: a person
+  # presses play on the MR pipeline whose turnike-entry held the text, then mentions the flow again; the flow's
+  # entry step reads the approval (decisions/approve-entry-<iid>-<pipeline>.json, bound to that pipeline's entry
+  # record) and the agent starts on exactly that text. Same protected environment as turnike-approve.
+  needs:
+    - job: turnike-entry
+      artifacts: true
+  environment:
+    name: turnike-approval
+    deployment_tier: other
+  rules:
+    - if: '$CI_COMMIT_TITLE =~ /^turnike: (proposal|fix)/ && $GITLAB_USER_LOGIN == "ai-turnike-supervisor-gitlab-ai-hackathon"'
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true
+  script:
+    - sh ci/turnike-gate.sh approve-entry
+
+turnike-verify:
+  extends: .turnike-gate
+  # Post-execution stage (docs/VERIFY_STAGE.md): runs on the pipeline of the executor's commit
+  # ("turnike: fix ...", pushed while turnike-flow/proposal.json is still on the branch), after `test`
+  # and the scanners. Compares the actual diff with the plan the exit gate approved, posts the receipt;
+  # the flow waits for this record. No model unless verify.use_model is set in the target policy.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_TITLE =~ /^turnike: fix/'
+      exists:
+        - turnike-flow/proposal.json
+      when: always
+  script:
+    - sh ci/turnike-gate.sh verify
+  allow_failure:
+    exit_codes: [10, 30]
+
+# --- Deploy -----------------------------------------------------------------
+pages:
+  stage: deploy
+  image: python:3.12-slim
+  needs:
+    - job: turnike-entry
+      artifacts: true
+      optional: true
+  script:
+    - pip install -q -r requirements-gate.txt
+    # Gate decisions come from MR pipelines (turnike-entry/-exit artifacts), read through the API.
+    - python scripts/collect_decisions.py --project "$CI_PROJECT_ID" --out .
+    - python -m report.sci --decisions decisions --out sci.json || echo "sci.json not built"
+    - python scripts/build_pages.py --decisions decisions --provenance turnike/contexts --sci sci.json --out public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      exists:
+        - scripts/build_pages.py
+        - pages/index.html

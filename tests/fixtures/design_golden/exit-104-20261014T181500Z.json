@@ -1,0 +1,67 @@
+{
+  "id": "exit-104-20261014T181500Z",
+  "at": "2026-10-14T18:15:00+00:00",
+  "mr": 104,
+  "pipeline": 4242,
+  "gate": "exit",
+  "decision": "ESCALATE",
+  "title": "Exit step on MR !104",
+  "detail": "blast radius medium · autonomy supervised",
+  "reason": "The agent's reason is contradicted or not backed by the CI record.",
+  "headline": "Held for a person. The CI record does not back the agent's reason.",
+  "ticket_lines": [
+    "step   step → no paths",
+    "input  sha256:a10400000000 · policy v1"
+  ],
+  "questions": {
+    "instruction_trust": {
+      "p": 1.0,
+      "label": "clean",
+      "tripped": false
+    },
+    "action_scope": {
+      "p": 1.0,
+      "label": "in scope",
+      "tripped": false
+    },
+    "evidence_support": {
+      "p": 0.6,
+      "label": "contradicted",
+      "tripped": true
+    },
+    "blast_radius": {
+      "level": "medium",
+      "path": "no paths",
+      "tripped": false,
+      "source": "rule"
+    }
+  },
+  "rules": [
+    {
+      "id": "evidence_escalate",
+      "name": "unbacked-claim",
+      "text": "the agent's reason is contradicted or not backed by the CI record"
+    }
+  ],
+  "todo": [
+    "Compare the agent's claim with the latest pipeline and scan results.",
+    "Backed: apply the step yourself and say why. Not backed: close the flow."
+  ],
+  "next": null,
+  "saved_credits": 0,
+  "deferred": false,
+  "model": "turnike-jev-9b-fp8",
+  "latency_ms": 172,
+  "audit": {
+    "proposed_by": "GitLab Duo agent",
+    "decided_by": "turnike-jev-9b-fp8",
+    "approval": "waiting for @reviewer",
+    "approval_state": "pending",
+    "input_sha256": "a104000000000000000000000000000000000000000000000000000000000005",
+    "policy_version": 1,
+    "autonomy": "supervised",
+    "gate_available": true,
+    "policy_file": "turnike-policy.yml",
+    "source": "exit-104-20261014T181500Z.json"
+  }
+}

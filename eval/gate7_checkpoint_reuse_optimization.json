@@ -1,0 +1,5 @@
+{
+  "worker_sha256": "b2e344d4a160bbf64123187c30a84e7ce068079d2c600fd7b45f95437bc08ec1",
+  "selection_changed": false,
+  "reason": "Avoid loading step310 after all matching frozen reference outputs are present; every dataset ID/count is checked before skip."
+}

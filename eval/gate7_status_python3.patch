@@ -1,0 +1,11 @@
+--- a/vm/kontrol_gate7.py
++++ b/vm/kontrol_gate7.py
+@@ -5,7 +5,7 @@
+ def sh(c):
+     return subprocess.run(["bash", "-c", c], capture_output=True, text=True).stdout.strip()
+ print("ZINCIR", "VAR" if sh("pgrep -f 'zincir_gate[7].sh'") else "YOK")
+-print("EGITIM", "VAR" if sh("pgrep -f 'python -u train_qwe[n]35_gate1'") else "YOK")
++print("EGITIM", "VAR" if sh("pgrep -f 'python[0-9.]* -u train_qwe[n]35_gate1'") else "YOK")
+ for l in sh(f"cat {V}/zincir.log 2>/dev/null").splitlines():
+     print("Z|", l)
+ if os.path.exists(f"{V}/progress.json"):

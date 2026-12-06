@@ -1,0 +1,88 @@
+
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/760 [00:00<04:52,  2.59it/s]
+Loading weights:   0%|          | 2/760 [00:01<10:25,  1.21it/s]
+Loading weights:   2%|▏         | 12/760 [00:01<01:12, 10.25it/s]
+Loading weights:   3%|▎         | 23/760 [00:01<00:35, 20.87it/s]
+Loading weights:   4%|▍         | 29/760 [00:01<00:29, 24.92it/s]
+Loading weights:   5%|▌         | 40/760 [00:02<00:19, 36.89it/s]
+Loading weights:   6%|▌         | 47/760 [00:02<00:18, 39.48it/s]
+Loading weights:   7%|▋         | 53/760 [00:02<00:16, 42.87it/s]
+Loading weights:   8%|▊         | 62/760 [00:02<00:13, 51.60it/s]
+Loading weights:   9%|▉         | 69/760 [00:02<00:14, 48.26it/s]
+Loading weights:  10%|█         | 79/760 [00:02<00:11, 58.14it/s]
+Loading weights:  11%|█▏        | 86/760 [00:02<00:11, 59.81it/s]
+Loading weights:  12%|█▏        | 93/760 [00:02<00:11, 60.46it/s]
+Loading weights:  13%|█▎        | 100/760 [00:03<00:12, 52.02it/s]
+Loading weights:  14%|█▍        | 106/760 [00:03<00:12, 52.65it/s]
+Loading weights:  15%|█▌        | 115/760 [00:03<00:10, 60.38it/s]
+Loading weights:  16%|█▌        | 122/760 [00:03<00:12, 52.00it/s]
+Loading weights:  17%|█▋        | 132/760 [00:03<00:10, 60.96it/s]
+Loading weights:  18%|█▊        | 139/760 [00:03<00:09, 62.19it/s]
+Loading weights:  19%|█▉        | 146/760 [00:03<00:10, 60.67it/s]
+Loading weights:  20%|██        | 153/760 [00:03<00:11, 52.57it/s]
+Loading weights:  21%|██        | 159/760 [00:04<00:11, 53.12it/s]
+Loading weights:  22%|██▏       | 168/760 [00:04<00:09, 60.18it/s]
+Loading weights:  23%|██▎       | 175/760 [00:04<00:11, 52.01it/s]
+Loading weights:  24%|██▍       | 185/760 [00:04<00:09, 61.31it/s]
+Loading weights:  25%|██▌       | 192/760 [00:04<00:09, 61.70it/s]
+Loading weights:  26%|██▌       | 199/760 [00:04<00:08, 62.59it/s]
+Loading weights:  27%|██▋       | 206/760 [00:04<00:10, 51.27it/s]
+Loading weights:  28%|██▊       | 212/760 [00:05<00:10, 52.73it/s]
+Loading weights:  29%|██▉       | 221/760 [00:05<00:09, 59.07it/s]
+Loading weights:  30%|███       | 228/760 [00:05<00:10, 52.07it/s]
+Loading weights:  31%|███▏      | 238/760 [00:05<00:08, 61.81it/s]
+Loading weights:  32%|███▏      | 245/760 [00:05<00:08, 62.73it/s]
+Loading weights:  33%|███▎      | 252/760 [00:05<00:08, 61.07it/s]
+Loading weights:  34%|███▍      | 259/760 [00:05<00:09, 53.65it/s]
+Loading weights:  35%|███▍      | 265/760 [00:05<00:09, 53.49it/s]
+Loading weights:  36%|███▌      | 274/760 [00:06<00:07, 60.92it/s]
+Loading weights:  37%|███▋      | 281/760 [00:06<00:09, 51.86it/s]
+Loading weights:  38%|███▊      | 291/760 [00:06<00:07, 60.06it/s]
+Loading weights:  39%|███▉      | 298/760 [00:06<00:07, 60.81it/s]
+Loading weights:  40%|████      | 305/760 [00:06<00:07, 61.41it/s]
+Loading weights:  41%|████      | 312/760 [00:06<00:08, 53.21it/s]
+Loading weights:  42%|████▏     | 318/760 [00:06<00:08, 52.72it/s]
+Loading weights:  43%|████▎     | 327/760 [00:06<00:07, 61.16it/s]
+Loading weights:  44%|████▍     | 334/760 [00:07<00:08, 52.33it/s]
+Loading weights:  45%|████▌     | 344/760 [00:07<00:06, 61.98it/s]
+Loading weights:  46%|████▌     | 351/760 [00:07<00:06, 61.86it/s]
+Loading weights:  47%|████▋     | 358/760 [00:07<00:06, 60.39it/s]
+Loading weights:  48%|████▊     | 365/760 [00:07<00:07, 51.40it/s]
+Loading weights:  49%|████▉     | 371/760 [00:07<00:07, 52.84it/s]
+Loading weights:  50%|█████     | 380/760 [00:07<00:06, 60.16it/s]
+Loading weights:  51%|█████     | 387/760 [00:08<00:07, 52.51it/s]
+Loading weights:  52%|█████▏    | 397/760 [00:08<00:05, 61.34it/s]
+Loading weights:  53%|█████▎    | 404/760 [00:08<00:05, 61.08it/s]
+Loading weights:  54%|█████▍    | 411/760 [00:08<00:05, 60.50it/s]
+Loading weights:  55%|█████▌    | 418/760 [00:08<00:06, 52.25it/s]
+Loading weights:  56%|█████▌    | 424/760 [00:08<00:06, 52.63it/s]
+Loading weights:  66%|██████▋   | 505/760 [00:08<00:01, 237.19it/s]
+Loading weights:  74%|███████▍  | 563/760 [00:08<00:00, 324.08it/s]
+Loading weights:  83%|████████▎ | 634/760 [00:09<00:00, 426.60it/s]
+Loading weights:  95%|█████████▍| 719/760 [00:09<00:00, 543.31it/s]
+Loading weights: 100%|██████████| 760/760 [00:09<00:00, 82.36it/s] 
+50/340 median 0.178s
+100/340 median 0.179s
+150/340 median 0.179s
+200/340 median 0.179s
+250/340 median 0.179s
+300/340 median 0.180s
+{
+ "name": "9b-fp8",
+ "adapter": null,
+ "taban": "<models>/turnike-9b-fp8",
+ "n_items": 340,
+ "n_invariance": 100,
+ "load_s": 13.9,
+ "median_latency_s": 0.1797,
+ "p90_latency_s": 0.2034,
+ "gpu_used_mib_before": 15,
+ "gpu_used_mib_after_load": 11559,
+ "gpu_used_mib_end": 11571,
+ "torch_max_allocated_mib": 11363,
+ "truncated_passes": 0,
+ "gpu": "NVIDIA GeForce RTX 5060 Ti",
+ "torch": "2.11.0+cu128",
+ "command": "run_zeroshot.py --name 9b-fp8 --taban <models>/turnike-9b-fp8"
+}

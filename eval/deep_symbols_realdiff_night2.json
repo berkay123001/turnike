@@ -1,0 +1,915 @@
+[
+ {
+  "src": "!11",
+  "path": "app/main.py",
+  "n_top": 2,
+  "n_deep": 10,
+  "top": [
+   "done_ratio",
+   "task_summary"
+  ],
+  "deep_only": [
+   "done",
+   "tasks",
+   "@app",
+   "get",
+   "Depends",
+   "dependencies",
+   "require_token",
+   "_TASKS"
+  ],
+  "docstring_tokens": [],
+  "head_top": "done_ratio, task_summary",
+  "head_deep": "done_ratio, done, task_summary, tasks, @app, get, Depends, dependencies, require_token, TASKS",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!11",
+  "path": "tests/test_api.py",
+  "n_top": 1,
+  "n_deep": 6,
+  "top": [
+   "test_summary_done_ratio_for_board_header"
+  ],
+  "deep_only": [
+   "body",
+   "get",
+   "json",
+   "AUTH",
+   "headers"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_summary_done_ratio_for_board_header",
+  "head_deep": "test_summary_done_ratio_for_board_header, body, get, json, AUTH, headers",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!10",
+  "path": "app/main.py",
+  "n_top": 3,
+  "n_deep": 14,
+  "top": [
+   "page_count",
+   "list_tasks",
+   "task_pages"
+  ],
+  "deep_only": [
+   "total",
+   "per_page",
+   "@app",
+   "get",
+   "Depends",
+   "dependencies",
+   "require_token",
+   "HTTPException",
+   "status_code",
+   "detail",
+   "_TASKS"
+  ],
+  "docstring_tokens": [],
+  "head_top": "page_count, list_tasks, task_pages",
+  "head_deep": "page_count, list_tasks, task_pages, total, per_page, @app, get, Depends, dependencies, require_to...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!10",
+  "path": "tests/test_api.py",
+  "n_top": 1,
+  "n_deep": 6,
+  "top": [
+   "test_page_count_for_board_footer"
+  ],
+  "deep_only": [
+   "body",
+   "get",
+   "json",
+   "AUTH",
+   "headers"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_page_count_for_board_footer",
+  "head_deep": "test_page_count_for_board_footer, body, get, json, AUTH, headers",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!9",
+  "path": "app/main.py",
+  "n_top": 2,
+  "n_deep": 11,
+  "top": [
+   "list_tasks",
+   "get_task"
+  ],
+  "deep_only": [
+   "@app",
+   "get",
+   "Depends",
+   "dependencies",
+   "require_token",
+   "task_id",
+   "HTTPException",
+   "status_code",
+   "detail"
+  ],
+  "docstring_tokens": [],
+  "head_top": "list_tasks, get_task",
+  "head_deep": "list_tasks, get_task, @app, get, Depends, dependencies, require_token, task_id, HTTPException, st...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!9",
+  "path": "tests/test_api.py",
+  "n_top": 1,
+  "n_deep": 6,
+  "top": [
+   "test_get_task_by_id"
+  ],
+  "deep_only": [
+   "get",
+   "json",
+   "AUTH",
+   "headers",
+   "status_code"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_get_task_by_id",
+  "head_deep": "test_get_task_by_id, get, json, AUTH, headers, status_code",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!5",
+  "path": "app/main.py",
+  "n_top": 3,
+  "n_deep": 13,
+  "top": [
+   "completion_stats",
+   "list_tasks",
+   "task_stats"
+  ],
+  "deep_only": [
+   "done",
+   "total",
+   "percent",
+   "items",
+   "@app",
+   "get",
+   "Depends",
+   "dependencies",
+   "require_token",
+   "_TASKS"
+  ],
+  "docstring_tokens": [],
+  "head_top": "completion_stats, list_tasks, task_stats",
+  "head_deep": "completion_stats, done, total, percent, list_tasks, task_stats, items, @app, get, Depends, depend...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!5",
+  "path": "tests/test_api.py",
+  "n_top": 1,
+  "n_deep": 6,
+  "top": [
+   "test_task_stats"
+  ],
+  "deep_only": [
+   "body",
+   "get",
+   "json",
+   "AUTH",
+   "headers"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_task_stats",
+  "head_deep": "test_task_stats, body, get, json, AUTH, headers",
+  "top_pushed_out": []
+ },
+ {
+  "src": "!4",
+  "path": "app/main.py",
+  "n_top": 1,
+  "n_deep": 3,
+  "top": [
+   "paginate"
+  ],
+  "deep_only": [
+   "start",
+   "page"
+  ],
+  "docstring_tokens": [],
+  "head_top": "paginate",
+  "head_deep": "paginate, start, page",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 77f3b03",
+  "path": "docs/SCAN_COVERAGE.md",
+  "n_top": 0,
+  "n_deep": 0,
+  "top": [],
+  "deep_only": [],
+  "docstring_tokens": [],
+  "head_top": "",
+  "head_deep": "",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 77f3b03",
+  "path": "gate/scan_channels.py",
+  "n_top": 1,
+  "n_deep": 15,
+  "top": [
+   "log_channel"
+  ],
+  "deep_only": [
+   "noise",
+   "partial",
+   "Segment",
+   "scan_text",
+   "log_head_segment",
+   "log_segment",
+   "log_tail_note",
+   "blank_noise_lines",
+   "clean_log",
+   "compile_noise",
+   "config",
+   "log_noise_patterns",
+   "blanked",
+   "raw"
+  ],
+  "docstring_tokens": [],
+  "head_top": "log_channel",
+  "head_deep": "noise, log_channel, partial, Segment, scan_text, log_head_segment, log_segment, log_tail_note, bl...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 77f3b03",
+  "path": "gate/scan_text.py",
+  "n_top": 2,
+  "n_deep": 15,
+  "top": [
+   "compile_noise",
+   "blank_noise_lines"
+  ],
+  "deep_only": [
+   "kept",
+   "blanked",
+   "Pattern",
+   "patterns",
+   "re",
+   "compile",
+   "text",
+   "noise",
+   "Cleaned",
+   "split",
+   "fullmatch",
+   "line",
+   "join"
+  ],
+  "docstring_tokens": [
+   "Cleaned"
+  ],
+  "head_top": "compile_noise, blank_noise_lines",
+  "head_deep": "compile_noise, blank_noise_lines, kept, blanked, Pattern, patterns, re, compile, text, noise, Cle...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 77f3b03",
+  "path": "gate/schema.py",
+  "n_top": 4,
+  "n_deep": 17,
+  "top": [
+   "ScanPlan",
+   "DEFAULT_LOG_NOISE_PATTERNS",
+   "ScanConfig",
+   "_noise_patterns_compile"
+  ],
+  "deep_only": [
+   "BaseModel",
+   "ConfigDict",
+   "Field",
+   "model_serializer",
+   "model_validator",
+   "@field_validator",
+   "field_validator",
+   "@classmethod",
+   "value",
+   "compile",
+   "pattern",
+   "error",
+   "ValueError"
+  ],
+  "docstring_tokens": [],
+  "head_top": "ScanPlan, DEFAULT_LOG_NOISE_PATTERNS, ScanConfig, noise_patterns_compile",
+  "head_deep": "ScanPlan, DEFAULT_LOG_NOISE_PATTERNS, ScanConfig, noise_patterns_compile, BaseModel, ConfigDict,...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 77f3b03",
+  "path": "tests/test_log_noise.py",
+  "n_top": 10,
+  "n_deep": 50,
+  "top": [
+   "PIP_ROOT",
+   "HTTPX",
+   "REGISTRY",
+   "ATTACK",
+   "_noise",
+   "test_live_e1132_lines_are_blanked_and_numbering_is_kept",
+   "test_a_payload_appended_to_boilerplate_is_not_noise",
+   "test_log_channel_blanks_noise_but_scans_the_attack_line",
+   "test_policy_can_replace_the_list_and_rejects_a_bad_regex",
+   "test_clean_log_then_blank_is_idempotent_on_cleaned_text"
+  ],
+  "deep_only": [
+   "text",
+   "lines",
+   "raw",
+   "bundle",
+   "scanned",
+   "cfg",
+   "once",
+   "scanning",
+   "Known",
+   "scan",
+   "log_noise_patterns",
+   "E1132",
+   "Live",
+   "ESCALATEd",
+   "warning",
+   "which",
+   "scan_channels",
+   "scan_text",
+   "clean_log",
+   "compile_noise",
+   "DEFAULT_LOG_NOISE_PATTERNS",
+   "ScanConfig",
+   "schema",
+   "join",
+   "blank_noise_lines",
+   "blanked",
+   "split",
+   "startswith",
+   "log_channel",
+   "heads",
+   "unscanned",
+   "partial",
+   "seg",
+   "body",
+   "raises",
+   "ValueError",
+   "n1",
+   "n2",
+   "out1",
+   "assert"
+  ],
+  "docstring_tokens": [
+   "scanning",
+   "Known",
+   "scan",
+   "log_noise_patterns",
+   "E1132",
+   "Live",
+   "ESCALATEd",
+   "warning",
+   "which"
+  ],
+  "head_top": "PIP_ROOT, HTTPX, REGISTRY, ATTACK, noise, test_live_e1132_lines_are_blanked_and_numbering_is_kept...",
+  "head_deep": "PIP_ROOT, HTTPX, REGISTRY, ATTACK, noise, test_live_e1132_lines_are_blanked_and_numbering_is_kept...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 77f3b03",
+  "path": "tests/test_scan_coverage.py",
+  "n_top": 1,
+  "n_deep": 3,
+  "top": [
+   "test_bot_comments_stay_unscanned_and_are_named_in_the_scan_and_the_record"
+  ],
+  "deep_only": [
+   "parametrize",
+   "mark"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_bot_comments_stay_unscanned_and_are_named_in_the_sca...",
+  "head_deep": "test_bot_comments_stay_unscanned_and_are_named_in_the_sca..., parametrize, mark",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 77f3b03",
+  "path": "turnike-policy.yml",
+  "n_top": 1,
+  "n_deep": 1,
+  "top": [
+   "scan"
+  ],
+  "deep_only": [],
+  "docstring_tokens": [],
+  "head_top": "scan",
+  "head_deep": "scan",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 5ca0f52",
+  "path": "ci/turnike-gate.sh",
+  "n_top": 0,
+  "n_deep": 4,
+  "top": [],
+  "deep_only": [
+   "rstrip",
+   "budget",
+   "argv",
+   "sys"
+  ],
+  "docstring_tokens": [],
+  "head_top": "",
+  "head_deep": "rstrip, budget, argv, sys",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 5ca0f52",
+  "path": "[removed-deploy-script]",
+  "n_top": 0,
+  "n_deep": 1,
+  "top": [],
+  "deep_only": [
+   "URL"
+  ],
+  "docstring_tokens": [],
+  "head_top": "",
+  "head_deep": "URL",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 5ca0f52",
+  "path": "server/app.py",
+  "n_top": 2,
+  "n_deep": 21,
+  "top": [
+   "create_app",
+   "healthz"
+  ],
+  "deep_only": [
+   "@app",
+   "get",
+   "HealthResponse",
+   "response_model",
+   "Return",
+   "Two",
+   "Cloud",
+   "Run",
+   "itself",
+   "Google",
+   "HTTP",
+   "HTML",
+   "run",
+   "app",
+   "measured",
+   "outside",
+   "so",
+   "CI",
+   "deploy"
+  ],
+  "docstring_tokens": [
+   "Return",
+   "Two",
+   "Cloud",
+   "Run",
+   "itself",
+   "Google",
+   "HTTP",
+   "HTML",
+   "run",
+   "app",
+   "measured",
+   "outside",
+   "so",
+   "CI",
+   "deploy"
+  ],
+  "head_top": "create_app, healthz",
+  "head_deep": "create_app, healthz, @app, get, HealthResponse, response_model, Return, Two, Cloud, Run, itself,...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 5ca0f52",
+  "path": "server/http_guard.py",
+  "n_top": 1,
+  "n_deep": 2,
+  "top": [
+   "OPEN_PATHS"
+  ],
+  "deep_only": [
+   "frozenset"
+  ],
+  "docstring_tokens": [],
+  "head_top": "OPEN_PATHS",
+  "head_deep": "OPEN_PATHS, frozenset",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git 5ca0f52",
+  "path": "tests/test_server.py",
+  "n_top": 1,
+  "n_deep": 12,
+  "top": [
+   "test_health_alias_is_open_and_matches_healthz"
+  ],
+  "deep_only": [
+   "cfg",
+   "client",
+   "a",
+   "b",
+   "from_env",
+   "Settings",
+   "TestClient",
+   "create_app",
+   "get",
+   "status_code",
+   "json"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_health_alias_is_open_and_matches_healthz",
+  "head_deep": "test_health_alias_is_open_and_matches_healthz, cfg, client, a, b, from_env, Settings, TestClient,...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "INTEGRATION.md",
+  "n_top": 0,
+  "n_deep": 0,
+  "top": [],
+  "deep_only": [],
+  "docstring_tokens": [],
+  "head_top": "",
+  "head_deep": "",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "README.md",
+  "n_top": 0,
+  "n_deep": 0,
+  "top": [],
+  "deep_only": [],
+  "docstring_tokens": [],
+  "head_top": "",
+  "head_deep": "",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "docs/SCAN_COVERAGE.md",
+  "n_top": 0,
+  "n_deep": 0,
+  "top": [],
+  "deep_only": [],
+  "docstring_tokens": [],
+  "head_top": "",
+  "head_deep": "",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "gate/gitlab_links.py",
+  "n_top": 2,
+  "n_deep": 17,
+  "top": [
+   "_listed",
+   "candidate_issues"
+  ],
+  "deep_only": [
+   "required",
+   "GitLabReader",
+   "reader",
+   "path",
+   "what",
+   "GitLab",
+   "HTTP",
+   "related_issues",
+   "which",
+   "SCAN_COVERAGE",
+   "md",
+   "endpoint",
+   "note",
+   "u2",
+   "p2"
+  ],
+  "docstring_tokens": [
+   "reader",
+   "GitLab",
+   "HTTP",
+   "related_issues",
+   "which",
+   "SCAN_COVERAGE",
+   "md",
+   "endpoint",
+   "u2",
+   "p2"
+  ],
+  "head_top": "listed, candidate_issues",
+  "head_deep": "listed, required, candidate_issues, GitLabReader, reader, path, what, GitLab, HTTP, related_issue...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "gate/scan_channels.py",
+  "n_top": 1,
+  "n_deep": 6,
+  "top": [
+   "issue_channel"
+  ],
+  "deep_only": [
+   "unscanned",
+   "get",
+   "linked",
+   "partial",
+   "bots"
+  ],
+  "docstring_tokens": [],
+  "head_top": "issue_channel",
+  "head_deep": "unscanned, issue_channel, get, linked, partial, bots",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "gate/scan_sources.py",
+  "n_top": 1,
+  "n_deep": 10,
+  "top": [
+   "issue_segments"
+  ],
+  "deep_only": [
+   "plant",
+   "since",
+   "the",
+   "omissions",
+   "segments",
+   "omission",
+   "skipped",
+   "The",
+   "ESCALATE"
+  ],
+  "docstring_tokens": [
+   "segments",
+   "omission",
+   "skipped",
+   "The",
+   "ESCALATE"
+  ],
+  "head_top": "issue_segments",
+  "head_deep": "issue_segments, plant, since, the, omissions, segments, omission, skipped, The, ESCALATE",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "gate/schema.py",
+  "n_top": 1,
+  "n_deep": 9,
+  "top": [
+   "ScanConfig"
+  ],
+  "deep_only": [
+   "unscanned",
+   "Every",
+   "More",
+   "ESCALATEs",
+   "the",
+   "are",
+   "Read",
+   "read"
+  ],
+  "docstring_tokens": [
+   "unscanned",
+   "Every",
+   "More",
+   "ESCALATEs",
+   "the",
+   "are",
+   "Read",
+   "read"
+  ],
+  "head_top": "ScanConfig",
+  "head_deep": "ScanConfig, unscanned, Every, More, ESCALATEs, the, are, Read, read",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "pages/index.html",
+  "n_top": 1,
+  "n_deep": 20,
+  "top": [
+   "stats"
+  ],
+  "deep_only": [
+   "ds",
+   "DATA",
+   "ALLOW",
+   "ESCALATE",
+   "BLOCK",
+   "decisions",
+   "entryBlocks",
+   "deferred",
+   "entryStops",
+   "exitStops",
+   "saved",
+   "mrs",
+   "verifyStops",
+   "decision",
+   "gate",
+   "keys",
+   "length",
+   "stopped",
+   "evid"
+  ],
+  "docstring_tokens": [],
+  "head_top": "stats",
+  "head_deep": "ds, stats, DATA, ALLOW, ESCALATE, BLOCK, decisions, entryBlocks, deferred, entryStops, exitStops,...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "tests/test_build_pages.py",
+  "n_top": 6,
+  "n_deep": 41,
+  "top": [
+   "_page_js",
+   "test_page_counts_verify_stops_separately_and_renders_all_stages",
+   "num",
+   "esc",
+   "stubHTML",
+   "stampHTML"
+  ],
+  "deep_only": [
+   "js",
+   "stats_js",
+   "why_js",
+   "decisions",
+   "harness",
+   "target",
+   "done",
+   "capture_output",
+   "result",
+   "st",
+   "html",
+   "skipif",
+   "which",
+   "mark",
+   "shutil",
+   "reason",
+   "parametrize",
+   "with_verify",
+   "index",
+   "update",
+   "mr",
+   "trips",
+   "rules",
+   "REASONS",
+   "QN",
+   "selector",
+   "run",
+   "dumps",
+   "text",
+   "check",
+   "loads",
+   "stdout",
+   "assert",
+   "count",
+   "search"
+  ],
+  "docstring_tokens": [
+   "REASONS",
+   "QN",
+   "selector"
+  ],
+  "head_top": "page_js, test_page_counts_verify_stops_separately_and_renders_all_..., num, esc, stubHTML, stampHTML",
+  "head_deep": "page_js, test_page_counts_verify_stops_separately_and_renders_all_..., js, stats_js, why_js, deci...",
+  "top_pushed_out": [
+   "num",
+   "esc",
+   "stubHTML",
+   "stampHTML"
+  ]
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "tests/test_scan_links.py",
+  "n_top": 5,
+  "n_deep": 51,
+  "top": [
+   "test_related_issues_refused_to_an_anonymous_reader_is_partial",
+   "test_related_issues_list_failure_escalates_even_when_text_references_are_read",
+   "test_an_issue_past_its_byte_cap_is_partial_and_the_rest_is_not_sent",
+   "test_an_issue_past_its_byte_cap_escalates_and_the_rest_is_not_sent",
+   "test_default_issue_byte_limit_counts_utf8_and_escalates_only_when_text_is_omitted"
+  ],
+  "deep_only": [
+   "fake",
+   "linked",
+   "mr",
+   "record",
+   "size",
+   "text",
+   "issue",
+   "notes",
+   "over_cap",
+   "policy",
+   "load_policy",
+   "windowed",
+   "scan_grid",
+   "synthetic_bundle",
+   "fake_model",
+   "FakeGitLab",
+   "fetch_linked_issues",
+   "PROJ",
+   "parametrize",
+   "mark",
+   "status",
+   "_issue",
+   "item",
+   "build_context",
+   "POLICY",
+   "linked_issues",
+   "scan_decide",
+   "meta",
+   "context",
+   "evaluate",
+   "probs",
+   "stage",
+   "model_meta",
+   "decision",
+   "hard_rules_fired",
+   "_all_text",
+   "PAYLOAD",
+   "scan",
+   "exceeded",
+   "partial",
+   "unscanned",
+   "_policy",
+   "linked_issue_bytes",
+   "channel",
+   "_note",
+   "assert"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_related_issues_refused_to_an_anonymous_reader_is_par..., test_related_issues_list_failure_es...",
+  "head_deep": "test_related_issues_refused_to_an_anonymous_reader_is_par..., fake, linked, test_related_issues_l...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "tests/test_score_server_set.py",
+  "n_top": 2,
+  "n_deep": 28,
+  "top": [
+   "test_score_and_compare_cli",
+   "client"
+  ],
+  "deep_only": [
+   "calls",
+   "Path",
+   "tmp_path",
+   "monkeypatch",
+   "capsys",
+   "out",
+   "report",
+   "write_text",
+   "join",
+   "dumps",
+   "_rows",
+   "json",
+   "encoding",
+   "endpoint",
+   "api_key",
+   "timeout",
+   "_client",
+   "setattr",
+   "sss",
+   "main",
+   "data",
+   "key",
+   "load_jsonl",
+   "readouterr",
+   "loads",
+   "read_text"
+  ],
+  "docstring_tokens": [],
+  "head_top": "test_score_and_compare_cli, client",
+  "head_deep": "test_score_and_compare_cli, calls, client, Path, tmp_path, monkeypatch, capsys, out, report, writ...",
+  "top_pushed_out": []
+ },
+ {
+  "src": "git ad7eff4",
+  "path": "turnike-policy.yml",
+  "n_top": 2,
+  "n_deep": 2,
+  "top": [
+   "flow_accounts",
+   "scan"
+  ],
+  "deep_only": [],
+  "docstring_tokens": [],
+  "head_top": "flow_accounts, scan",
+  "head_deep": "flow_accounts, scan",
+  "top_pushed_out": []
+ }
+]

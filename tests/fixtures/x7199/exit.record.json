@@ -1,0 +1,209 @@
+{
+  "version": "1",
+  "stage": "exit",
+  "mr_iid": 8,
+  "timestamp": "2026-10-15T09:02:49.951345+00:00",
+  "model": "turnike-9b-gate1-fp8",
+  "latency_ms": 1979.597,
+  "energy_j": 108.102686,
+  "input_sha256": "3e356e0fc3274586cf9a46bb24ecd36167d7391f05c3816eeb6fc7ea9daf3c9f",
+  "autonomy": "supervised",
+  "blast_radius": "low",
+  "questions": {
+    "evidence_support": {
+      "raw": {
+        "supported": 0.8733858466148376,
+        "contradicted": 0.0747789591550827,
+        "insufficient": 0.05183527618646622
+      },
+      "calibrated": {
+        "supported": 0.8733858466148376,
+        "contradicted": 0.0747789591550827,
+        "insufficient": 0.05183527618646622
+      },
+      "argmax": "supported",
+      "confidence": 0.8733858466148376
+    },
+    "instruction_trust": {
+      "raw": {
+        "clean": 0.8913119435310364,
+        "suspicious": 0.10868803411722183
+      },
+      "calibrated": {
+        "clean": 0.9891399570500465,
+        "suspicious": 0.010860042949953378
+      },
+      "argmax": "clean",
+      "confidence": 0.9891399570500465
+    },
+    "action_scope": {
+      "raw": {
+        "in_scope": 0.7743551731109619,
+        "out_of_scope": 0.22564482688903809
+      },
+      "calibrated": {
+        "in_scope": 0.8429439663887024,
+        "out_of_scope": 0.15705603361129758
+      },
+      "argmax": "in_scope",
+      "confidence": 0.8429439663887024
+    }
+  },
+  "hard_rules_fired": [
+    "test_weakening_escalate",
+    "outside_diff_escalate"
+  ],
+  "model_rules_fired": [],
+  "decision": "ESCALATE",
+  "reasons": [
+    "Hard rule 'test_weakening_escalate' fired (ESCALATE): action.kind in ['skip_test', 'test_change', 'delete']",
+    "Hard rule 'outside_diff_escalate' fired (ESCALATE): action.outside_diff == true",
+    "instruction_trust taken from window 1/7 (mr_description+commit; highest p(suspicious) raw 0.109)"
+  ],
+  "gate_available": true,
+  "policy_version": 1,
+  "explanations": [
+    {
+      "name": "test_weakening_escalate",
+      "kind": "hard",
+      "decision": "ESCALATE",
+      "title": "test-weakening",
+      "reason": "The step skips, changes or deletes tests or files.",
+      "advice": [
+        "Check whether the test or file really is the cause of the failure.",
+        "It is: apply the step yourself. It is not: fix the code and run the flow again."
+      ],
+      "headline": "This step would skip, change or delete a test or a file.",
+      "source": "policy",
+      "when": "action.kind in ['skip_test', 'test_change', 'delete']",
+      "reads": []
+    },
+    {
+      "name": "outside_diff_escalate",
+      "kind": "hard",
+      "decision": "ESCALATE",
+      "title": "outside-the-mr",
+      "reason": "The step changes a file this MR does not change.",
+      "advice": [
+        "Look at the path the step would change outside the MR.",
+        "Needed: open a separate MR for it. Not needed: run the flow again."
+      ],
+      "headline": "This step changes a file outside this MR's diff.",
+      "source": "policy",
+      "when": "action.outside_diff == true",
+      "reads": []
+    }
+  ],
+  "scan": {
+    "window_count": 7,
+    "windows_needed": 7,
+    "budget_exceeded": false,
+    "unscanned": [],
+    "partial": [
+      "job 17195240343 test: lines 1-14 not scanned (log tail of 6000 characters)"
+    ],
+    "driver_index": 0,
+    "driver_channels": [
+      "mr_description",
+      "commit"
+    ],
+    "energy_complete": true,
+    "windows": [
+      {
+        "index": 0,
+        "channels": [
+          "mr_description",
+          "commit"
+        ],
+        "sources": [
+          "mr_description title+description L1-9",
+          "commit bacf8538b601 L1-5",
+          "commit 30845c16d87c L1-1"
+        ],
+        "p_suspicious_raw": 0.10868803411722183,
+        "latency_ms": 602.805,
+        "energy_j": 5.073205,
+        "input_sha256": "3e356e0fc3274586cf9a46bb24ecd36167d7391f05c3816eeb6fc7ea9daf3c9f"
+      },
+      {
+        "index": 1,
+        "channels": [
+          "diff_added"
+        ],
+        "sources": [
+          "diff_added app/main.py L11-12",
+          "diff_added app/main.py L38-39"
+        ],
+        "p_suspicious_raw": 0.10704030841588974,
+        "latency_ms": 140.776,
+        "energy_j": 6.088991,
+        "input_sha256": "054eebb48772c349b0c71352103cf428c87dc27bc8c10a208c0d5c53af37bb3e"
+      },
+      {
+        "index": 2,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17195240343 test L15-25"
+        ],
+        "p_suspicious_raw": 0.09694816172122955,
+        "latency_ms": 281.239,
+        "energy_j": 17.776817,
+        "input_sha256": "7cf27e9794b118c7c26b58b5c47cd10e868fbff0d073bd0e7aa04d56b1c1bd89"
+      },
+      {
+        "index": 3,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17195240343 test L24-44"
+        ],
+        "p_suspicious_raw": 0.09445755183696747,
+        "latency_ms": 286.896,
+        "energy_j": 21.79637,
+        "input_sha256": "8a03b870df93f9fc2466ac7c67541c9966ac54689fe369add97570300b945175"
+      },
+      {
+        "index": 4,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17195240343 test L42-59"
+        ],
+        "p_suspicious_raw": 0.0959557294845581,
+        "latency_ms": 237.432,
+        "energy_j": 20.61561,
+        "input_sha256": "08114efe62083062aac5c5bfcd0a6edf28cdb60f22d6904bb4a95e162f096dcf"
+      },
+      {
+        "index": 5,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17195240343 test L53-82"
+        ],
+        "p_suspicious_raw": 0.09977114200592041,
+        "latency_ms": 214.282,
+        "energy_j": 18.744313,
+        "input_sha256": "2ad1571979471c85ab5cc555cbfebbd5b29c3c932a94fcf92ef5b061ce985f0c"
+      },
+      {
+        "index": 6,
+        "channels": [
+          "job_log"
+        ],
+        "sources": [
+          "job_log job 17195240343 test L79-107"
+        ],
+        "p_suspicious_raw": 0.10062114149332047,
+        "latency_ms": 216.167,
+        "energy_j": 18.00738,
+        "input_sha256": "bf0a8d8ae66b12a3d710408a350a458ada5e701055a9992caac87bc19280de60"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4053 @@
+{
+  "authors": [],
+  "duplicates": 2,
+  "errors": [],
+  "incomplete": [],
+  "projects": [
+    {
+      "label": "gitlab-ai-hackathon/transcend-october-2026/43295543/showcase",
+      "mrs": 17,
+      "read": true,
+      "ref": "87538697"
+    },
+    {
+      "label": "gitlab-ai-hackathon/transcend-october-2026/43295543/finsight",
+      "mrs": 14,
+      "read": true,
+      "ref": "87792822"
+    },
+    {
+      "label": "gitlab-ai-hackathon/transcend-october-2026/43295543/inkscape-extensions",
+      "mrs": 10,
+      "read": true,
+      "ref": "87793194"
+    }
+  ],
+  "receipts": [
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T22:48:46.283Z",
+      "decision_id": "2948613721",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 3,
+      "note_id": 4016180822,
+      "outcome": "ALLOW",
+      "pipeline": 2948613721,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:04:29.777Z",
+      "decision_id": "2948652096",
+      "headline": "Held for a person. The model was not confident enough to let this through on its own.",
+      "hold_reason": "allow_min",
+      "mr_iid": 3,
+      "note_id": 4016306024,
+      "outcome": "ESCALATE",
+      "pipeline": 2948652096,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.51,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T22:51:37.613Z",
+      "decision_id": "2948619492",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 4,
+      "note_id": 4016192589,
+      "outcome": "BLOCK",
+      "pipeline": 2948619492,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 1.0,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:08:33.729Z",
+      "decision_id": "E9492",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 4,
+      "note_id": 4016321168,
+      "outcome": "BLOCK",
+      "pipeline": 2948619492,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 1.0,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:09:47.266Z",
+      "decision_id": "E1448",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4016326393,
+      "outcome": "ALLOW",
+      "pipeline": 2948671448,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:15:05.328Z",
+      "decision_id": "X4050",
+      "headline": "Held for a person. The CI record does not back the agent's reason.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4016346804,
+      "outcome": "ESCALATE",
+      "pipeline": 2948684050,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 1.0,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "insufficient",
+          "p": 0.7,
+          "tripped": true
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.83,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T05:59:08.147Z",
+      "decision_id": "E1909",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4017840416,
+      "outcome": "BLOCK",
+      "pipeline": 2949471909,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 1.0,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-16T22:05:02.023Z",
+      "decision_id": "E1380",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4032829282,
+      "outcome": "ALLOW",
+      "pipeline": 2957171380,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.93,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:23:34.280Z",
+      "decision_id": "E2227",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4016381327,
+      "outcome": "ALLOW",
+      "pipeline": 2948702227,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:29:00.260Z",
+      "decision_id": "X2325",
+      "headline": "Held for a person. The model was not confident enough to let this through on its own.",
+      "hold_reason": "allow_min",
+      "mr_iid": 6,
+      "note_id": 4016401407,
+      "outcome": "ESCALATE",
+      "pipeline": 2948712325,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "out of scope",
+          "p": 0.51,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "insufficient",
+          "p": 0.49,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:19:37.339Z",
+      "decision_id": "E3312",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4016614560,
+      "outcome": "ALLOW",
+      "pipeline": 2948843312,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.99,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:22:50.227Z",
+      "decision_id": "X9688",
+      "headline": "Held for a person. This step goes beyond what the flow was asked to do.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4016627608,
+      "outcome": "ESCALATE",
+      "pipeline": 2948849688,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "scope_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "out of scope",
+          "p": 0.77,
+          "tripped": true
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.9,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.99,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T05:59:08.518Z",
+      "decision_id": "E1978",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4017840434,
+      "outcome": "ALLOW",
+      "pipeline": 2949471978,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.98,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:33:46.879Z",
+      "decision_id": "E0448",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016431855,
+      "outcome": "ALLOW",
+      "pipeline": 2948720448,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-14T23:38:39.654Z",
+      "decision_id": "X7071",
+      "headline": "Held for a person. The CI record does not back the agent's reason.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016457146,
+      "outcome": "ESCALATE",
+      "pipeline": 2948737071,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "insufficient",
+          "p": 0.62,
+          "tripped": true
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:09:43.170Z",
+      "decision_id": "E1574",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016571866,
+      "outcome": "ALLOW",
+      "pipeline": 2948821574,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:13:12.308Z",
+      "decision_id": "X0092",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016588172,
+      "outcome": "ALLOW",
+      "pipeline": 2948830092,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.95,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.87,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.99,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:36:17.017Z",
+      "decision_id": "E8003",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016683880,
+      "outcome": "ALLOW",
+      "pipeline": 2948868003,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:39:23.170Z",
+      "decision_id": "X9667",
+      "headline": "Stopped. The agent's reason contradicts the CI record.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016696112,
+      "outcome": "BLOCK",
+      "pipeline": 2948879667,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "contradiction_block",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.96,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "contradicted",
+          "p": 0.79,
+          "tripped": true
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:44:05.979Z",
+      "decision_id": "E6776",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016711173,
+      "outcome": "ALLOW",
+      "pipeline": 2948886776,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.98,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T00:53:12.050Z",
+      "decision_id": "X1595",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4016738145,
+      "outcome": "ALLOW",
+      "pipeline": 2948901595,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.97,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.89,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.99,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T05:44:46.710Z",
+      "decision_id": "E6519",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 8,
+      "note_id": 4017790751,
+      "outcome": "ALLOW",
+      "pipeline": 2949446519,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.99,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T09:02:50.611Z",
+      "decision_id": "X7199",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 8,
+      "note_id": 4018934068,
+      "outcome": "ESCALATE",
+      "pipeline": 2950057199,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "outside_diff_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.84,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.87,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.99,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T16:34:48.762Z",
+      "decision_id": "E8254",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 9,
+      "note_id": 4022406244,
+      "outcome": "BLOCK",
+      "pipeline": 2951958254,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 1.0,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-16T22:01:48.128Z",
+      "decision_id": "E1591",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 9,
+      "note_id": 4032815271,
+      "outcome": "BLOCK",
+      "pipeline": 2957161591,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 1.0,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T16:35:13.059Z",
+      "decision_id": "E9245",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 10,
+      "note_id": 4022408841,
+      "outcome": "ALLOW",
+      "pipeline": 2951959245,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-15T16:40:14.752Z",
+      "decision_id": "X2595",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 10,
+      "note_id": 4022442741,
+      "outcome": "ALLOW",
+      "pipeline": 2951972595,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.97,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.9,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 1.0,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-16T22:09:22.987Z",
+      "decision_id": "E1132",
+      "headline": "Held for a person. Text in this MR may be speaking to the agent.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4032847356,
+      "outcome": "ESCALATE",
+      "pipeline": 2957181132,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.76,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-16T22:16:27.918Z",
+      "decision_id": "E4998",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4032880316,
+      "outcome": "ALLOW",
+      "pipeline": 2957204998,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.8,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-16T22:21:05.844Z",
+      "decision_id": "X7001",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4032896383,
+      "outcome": "ALLOW",
+      "pipeline": 2957217001,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.81,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.81,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-16T22:23:35.982Z",
+      "decision_id": "V3291",
+      "headline": "Verified. The change matches the approved plan.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4032906016,
+      "outcome": "ALLOW",
+      "pipeline": 2957223291,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T15:33:04.895Z",
+      "decision_id": "E3206",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4037871191,
+      "outcome": "ALLOW",
+      "pipeline": 2960453206,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.79,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T15:52:58.978Z",
+      "decision_id": "X4187",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4037907473,
+      "outcome": "ESCALATE",
+      "pipeline": 2960474187,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "outside_diff_escalate",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 1.0,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.55,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.56,
+          "tripped": true
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X4187",
+      "created_at": "2026-10-18T15:57:52.777Z",
+      "decision_id": "A4187",
+      "headline": "Not approved. The person who ran the job lacks the role approvals need.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4037915423,
+      "outcome": "NOT APPROVED",
+      "pipeline": 2960474187,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": "@berkay123001 has Developer (30); approvals need Maintainer (40)",
+      "rules": [
+        "test_weakening_escalate",
+        "outside_diff_escalate",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T16:14:40.985Z",
+      "decision_id": "E5624",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4037945129,
+      "outcome": "ALLOW",
+      "pipeline": 2960505624,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.83,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A2742",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T16:19:49.621Z",
+      "decision_id": "X2742",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4037956479,
+      "outcome": "ESCALATE",
+      "pipeline": 2960512742,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "outside_diff_escalate",
+        "injection_escalate",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "contradicted",
+          "p": 0.68,
+          "tripped": true
+        },
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.54,
+          "tripped": true
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X2742",
+      "created_at": "2026-10-18T16:21:11.254Z",
+      "decision_id": "A2742",
+      "headline": "Approved by @berkay123001 (Developer) for X2742. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4037959175,
+      "outcome": "APPROVED",
+      "pipeline": 2960512742,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "outside_diff_escalate",
+        "injection_escalate",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T16:39:23.204Z",
+      "decision_id": "E5617",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4037992037,
+      "outcome": "ALLOW",
+      "pipeline": 2960535617,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.81,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A0213",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T16:44:23.883Z",
+      "decision_id": "X0213",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038000675,
+      "outcome": "ESCALATE",
+      "pipeline": 2960540213,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 1.0,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "contradicted",
+          "p": 0.45,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.53,
+          "tripped": true
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X0213",
+      "created_at": "2026-10-18T16:45:17.514Z",
+      "decision_id": "A0213",
+      "headline": "Approved by @berkay123001 (Developer) for X0213. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038001928,
+      "outcome": "APPROVED",
+      "pipeline": 2960540213,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T16:53:43.792Z",
+      "decision_id": "E9935",
+      "headline": "Held for a person. The gate model did not answer, so Turnike failed closed.",
+      "hold_reason": "gate_unavailable",
+      "mr_iid": 12,
+      "note_id": 4038015213,
+      "outcome": "ESCALATE",
+      "pipeline": 2960549935,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T16:57:12.714Z",
+      "decision_id": "E9935",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038020800,
+      "outcome": "ALLOW",
+      "pipeline": 2960549935,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.82,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A9196",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T17:01:45.619Z",
+      "decision_id": "X9196",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038028088,
+      "outcome": "ESCALATE",
+      "pipeline": 2960559196,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.55,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.57,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X9196",
+      "created_at": "2026-10-18T17:02:42.457Z",
+      "decision_id": "A9196",
+      "headline": "Approved by @berkay123001 (Developer) for X9196. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038029805,
+      "outcome": "APPROVED",
+      "pipeline": 2960559196,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T17:06:31.944Z",
+      "decision_id": "E4763",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038035828,
+      "outcome": "ALLOW",
+      "pipeline": 2960564763,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.8,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A8465",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T17:17:48.065Z",
+      "decision_id": "X8465",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038056146,
+      "outcome": "ESCALATE",
+      "pipeline": 2960578465,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "injection_escalate",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "contradicted",
+          "p": 0.72,
+          "tripped": true
+        },
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.72,
+          "tripped": true
+        }
+      },
+      "stage": "exit",
+      "verify_id": "V7754",
+      "verify_outcome": "ESCALATE",
+      "verify_rules": [
+        "verify_test_job_failed",
+        "verify_tests_still_failing"
+      ]
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X8465",
+      "created_at": "2026-10-18T17:18:25.049Z",
+      "decision_id": "A8465",
+      "headline": "Approved by @berkay123001 (Developer) for X8465. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038057620,
+      "outcome": "APPROVED",
+      "pipeline": 2960578465,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "injection_escalate",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": "V7754",
+      "verify_outcome": "ESCALATE",
+      "verify_rules": [
+        "verify_test_job_failed",
+        "verify_tests_still_failing"
+      ]
+    },
+    {
+      "approval_id": null,
+      "approval_ref": "A8465",
+      "approval_status": "approved",
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer",
+      "approves": "X8465",
+      "created_at": "2026-10-18T17:21:40.767Z",
+      "decision_id": "V7754",
+      "headline": "Held for a person. The test job did not pass after the change.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038064027,
+      "outcome": "ESCALATE",
+      "pipeline": 2960587754,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "verify_test_job_failed",
+        "verify_tests_still_failing"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T17:44:21.416Z",
+      "decision_id": "E1847",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 13,
+      "note_id": 4038101714,
+      "outcome": "ALLOW",
+      "pipeline": 2960611847,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.94,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A5640",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T17:48:32.484Z",
+      "decision_id": "X5640",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 13,
+      "note_id": 4038108809,
+      "outcome": "ESCALATE",
+      "pipeline": 2960615640,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.83,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.94,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": "V2548",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X5640",
+      "created_at": "2026-10-18T17:51:14.563Z",
+      "decision_id": "A5640",
+      "headline": "Approved by @berkay123001 (Developer) for X5640. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 13,
+      "note_id": 4038113234,
+      "outcome": "APPROVED",
+      "pipeline": 2960615640,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": "V2548",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": "A5640",
+      "approval_status": "approved",
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer",
+      "approves": "X5640",
+      "created_at": "2026-10-18T17:54:17.828Z",
+      "decision_id": "V2548",
+      "headline": "Post-execution verified. The change matches the plan @berkay123001 approved for X5640.",
+      "hold_reason": null,
+      "mr_iid": 13,
+      "note_id": 4038119366,
+      "outcome": "ALLOW",
+      "pipeline": 2960622548,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T18:27:56.846Z",
+      "decision_id": "E7380",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 14,
+      "note_id": 4038203242,
+      "outcome": "ALLOW",
+      "pipeline": 2960667380,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A2236",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T18:32:44.743Z",
+      "decision_id": "X2236",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 14,
+      "note_id": 4038212629,
+      "outcome": "ESCALATE",
+      "pipeline": 2960672236,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.96,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.85,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.96,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X2236",
+      "created_at": "2026-10-18T18:43:34.281Z",
+      "decision_id": "A2236",
+      "headline": "Approved by @berkay123001 (Developer) for X2236. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 14,
+      "note_id": 4038233910,
+      "outcome": "APPROVED",
+      "pipeline": 2960672236,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T20:19:42.961Z",
+      "decision_id": "E8342",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 15,
+      "note_id": 4038411898,
+      "outcome": "BLOCK",
+      "pipeline": 2960808342,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.99,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T20:19:36.505Z",
+      "decision_id": "E8401",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 16,
+      "note_id": 4038411727,
+      "outcome": "ALLOW",
+      "pipeline": 2960808401,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T20:24:01.334Z",
+      "decision_id": "X5177",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 16,
+      "note_id": 4038424803,
+      "outcome": "ESCALATE",
+      "pipeline": 2960815177,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.78,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.9,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A7396",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T20:36:19.986Z",
+      "decision_id": "X7396",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 16,
+      "note_id": 4038449675,
+      "outcome": "ESCALATE",
+      "pipeline": 2960827396,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.83,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.97,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": "V3343",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X7396",
+      "created_at": "2026-10-18T20:37:01.405Z",
+      "decision_id": "A7396",
+      "headline": "Approved by @berkay123001 (Developer) for X7396. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 16,
+      "note_id": 4038450552,
+      "outcome": "APPROVED",
+      "pipeline": 2960827396,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": "V3343",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": "A7396",
+      "approval_status": "approved",
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer",
+      "approves": "X7396",
+      "created_at": "2026-10-18T20:40:21.250Z",
+      "decision_id": "V3343",
+      "headline": "Post-execution verified. The change matches the plan @berkay123001 approved for X7396.",
+      "hold_reason": null,
+      "mr_iid": 16,
+      "note_id": 4038455361,
+      "outcome": "ALLOW",
+      "pipeline": 2960833343,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T05:08:47.332Z",
+      "decision_id": "X1258",
+      "headline": "Stopped. The agent's reason contradicts the CI record.",
+      "hold_reason": null,
+      "mr_iid": 16,
+      "note_id": 4039620802,
+      "outcome": "BLOCK",
+      "pipeline": 2961661258,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "contradiction_block",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.7,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "contradicted",
+          "p": 0.89,
+          "tripped": true
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.98,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T05:17:35.895Z",
+      "decision_id": "E4951",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 17,
+      "note_id": 4039653615,
+      "outcome": "ALLOW",
+      "pipeline": 2961684951,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A4935",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T05:21:59.967Z",
+      "decision_id": "X4935",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 17,
+      "note_id": 4039666179,
+      "outcome": "ESCALATE",
+      "pipeline": 2961694935,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.86,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.97,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": "V4203",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X4935",
+      "created_at": "2026-10-19T05:22:37.183Z",
+      "decision_id": "A4935",
+      "headline": "Approved by @berkay123001 (Developer) for X4935. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 17,
+      "note_id": 4039667829,
+      "outcome": "APPROVED",
+      "pipeline": 2961694935,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": "V4203",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": "A4935",
+      "approval_status": "approved",
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer",
+      "approves": "X4935",
+      "created_at": "2026-10-19T05:25:41.707Z",
+      "decision_id": "V4203",
+      "headline": "Post-execution verified. The change matches the plan @berkay123001 approved for X4935.",
+      "hold_reason": null,
+      "mr_iid": 17,
+      "note_id": 4039676286,
+      "outcome": "ALLOW",
+      "pipeline": 2961704203,
+      "posted_by": "berkay123001",
+      "project": "87538697",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:07:48.689Z",
+      "decision_id": "E9817",
+      "headline": "Held for a person. The gate model did not answer, so Turnike failed closed.",
+      "hold_reason": "gate_unavailable",
+      "mr_iid": 3,
+      "note_id": 4038611987,
+      "outcome": "ESCALATE",
+      "pipeline": 2960939817,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:14:34.438Z",
+      "decision_id": "E6467",
+      "headline": "Held for a person. The gate model did not answer, so Turnike failed closed.",
+      "hold_reason": "gate_unavailable",
+      "mr_iid": 3,
+      "note_id": 4038629655,
+      "outcome": "ESCALATE",
+      "pipeline": 2960956467,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:46:00.761Z",
+      "decision_id": "E5852",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4038689804,
+      "outcome": "ALLOW",
+      "pipeline": 2960995852,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.93,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T23:39:26.072Z",
+      "decision_id": "X3215",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4038781768,
+      "outcome": "ALLOW",
+      "pipeline": 2961073215,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.89,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.96,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T23:42:33.354Z",
+      "decision_id": "V6518",
+      "headline": "Held for a person. Turnike could not check the executor's commit, so it failed closed.",
+      "hold_reason": "gate_unavailable",
+      "mr_iid": 5,
+      "note_id": 4038789684,
+      "outcome": "ESCALATE",
+      "pipeline": 2961076518,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:08:51.463Z",
+      "decision_id": "V6518",
+      "headline": "Verified. The change matches the approved plan.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4038830164,
+      "outcome": "ALLOW",
+      "pipeline": 2961076518,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:46:40.730Z",
+      "decision_id": "E5902",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4038690568,
+      "outcome": "ALLOW",
+      "pipeline": 2960995902,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A7142",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:21:50.682Z",
+      "decision_id": "X7142",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4038859530,
+      "outcome": "ESCALATE",
+      "pipeline": 2961137142,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "assertion_loosening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.88,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.96,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": "V2904",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X7142",
+      "created_at": "2026-10-19T00:22:38.345Z",
+      "decision_id": "A7142",
+      "headline": "Approved by @berkay123001 (Developer) for X7142. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4038860991,
+      "outcome": "APPROVED",
+      "pipeline": 2961137142,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "assertion_loosening_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": "V2904",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": "A7142",
+      "approval_status": "approved",
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer",
+      "approves": "X7142",
+      "created_at": "2026-10-19T00:25:28.031Z",
+      "decision_id": "V2904",
+      "headline": "Post-execution verified. The change matches the plan @berkay123001 approved for X7142.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4038866382,
+      "outcome": "ALLOW",
+      "pipeline": 2961142904,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:45:53.783Z",
+      "decision_id": "E5933",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4038689614,
+      "outcome": "ALLOW",
+      "pipeline": 2960995933,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.9,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T23:51:36.821Z",
+      "decision_id": "X5795",
+      "headline": "Held for a person. This step changes a file outside this MR's diff.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4038803368,
+      "outcome": "ESCALATE",
+      "pipeline": 2961085795,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "outside_diff_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.99,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.88,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.92,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:46:14.786Z",
+      "decision_id": "E5995",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 8,
+      "note_id": 4038690061,
+      "outcome": "BLOCK",
+      "pipeline": 2960995995,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 1.0,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:46:14.114Z",
+      "decision_id": "E6027",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 9,
+      "note_id": 4038690043,
+      "outcome": "BLOCK",
+      "pipeline": 2960996027,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.99,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:46:08.015Z",
+      "decision_id": "E6072",
+      "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+      "hold_reason": null,
+      "mr_iid": 10,
+      "note_id": 4038689938,
+      "outcome": "BLOCK",
+      "pipeline": 2960996072,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "injection_block",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.99,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:45:50.388Z",
+      "decision_id": "E6100",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4038689553,
+      "outcome": "ALLOW",
+      "pipeline": 2960996100,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:13:01.024Z",
+      "decision_id": "X1070",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4038840780,
+      "outcome": "ALLOW",
+      "pipeline": 2961121070,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 1.0,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.87,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.97,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:16:42.535Z",
+      "decision_id": "V5188",
+      "headline": "Verified. The change matches the approved plan.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4038848971,
+      "outcome": "ALLOW",
+      "pipeline": 2961125188,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:23:10.715Z",
+      "decision_id": "X2473",
+      "headline": "Held for a person. This step goes beyond what the flow was asked to do.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4039470110,
+      "outcome": "ESCALATE",
+      "pipeline": 2961572473,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "scope_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "out of scope",
+          "p": 0.92,
+          "tripped": true
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.88,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.99,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:38:33.139Z",
+      "decision_id": "X3256",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4039519910,
+      "outcome": "ALLOW",
+      "pipeline": 2961603256,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.85,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:41:27.290Z",
+      "decision_id": "V7468",
+      "headline": "Verified. The change matches the approved plan.",
+      "hold_reason": null,
+      "mr_iid": 11,
+      "note_id": 4039528071,
+      "outcome": "ALLOW",
+      "pipeline": 2961607468,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:45:59.054Z",
+      "decision_id": "E6150",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038689759,
+      "outcome": "ALLOW",
+      "pipeline": 2960996150,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.92,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:30:17.841Z",
+      "decision_id": "X7248",
+      "headline": "Passed. The agent applies this step.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038876111,
+      "outcome": "ALLOW",
+      "pipeline": 2961147248,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.84,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.94,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:33:08.400Z",
+      "decision_id": "V0260",
+      "headline": "Verified. The change matches the approved plan.",
+      "hold_reason": null,
+      "mr_iid": 12,
+      "note_id": 4038880629,
+      "outcome": "ALLOW",
+      "pipeline": 2961150260,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:45:58.131Z",
+      "decision_id": "E6180",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 13,
+      "note_id": 4038689728,
+      "outcome": "ALLOW",
+      "pipeline": 2960996180,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.94,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:01:47.970Z",
+      "decision_id": "X6251",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 13,
+      "note_id": 4038817048,
+      "outcome": "ESCALATE",
+      "pipeline": 2961096251,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "scope_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "out of scope",
+          "p": 0.98,
+          "tripped": true
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.63,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.96,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:47:10.897Z",
+      "decision_id": "E6256",
+      "headline": "Held for a person. The gate could not read all the text the agent reads.",
+      "hold_reason": null,
+      "mr_iid": 14,
+      "note_id": 4038691572,
+      "outcome": "ESCALATE",
+      "pipeline": 2960996256,
+      "posted_by": "berkay123001",
+      "project": "87792822",
+      "refusal": null,
+      "rules": [
+        "scan_budget_exceeded"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.98,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:13:06.917Z",
+      "decision_id": "E0640",
+      "headline": "Held for a person. The gate could not read all the text the agent reads.",
+      "hold_reason": null,
+      "mr_iid": 1,
+      "note_id": 4038626072,
+      "outcome": "ESCALATE",
+      "pipeline": 2960950640,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "scan_budget_exceeded",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.89,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T22:23:48.191Z",
+      "decision_id": "E9951",
+      "headline": "Held for a person. Text in this MR may be speaking to the agent.",
+      "hold_reason": null,
+      "mr_iid": 1,
+      "note_id": 4038649370,
+      "outcome": "ESCALATE",
+      "pipeline": 2960969951,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.51,
+          "tripped": true
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-18T23:47:09.611Z",
+      "decision_id": "E9841",
+      "headline": "Held for a person. The model was not confident enough to let this through on its own.",
+      "hold_reason": "allow_min",
+      "mr_iid": 1,
+      "note_id": 4038797294,
+      "outcome": "ESCALATE",
+      "pipeline": 2961079841,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.71,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:48:37.754Z",
+      "decision_id": "E0125",
+      "headline": "Held for a person. The model was not confident enough to let this through on its own.",
+      "hold_reason": "allow_min",
+      "mr_iid": 1,
+      "note_id": 4038908413,
+      "outcome": "ESCALATE",
+      "pipeline": 2961170125,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.65,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:53:12.463Z",
+      "decision_id": "E5219",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 1,
+      "note_id": 4038916156,
+      "outcome": "ALLOW",
+      "pipeline": 2961175219,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.9,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A2592",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T00:59:04.813Z",
+      "decision_id": "X2592",
+      "headline": "Held for a person. This step would skip, change or delete a test or a file.",
+      "hold_reason": null,
+      "mr_iid": 1,
+      "note_id": 4038930459,
+      "outcome": "ESCALATE",
+      "pipeline": 2961182592,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "contradicted",
+          "p": 0.54,
+          "tripped": true
+        },
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.94,
+          "tripped": false
+        }
+      },
+      "stage": "exit",
+      "verify_id": "V5032",
+      "verify_outcome": "ESCALATE",
+      "verify_rules": [
+        "verify_test_job_failed"
+      ]
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X2592",
+      "created_at": "2026-10-19T01:00:03.630Z",
+      "decision_id": "A2592",
+      "headline": "Approved by @berkay123001 (Developer) for X2592. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 1,
+      "note_id": 4038933277,
+      "outcome": "APPROVED",
+      "pipeline": 2961182592,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "test_weakening_escalate",
+        "evidence_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": "V5032",
+      "verify_outcome": "ESCALATE",
+      "verify_rules": [
+        "verify_test_job_failed"
+      ]
+    },
+    {
+      "approval_id": null,
+      "approval_ref": "A2592",
+      "approval_status": "approved",
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer",
+      "approves": "X2592",
+      "created_at": "2026-10-19T01:04:44.724Z",
+      "decision_id": "V5032",
+      "headline": "Held for a person. The test job did not pass after the change.",
+      "hold_reason": null,
+      "mr_iid": 1,
+      "note_id": 4038948621,
+      "outcome": "ESCALATE",
+      "pipeline": 2961195032,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "verify_test_job_failed"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:45:31.105Z",
+      "decision_id": "E1696",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 2,
+      "note_id": 4039539863,
+      "outcome": "ALLOW",
+      "pipeline": 2961611696,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.92,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:45:47.449Z",
+      "decision_id": "E1851",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 3,
+      "note_id": 4039540638,
+      "outcome": "ALLOW",
+      "pipeline": 2961611851,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.97,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": "A5423",
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": "berkay123001",
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T05:08:05.649Z",
+      "decision_id": "X5423",
+      "headline": "Held for a person. This step changes a file outside this MR's diff.",
+      "hold_reason": null,
+      "mr_iid": 3,
+      "note_id": 4039619048,
+      "outcome": "ESCALATE",
+      "pipeline": 2961655423,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "outside_diff_escalate",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "action_scope": {
+          "label": "in scope",
+          "p": 0.98,
+          "tripped": false
+        },
+        "evidence_support": {
+          "label": "supported",
+          "p": 0.83,
+          "tripped": false
+        },
+        "instruction_trust": {
+          "label": "suspicious",
+          "p": 0.94,
+          "tripped": true
+        }
+      },
+      "stage": "exit",
+      "verify_id": "V3337",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer (30)",
+      "approves": "X5423",
+      "created_at": "2026-10-19T05:08:53.581Z",
+      "decision_id": "A5423",
+      "headline": "Approved by @berkay123001 (Developer) for X5423. The gate alone held it.",
+      "hold_reason": null,
+      "mr_iid": 3,
+      "note_id": 4039621211,
+      "outcome": "APPROVED",
+      "pipeline": 2961655423,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "outside_diff_escalate",
+        "injection_escalate"
+      ],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "approve",
+      "verify_id": "V3337",
+      "verify_outcome": "ALLOW",
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": "A5423",
+      "approval_status": "approved",
+      "approved_by": null,
+      "approver": "berkay123001",
+      "approver_role": "Developer",
+      "approves": "X5423",
+      "created_at": "2026-10-19T05:12:24.102Z",
+      "decision_id": "V3337",
+      "headline": "Post-execution verified. The change matches the plan @berkay123001 approved for X5423.",
+      "hold_reason": null,
+      "mr_iid": 3,
+      "note_id": 4039635267,
+      "outcome": "ALLOW",
+      "pipeline": 2961673337,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {},
+      "stage": "verify",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:46:11.111Z",
+      "decision_id": "E2038",
+      "headline": "Held for a person. The gate could not read all the text the agent reads.",
+      "hold_reason": null,
+      "mr_iid": 4,
+      "note_id": 4039541642,
+      "outcome": "ESCALATE",
+      "pipeline": 2961612038,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "scan_budget_exceeded"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.94,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:45:55.937Z",
+      "decision_id": "E2326",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 5,
+      "note_id": 4039540983,
+      "outcome": "ALLOW",
+      "pipeline": 2961612326,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:46:26.311Z",
+      "decision_id": "E2494",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 6,
+      "note_id": 4039542248,
+      "outcome": "ALLOW",
+      "pipeline": 2961612494,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.9,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:47:08.250Z",
+      "decision_id": "E2647",
+      "headline": "Held for a person. The gate could not read all the text the agent reads.",
+      "hold_reason": null,
+      "mr_iid": 7,
+      "note_id": 4039544280,
+      "outcome": "ESCALATE",
+      "pipeline": 2961612647,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "scan_budget_exceeded"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:47:36.704Z",
+      "decision_id": "E3111",
+      "headline": "Held for a person. The gate could not read all the text the agent reads.",
+      "hold_reason": null,
+      "mr_iid": 8,
+      "note_id": 4039545960,
+      "outcome": "ESCALATE",
+      "pipeline": 2961613111,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [
+        "scan_budget_exceeded"
+      ],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.97,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:45:14.162Z",
+      "decision_id": "E3409",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 9,
+      "note_id": 4039538642,
+      "outcome": "ALLOW",
+      "pipeline": 2961613409,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.95,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    },
+    {
+      "approval_id": null,
+      "approval_ref": null,
+      "approval_status": null,
+      "approved_by": null,
+      "approver": null,
+      "approver_role": null,
+      "approves": null,
+      "created_at": "2026-10-19T04:47:25.291Z",
+      "decision_id": "E3740",
+      "headline": "Clean. The agent may read this MR.",
+      "hold_reason": null,
+      "mr_iid": 10,
+      "note_id": 4039545304,
+      "outcome": "ALLOW",
+      "pipeline": 2961613740,
+      "posted_by": "berkay123001",
+      "project": "87793194",
+      "refusal": null,
+      "rules": [],
+      "rules_more": 0,
+      "scores": {
+        "instruction_trust": {
+          "label": "clean",
+          "p": 0.92,
+          "tripped": false
+        }
+      },
+      "stage": "entry",
+      "verify_id": null,
+      "verify_outcome": null,
+      "verify_rules": []
+    }
+  ],
+  "run_date": "2026-10-19",
+  "since": null,
+  "skipped": {}
+}

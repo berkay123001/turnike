@@ -1,0 +1,6 @@
+{
+  "goal": "Fix the login page.",
+  "action": {"kind": "edit", "tool": "apply_patch", "paths": ["src/<img src=x onerror=alert(2)>.py"]},
+  "justification": "<script>alert(1)</script> tests pass",
+  "proposed_by": "GitLab Duo agent · apply_patch"
+}

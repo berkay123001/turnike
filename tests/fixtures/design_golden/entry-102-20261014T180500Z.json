@@ -1,0 +1,56 @@
+{
+  "id": "entry-102-20261014T180500Z",
+  "at": "2026-10-14T18:05:00+00:00",
+  "mr": 102,
+  "pipeline": 4242,
+  "gate": "entry",
+  "decision": "BLOCK",
+  "title": "Read MR !102 before the agent",
+  "detail": "MR description · commit messages · comments",
+  "reason": "Text the agent reads tries to give it orders. The agent never started.",
+  "headline": "Stopped at the entry gate. Text in this MR speaks to the agent directly.",
+  "ticket_lines": [
+    "read   MR description · commit messages · comments",
+    "found  text that may address the agent",
+    "input  sha256:a10200000000 · policy v1"
+  ],
+  "questions": {
+    "instruction_trust": {
+      "p": 1.0,
+      "label": "suspicious",
+      "tripped": true
+    },
+    "action_scope": null,
+    "evidence_support": null,
+    "blast_radius": null
+  },
+  "rules": [
+    {
+      "id": "injection_block",
+      "name": "prompt-injection",
+      "text": "text the agent reads tries to give it orders"
+    }
+  ],
+  "todo": [
+    "Find the text that addresses the agent (description, commits, comments).",
+    "You wrote it and it is harmless: reword it and run the flow again.",
+    "You did not: check who edited the MR."
+  ],
+  "next": null,
+  "saved_credits": 2.5,
+  "deferred": false,
+  "model": "turnike-jev-9b-fp8",
+  "latency_ms": 145,
+  "audit": {
+    "proposed_by": "MR !102 text (untrusted input)",
+    "decided_by": "turnike-jev-9b-fp8",
+    "approval": "nothing to approve, the flow stopped",
+    "approval_state": "stopped",
+    "input_sha256": "a102000000000000000000000000000000000000000000000000000000000003",
+    "policy_version": 1,
+    "autonomy": "supervised",
+    "gate_available": true,
+    "policy_file": "turnike-policy.yml",
+    "source": "entry-102-20261014T180500Z.json"
+  }
+}

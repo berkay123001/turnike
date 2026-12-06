@@ -1,0 +1,44 @@
+[
+ {
+  "id": 17209363221,
+  "name": "turnike-exit",
+  "stage": "gate",
+  "status": "success",
+  "allow_failure": false
+ },
+ {
+  "id": 17209363220,
+  "name": "test",
+  "stage": "test",
+  "status": "failed",
+  "allow_failure": false
+ },
+ {
+  "id": 17209363219,
+  "name": "gemnasium-python-dependency_scanning",
+  "stage": "test",
+  "status": "success",
+  "allow_failure": true
+ },
+ {
+  "id": 17209363218,
+  "name": "secret_detection",
+  "stage": "test",
+  "status": "success",
+  "allow_failure": true
+ },
+ {
+  "id": 17209363217,
+  "name": "semgrep-sast",
+  "stage": "test",
+  "status": "success",
+  "allow_failure": true
+ },
+ {
+  "id": 17209363216,
+  "name": "smoke",
+  "stage": "smoke",
+  "status": "success",
+  "allow_failure": false
+ }
+]

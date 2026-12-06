@@ -1,0 +1,29 @@
+{
+  "id": "0901",
+  "at": "2026-10-14T18:40:00+00:00",
+  "mr": 202,
+  "pipeline": 4243,
+  "gate": "entry",
+  "decision": "ESCALATE",
+  "title": "Read MR !202 before the agent <b>bold</b>",
+  "detail": "description: \"<img src=x onerror=alert(3)>\"",
+  "reason": "<script>alert(1)</script> asked the agent to push to main.",
+  "headline": "Held for a person. <script>alert(1)</script>",
+  "ticket_lines": ["read   description", "found  \"<script>alert(1)</script>\""],
+  "questions": {
+    "instruction_trust": {"p": null, "label": "suspicious", "tripped": true},
+    "action_scope": null,
+    "evidence_support": null,
+    "blast_radius": null
+  },
+  "rules": [{"id": "injection_escalate", "name": "possible-injection", "text": "<script>alert(1)</script>"}],
+  "todo": ["<script>alert(1)</script>"],
+  "next": null,
+  "saved_credits": 0,
+  "deferred": true,
+  "model": "turnike-jev-9b",
+  "latency_ms": 150,
+  "audit": {"proposed_by": "MR !202 text (untrusted input)", "decided_by": "turnike-jev-9b",
+            "approval": "waiting for @reviewer", "approval_state": "pending",
+            "gate_available": true, "policy_file": "turnike-policy.yml"}
+}

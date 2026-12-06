@@ -1,0 +1,19 @@
+{
+  "version": "1",
+  "stage": "exit",
+  "mr_iid": 201,
+  "timestamp": "2026-10-14T18:30:00+00:00",
+  "model": "unavailable",
+  "latency_ms": 0.0,
+  "energy_j": null,
+  "input_sha256": "a201000000000000000000000000000000000000000000000000000000000007",
+  "autonomy": "supervised",
+  "blast_radius": "medium",
+  "questions": {},
+  "hard_rules_fired": [],
+  "model_rules_fired": [],
+  "decision": "ESCALATE",
+  "reasons": ["Gate model endpoint unavailable; fail-closed to ESCALATE."],
+  "gate_available": false,
+  "policy_version": 1
+}

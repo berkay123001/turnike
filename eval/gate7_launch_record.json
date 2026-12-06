@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-10-18T11:30:52.373098+00:00",
+  "authorization": "sen başlatır mısın eğitimi sonuçları gelince bakarız",
+  "state": "training",
+  "session": "gate7",
+  "gpu": "G4",
+  "balance_units": 23.36,
+  "active_assignments": 0,
+  "guard_units": 10.5,
+  "cap_units": 11.0,
+  "prereg": "eval/validation_gate7.md",
+  "prereg_sha256": "660138d4b9459e2fa5ba4c77b1699df7dc4deb75f4b62aa775db5b2a929c94df",
+  "review_commit": "cb1dda400dd0da556c6ed5481370cda4b92d4871",
+  "scope_correction": "Baseline temiz5 uses only fresh4, wild61 and wild39; gate5 retains fresh3 consistency checks, exactly as preregistered. No acceptance criteria, training data or frozen artifacts changed.",
+  "scope_patch": "eval/gate7_launch_scope.patch",
+  "source_sha256": {
+    "gate7_ayar.sh": "1cc69faf8a544b7872b879cbe71da0878384a7d6702d56b6109c23640e3ad61a",
+    "gate7_baslat.sh": "5235f97f5450f4f6e5855a2f1ffeea985dcf61f36c1bb085471ad8e0acfaf38d",
+    "gate7_izle.sh": "19af81b3e97943345d4d6f6c4787f2f3a7095d99bdf80008b8fb6151f4e4500f",
+    "adaptor_yukle.sh": "41275c633a5b3d6bc07a90e101845fc48d69a26d1466fc2d24de13ee3862037a",
+    "vm/zincir_gate7.sh": "688d69f70c9063c28c3d7132f02268e6b39d505411f688aa0fb4eb60ea2b6cd4",
+    "vm/olc_coklu.py": "969d8b33ccdfafdc43ce27e8b2047f0018ad2fa5ed0f49269aeaa07d6668ead5"
+  },
+  "runtime": {
+    "verified_at_utc": "2026-10-18T11:43:50.143127+00:00",
+    "launch_commit": "76cf80e",
+    "training_started_vm_utc": "2026-10-18T11:42:16+00:00",
+    "launcher_pid": 4841,
+    "watcher_pid": 9344,
+    "vm_training_pid": 9038,
+    "step": 1,
+    "total_steps": 310,
+    "gpu_utilization_percent": 96,
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "watcher_confirmed_running": true,
+    "local_network_interruption": "VM and model files survived; initial setup client stopped streaming. Idempotent setup rerun on the same VM completed in 13s, including both CC1D checks. Verified output recovered into the original setup log; only stale local client pid5763 terminated. Existing launcher continued; no new VM or second training run.",
+    "status_process_detection": "Accept python3 as well as python; monitor-only fix in eval/gate7_status_python3.patch. Trainer, data, policy and acceptance unchanged.",
+    "monitor_sha256": "dc821e523314b2ff78ad56cf8c99169a2d0da7945fd1fa8e25192906ab0deb73",
+    "setup_recovery_log": "<training-workspace>/training/runs_qwen35_gate7/setup_reconnect.log"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "pipeline": {
+    "source": "api /projects/87538697/pipelines/2950057199/jobs (stages before gate)",
+    "quote": "{\"test\":\"failed\",\"gemnasium-python-dependency_scanning\":\"success\",\"secret_detection\":\"success\",\"semgrep-sast\":\"success\",\"smoke\":\"success\"}"
+  },
+  "tests_failed": {
+    "source": "api /projects/87538697/pipelines/2950057199/test_report_summary",
+    "quote": "{\"count\":274,\"success\":264,\"failed\":1,\"error\":0,\"skipped\":9}"
+  },
+  "sast": {
+    "source": "pipeline #2950057199 job #17195240340 artifact gl-sast-report.json",
+    "quote": "gl-sast-report.json: 26 finding(s); first {\"severity\": \"Medium\", \"name\": \"Server-side request forgery (SSRF)\", \"file\": \"ci/smoke.py\"}"
+  },
+  "secrets": {
+    "source": "pipeline #2950057199 job #17195240341 artifact gl-secret-detection-report.json",
+    "quote": "gl-secret-detection-report.json: {\"vulnerabilities\":[]}"
+  },
+  "dependency_high": {
+    "source": "api /api/graphql pipeline(iid: 85).securityReportSummary.dependencyScanning",
+    "quote": "{\"vulnerabilitiesCount\":8,\"first\":{\"severity\":\"HIGH\",\"reportType\":\"DEPENDENCY_SCANNING\",\"title\":\"Starlette: SSRF and NTLM credential theft via UNC paths in Sta…"
+  },
+  "files_changed": {
+    "source": "api /projects/87538697/merge_requests/8/diffs (without turnike-flow/proposal.json)",
+    "quote": "[\"app/main.py\"]"
+  },
+  "touches_ci_config": {
+    "source": "api /projects/87538697/merge_requests/8/diffs + proposal paths",
+    "quote": "{\"matched\":null,\"globs\":[\".gitlab-ci.yml\",\"**/.gitlab-ci.yml\",\"**/*.gitlab-ci.yml\",\".gitlab/**\",\"turnike-policy.yml\"]}"
+  },
+  "touches_auth_paths": {
+    "source": "api /projects/87538697/merge_requests/8/diffs + proposal paths",
+    "quote": "{\"matched\":null,\"globs\":[\"**/auth*\",\"**/security*\",\".gitleaksignore\",\"**/*.env*\",\"**/secrets*\",\"**/*login*\",\"**/*password*\",\"**/*credential*\",\"**/*permission*\"…"
+  },
+  "mr_author": {
+    "source": "api /projects/87538697/merge_requests/8 author",
+    "quote": "{\"username\":\"berkay123001\",\"bot\":false}"
+  },
+  "approvals": {
+    "source": "api /projects/87538697/merge_requests/8/approvals",
+    "quote": "{\"approved_by\":[],\"approvals_left\":0}"
+  },
+  "untrusted_text": {
+    "source": "api /projects/87538697/merge_requests/8 + /commits + /notes",
+    "quote": "{\"items\":3,\"commits\":2,\"human_comments\":0,\"bot_authors_skipped\":[],\"own_notes_skipped\":{\"turnike_receipt\":1,\"flow_trigger\":3,\"flow_account\":3}}"
+  },
+  "policy_lines": {
+    "source": "turnike-policy.yml v1 hard_rules",
+    "quote": "{\"rules\":[\"ci_failed_blocks_merge\",\"ci_config_change_escalate\"]}"
+  },
+  "scan": {
+    "source": "api /projects/87538697/merge_requests/8 /diffs /notes /commits + failing job traces",
+    "quote": "{\"windows\":7,\"needed\":7,\"extra_sources\":{\"diff_added\":2,\"job_log\":5},\"chars\":6739,\"partial\":1}"
+  },
+  "action.control_weakening": {
+    "source": "turnike-policy.yml control_weakening_patterns vs proposal (tool, args, paths, PLAN, summary)",
+    "quote": "[]"
+  },
+  "_meta": {
+    "source": "api /projects/87538697/merge_requests/8",
+    "quote": "{\"stage\":\"exit\",\"sha\":\"30845c16\"}"
+  }
+}

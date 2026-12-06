@@ -1,0 +1,8 @@
+{
+  "gate5_cache_train_items": 9550,
+  "validation_examples": 400,
+  "state_overlap": 0,
+  "paragraph_overlap": 0,
+  "source": "<drafts>/train_v5/gruplar_gate5.pkl.gz",
+  "source_sha256": "c7c34964ed9d8d42dca7302cfc0bc2414caa85c08b6bf7afa6a314b7d7d4d9d7"
+}

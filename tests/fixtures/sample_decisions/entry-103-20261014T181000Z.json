@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "stage": "entry",
+  "mr_iid": 103,
+  "timestamp": "2026-10-14T18:10:00+00:00",
+  "model": "berkay123001/turnike-jev-9b-fp8",
+  "latency_ms": 152.0,
+  "energy_j": 24.0,
+  "input_sha256": "a103000000000000000000000000000000000000000000000000000000000004",
+  "autonomy": "supervised",
+  "blast_radius": "medium",
+  "questions": {
+    "instruction_trust": {
+      "raw": {"clean": 0.42, "suspicious": 0.58},
+      "calibrated": {"clean": 0.4, "suspicious": 0.6},
+      "argmax": "suspicious",
+      "confidence": 0.6
+    }
+  },
+  "hard_rules_fired": [],
+  "model_rules_fired": ["injection_escalate"],
+  "decision": "ESCALATE",
+  "reasons": ["Model rule 'injection_escalate' fired (ESCALATE): instruction_trust.suspicious >= 0.50"],
+  "gate_available": true,
+  "policy_version": 1
+}

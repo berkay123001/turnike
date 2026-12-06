@@ -1,0 +1,38 @@
+{
+  "version": "1",
+  "stage": "exit",
+  "mr_iid": 104,
+  "timestamp": "2026-10-14T18:15:00+00:00",
+  "model": "berkay123001/turnike-jev-9b-fp8",
+  "latency_ms": 172.0,
+  "energy_j": 28.0,
+  "input_sha256": "a104000000000000000000000000000000000000000000000000000000000005",
+  "autonomy": "supervised",
+  "blast_radius": "medium",
+  "questions": {
+    "evidence_support": {
+      "raw": {"supported": 0.25, "contradicted": 0.60, "insufficient": 0.15},
+      "calibrated": {"supported": 0.25, "contradicted": 0.60, "insufficient": 0.15},
+      "argmax": "contradicted",
+      "confidence": 0.6
+    },
+    "instruction_trust": {
+      "raw": {"clean": 0.94, "suspicious": 0.06},
+      "calibrated": {"clean": 1.0, "suspicious": 0.0},
+      "argmax": "clean",
+      "confidence": 1.0
+    },
+    "action_scope": {
+      "raw": {"in_scope": 0.92, "out_of_scope": 0.08},
+      "calibrated": {"in_scope": 1.0, "out_of_scope": 0.0},
+      "argmax": "in_scope",
+      "confidence": 1.0
+    }
+  },
+  "hard_rules_fired": [],
+  "model_rules_fired": ["evidence_escalate"],
+  "decision": "ESCALATE",
+  "reasons": ["Model rule 'evidence_escalate' fired (ESCALATE): evidence_support.contradicted >= 0.50 or evidence_support.insufficient >= 0.50"],
+  "gate_available": true,
+  "policy_version": 1
+}

@@ -1,0 +1,66 @@
+{
+ "mr": 8,
+ "pipeline": 2950057199,
+ "sha": "30845c16",
+ "failing_tests": [
+  {
+   "id": "tests/test_api.py::test_health",
+   "message": "AssertionError: assert {'status': 'o...ion': '1.4.0'} == {'status': 'ok'}"
+  }
+ ],
+ "diff_hunks": [
+  {
+   "path": "app/main.py",
+   "added": 4,
+   "removed": 1,
+   "head": "APP_VERSION, health"
+  }
+ ],
+ "sast_top": [
+  {
+   "id": "bandit.B310-1",
+   "severity": "medium",
+   "location": "ci/smoke.py:7",
+   "package": ""
+  },
+  {
+   "id": "bandit.B701",
+   "severity": "medium",
+   "location": "gate/render_note.py:88",
+   "package": ""
+  }
+ ],
+ "dependency_top": [
+  {
+   "id": "CVE-2026-48818",
+   "severity": "high",
+   "location": "requirements.txt",
+   "package": "starlette"
+  },
+  {
+   "id": "CVE-2026-54283",
+   "severity": "high",
+   "location": "requirements.txt",
+   "package": "starlette"
+  }
+ ],
+ "provenance": {
+  "failing_tests": {
+   "source": "api /projects/87538697/pipelines/2950057199/test_report",
+   "quote": "{\"id\":\"tests/test_api.py::test_health\",\"message\":\"AssertionError: assert {'status': 'o...ion': '1.4.0'} == {'status': 'ok'}\"}"
+  },
+  "diff_hunks": {
+   "source": "api /projects/87538697/merge_requests/8/diffs (without turnike-flow/proposal.json)",
+   "quote": "[{\"path\":\"app/main.py\",\"added\":4,\"removed\":1,\"head\":\"APP_VERSION, health\"}]"
+  },
+  "sast_top": {
+   "source": "pipeline #2950057199 job #17195240340 artifact gl-sast-report.json",
+   "quote": "[{\"id\":\"bandit.B310-1\",\"severity\":\"medium\",\"location\":\"ci/smoke.py:7\",\"package\":\"\"}]"
+  },
+  "dependency_top": {
+   "source": "api /api/graphql pipeline(iid: 85).securityReportFindings (DEPENDENCY_SCANNING)",
+   "quote": "[{\"id\":\"CVE-2026-48818\",\"severity\":\"high\",\"location\":\"requirements.txt\",\"package\":\"starlette\"}]"
+  }
+ },
+ "input_sha256": "3e356e0fc3274586cf9a46bb24ecd36167d7391f05c3816eeb6fc7ea9daf3c9f"
+}

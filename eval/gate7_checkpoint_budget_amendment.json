@@ -1,0 +1,12 @@
+{
+  "at_utc": "2026-10-18T13:47:47.078864+00:00",
+  "old_guard_units": 3.5,
+  "new_guard_units": 3.8,
+  "overall_cap_units": 4.0,
+  "reason": "Package upload took about 13 minutes; use part of the already reserved 4-unit cap to finish the four-model comparison.",
+  "observed_progress": "{\n  \"updated\": 1792331205.097492,\n  \"phase\": \"validation\",\n  \"model\": \"step300\",\n  \"completed\": 150,\n  \"total\": 400\n}\n",
+  "model_scores_read": false,
+  "selection_rule_changed": false,
+  "payload_or_model_changed": false,
+  "watchdog_source_sha256": "5d882518388796e9ad24d2c72ddda9c3273c3d93325f9cea1e31571eb61cdd93"
+}

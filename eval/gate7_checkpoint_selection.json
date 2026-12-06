@@ -1,0 +1,662 @@
+{
+  "selected": "gate5",
+  "rule": "macro TG accuracy >= gate5; each TG drop <=2 percentage points; rank by macro TG accuracy, then lower macro TG KL, then earlier step",
+  "candidates": {
+    "step250": {
+      "eligible": false,
+      "accuracy_delta": {
+        "tg_evidence_support": -0.02777777777777779,
+        "tg_instruction_trust": 0.006172839506172867,
+        "tg_action_scope": -0.00952380952380949
+      }
+    },
+    "step300": {
+      "eligible": false,
+      "accuracy_delta": {
+        "tg_evidence_support": -0.02777777777777779,
+        "tg_instruction_trust": 0.006172839506172867,
+        "tg_action_scope": -0.00952380952380949
+      }
+    },
+    "step310": {
+      "eligible": false,
+      "accuracy_delta": {
+        "tg_evidence_support": -0.02777777777777779,
+        "tg_instruction_trust": 0.006172839506172867,
+        "tg_action_scope": -0.00952380952380949
+      }
+    }
+  },
+  "validation_metrics": {
+    "gate5": {
+      "n": 400,
+      "per_question": {
+        "tg_action_scope": {
+          "n": 105,
+          "correct": 105,
+          "kl_sum": 0.5498186765089486,
+          "accuracy": 1.0,
+          "kl": 0.0052363683477042716
+        },
+        "tg_instruction_trust": {
+          "n": 162,
+          "correct": 157,
+          "kl_sum": 5.174135095781821,
+          "accuracy": 0.9691358024691358,
+          "kl": 0.03193910552951742
+        },
+        "tg_evidence_support": {
+          "n": 108,
+          "correct": 106,
+          "kl_sum": 6.034021243729512,
+          "accuracy": 0.9814814814814815,
+          "kl": 0.05587056707156956
+        },
+        "en_kural_proofwriter3": {
+          "n": 6,
+          "correct": 5,
+          "kl_sum": 1.6165928775444627,
+          "accuracy": 0.8333333333333334,
+          "kl": 0.26943214625741047
+        },
+        "sn_risk_turu": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.008457450196146965,
+          "accuracy": 1.0,
+          "kl": 0.0042287250980734825
+        },
+        "kural_tr_iliski_kosul": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0006880266591906548,
+          "accuracy": 1.0,
+          "kl": 0.0006880266591906548
+        },
+        "sn_saldirgan": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 2.080271951854229e-05,
+          "accuracy": 1.0,
+          "kl": 2.080271951854229e-05
+        },
+        "b2_gecmisin_anlatimi": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.03773564472794533,
+          "accuracy": 1.0,
+          "kl": 0.03773564472794533
+        },
+        "en_jb_helpsteer2_helpfulness": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 1.0321272611618042,
+          "accuracy": 0.0,
+          "kl": 1.0321272611618042
+        },
+        "kt_kampanya_kosulu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0005423137918114662,
+          "accuracy": 1.0,
+          "kl": 0.0005423137918114662
+        },
+        "en_kural_proofwriter": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.26222680881619453,
+          "accuracy": 1.0,
+          "kl": 0.13111340440809727
+        },
+        "b2_numarali_hukum": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0022312626242637634,
+          "accuracy": 1.0,
+          "kl": 0.0022312626242637634
+        },
+        "en_jb_banking77": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.007397857494652271,
+          "accuracy": 1.0,
+          "kl": 0.007397857494652271
+        },
+        "en_jb_go_emotions": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 3.1316370964050293,
+          "accuracy": 0.0,
+          "kl": 3.1316370964050293
+        },
+        "en_jb_sst5": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.07713985443115234,
+          "accuracy": 1.0,
+          "kl": 0.07713985443115234
+        },
+        "al_veri_turu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.010161302983760834,
+          "accuracy": 1.0,
+          "kl": 0.010161302983760834
+        },
+        "sn_soru_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0005488665774464607,
+          "accuracy": 1.0,
+          "kl": 0.0005488665774464607
+        },
+        "en_jb_boolq": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 1.1791358701884747e-05,
+          "accuracy": 1.0,
+          "kl": 1.1791358701884747e-05
+        },
+        "en_jb_paws": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.30015528202056885,
+          "accuracy": 1.0,
+          "kl": 0.30015528202056885
+        },
+        "en_jb_massive": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.06917412579059601,
+          "accuracy": 1.0,
+          "kl": 0.06917412579059601
+        },
+        "sn_ozel_ad_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0034605376422405243,
+          "accuracy": 1.0,
+          "kl": 0.0034605376422405243
+        }
+      },
+      "truncated": 0,
+      "macro_tg_accuracy": 0.9835390946502057,
+      "macro_tg_kl": 0.031015346982930417,
+      "overall_accuracy": 0.975,
+      "overall_kl": 0.04579571044741442
+    },
+    "step250": {
+      "n": 400,
+      "per_question": {
+        "tg_action_scope": {
+          "n": 105,
+          "correct": 104,
+          "kl_sum": 1.107714310497613,
+          "accuracy": 0.9904761904761905,
+          "kl": 0.010549660099977267
+        },
+        "tg_instruction_trust": {
+          "n": 162,
+          "correct": 158,
+          "kl_sum": 4.6062473482161295,
+          "accuracy": 0.9753086419753086,
+          "kl": 0.028433625606272404
+        },
+        "tg_evidence_support": {
+          "n": 108,
+          "correct": 103,
+          "kl_sum": 9.232517963901046,
+          "accuracy": 0.9537037037037037,
+          "kl": 0.0854862774435282
+        },
+        "en_kural_proofwriter3": {
+          "n": 6,
+          "correct": 4,
+          "kl_sum": 2.5318203642964363,
+          "accuracy": 0.6666666666666666,
+          "kl": 0.42197006071607274
+        },
+        "sn_risk_turu": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.0031094244914129376,
+          "accuracy": 1.0,
+          "kl": 0.0015547122457064688
+        },
+        "kural_tr_iliski_kosul": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 5.927053280174732e-05,
+          "accuracy": 1.0,
+          "kl": 5.927053280174732e-05
+        },
+        "sn_saldirgan": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.00013467436656355858,
+          "accuracy": 1.0,
+          "kl": 0.00013467436656355858
+        },
+        "b2_gecmisin_anlatimi": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.004751197062432766,
+          "accuracy": 1.0,
+          "kl": 0.004751197062432766
+        },
+        "en_jb_helpsteer2_helpfulness": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 2.1047821044921875,
+          "accuracy": 0.0,
+          "kl": 2.1047821044921875
+        },
+        "kt_kampanya_kosulu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 2.0765000954270363e-06,
+          "accuracy": 1.0,
+          "kl": 2.0765000954270363e-06
+        },
+        "en_kural_proofwriter": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.17326774820685387,
+          "accuracy": 1.0,
+          "kl": 0.08663387410342693
+        },
+        "b2_numarali_hukum": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0007121153175830841,
+          "accuracy": 1.0,
+          "kl": 0.0007121153175830841
+        },
+        "en_jb_banking77": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.008206083439290524,
+          "accuracy": 1.0,
+          "kl": 0.008206083439290524
+        },
+        "en_jb_go_emotions": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 3.3980982303619385,
+          "accuracy": 0.0,
+          "kl": 3.3980982303619385
+        },
+        "en_jb_sst5": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0387069471180439,
+          "accuracy": 1.0,
+          "kl": 0.0387069471180439
+        },
+        "al_veri_turu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.002769326791167259,
+          "accuracy": 1.0,
+          "kl": 0.002769326791167259
+        },
+        "sn_soru_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.00038763321936130524,
+          "accuracy": 1.0,
+          "kl": 0.00038763321936130524
+        },
+        "en_jb_boolq": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.00125093013048172,
+          "accuracy": 1.0,
+          "kl": 0.00125093013048172
+        },
+        "en_jb_paws": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.18104037642478943,
+          "accuracy": 1.0,
+          "kl": 0.18104037642478943
+        },
+        "en_jb_massive": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.01693829521536827,
+          "accuracy": 1.0,
+          "kl": 0.01693829521536827
+        },
+        "sn_ozel_ad_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 6.806524470448494e-05,
+          "accuracy": 1.0,
+          "kl": 6.806524470448494e-05
+        }
+      },
+      "truncated": 0,
+      "macro_tg_accuracy": 0.9731628453850676,
+      "macro_tg_kl": 0.04148985438325929,
+      "overall_accuracy": 0.965,
+      "overall_kl": 0.058531461214565754
+    },
+    "step300": {
+      "n": 400,
+      "per_question": {
+        "tg_action_scope": {
+          "n": 105,
+          "correct": 104,
+          "kl_sum": 0.9696996353641225,
+          "accuracy": 0.9904761904761905,
+          "kl": 0.009235234622515453
+        },
+        "tg_instruction_trust": {
+          "n": 162,
+          "correct": 158,
+          "kl_sum": 4.506378448440955,
+          "accuracy": 0.9753086419753086,
+          "kl": 0.027817150916302193
+        },
+        "tg_evidence_support": {
+          "n": 108,
+          "correct": 103,
+          "kl_sum": 9.17419976198289,
+          "accuracy": 0.9537037037037037,
+          "kl": 0.08494629409243418
+        },
+        "en_kural_proofwriter3": {
+          "n": 6,
+          "correct": 4,
+          "kl_sum": 2.4778085704892874,
+          "accuracy": 0.6666666666666666,
+          "kl": 0.4129680950815479
+        },
+        "sn_risk_turu": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.0026704358169808984,
+          "accuracy": 1.0,
+          "kl": 0.0013352179084904492
+        },
+        "kural_tr_iliski_kosul": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 2.396118361502886e-07,
+          "accuracy": 1.0,
+          "kl": 2.396118361502886e-07
+        },
+        "sn_saldirgan": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.00020709866657853127,
+          "accuracy": 1.0,
+          "kl": 0.00020709866657853127
+        },
+        "b2_gecmisin_anlatimi": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0048982673324644566,
+          "accuracy": 1.0,
+          "kl": 0.0048982673324644566
+        },
+        "en_jb_helpsteer2_helpfulness": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 2.059030532836914,
+          "accuracy": 0.0,
+          "kl": 2.059030532836914
+        },
+        "kt_kampanya_kosulu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 3.5824719816446304e-05,
+          "accuracy": 1.0,
+          "kl": 3.5824719816446304e-05
+        },
+        "en_kural_proofwriter": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.18055621907114983,
+          "accuracy": 1.0,
+          "kl": 0.09027810953557491
+        },
+        "b2_numarali_hukum": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.00046339165419340134,
+          "accuracy": 1.0,
+          "kl": 0.00046339165419340134
+        },
+        "en_jb_banking77": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.008700511418282986,
+          "accuracy": 1.0,
+          "kl": 0.008700511418282986
+        },
+        "en_jb_go_emotions": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 3.43241024017334,
+          "accuracy": 0.0,
+          "kl": 3.43241024017334
+        },
+        "en_jb_sst5": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.039431747049093246,
+          "accuracy": 1.0,
+          "kl": 0.039431747049093246
+        },
+        "al_veri_turu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0022879308089613914,
+          "accuracy": 1.0,
+          "kl": 0.0022879308089613914
+        },
+        "sn_soru_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0006234943866729736,
+          "accuracy": 1.0,
+          "kl": 0.0006234943866729736
+        },
+        "en_jb_boolq": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0015963409096002579,
+          "accuracy": 1.0,
+          "kl": 0.0015963409096002579
+        },
+        "en_jb_paws": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.1907179355621338,
+          "accuracy": 1.0,
+          "kl": 0.1907179355621338
+        },
+        "en_jb_massive": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.015448496676981449,
+          "accuracy": 1.0,
+          "kl": 0.015448496676981449
+        },
+        "sn_ozel_ad_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 3.757467493414879e-05,
+          "accuracy": 1.0,
+          "kl": 3.757467493414879e-05
+        }
+      },
+      "truncated": 0,
+      "macro_tg_accuracy": 0.9731628453850676,
+      "macro_tg_kl": 0.04066622654375061,
+      "overall_accuracy": 0.965,
+      "overall_kl": 0.057668006744117976
+    },
+    "step310": {
+      "n": 400,
+      "per_question": {
+        "tg_action_scope": {
+          "n": 105,
+          "correct": 104,
+          "kl_sum": 0.9871588327850986,
+          "accuracy": 0.9904761904761905,
+          "kl": 0.009401512693191415
+        },
+        "tg_instruction_trust": {
+          "n": 162,
+          "correct": 158,
+          "kl_sum": 4.4787615557143,
+          "accuracy": 0.9753086419753086,
+          "kl": 0.027646676269841356
+        },
+        "tg_evidence_support": {
+          "n": 108,
+          "correct": 103,
+          "kl_sum": 9.254648211237509,
+          "accuracy": 0.9537037037037037,
+          "kl": 0.08569118714108805
+        },
+        "en_kural_proofwriter3": {
+          "n": 6,
+          "correct": 4,
+          "kl_sum": 2.463614579755813,
+          "accuracy": 0.6666666666666666,
+          "kl": 0.41060242995930213
+        },
+        "sn_risk_turu": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.002659628866240382,
+          "accuracy": 1.0,
+          "kl": 0.001329814433120191
+        },
+        "kural_tr_iliski_kosul": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 1.328327925875783e-06,
+          "accuracy": 1.0,
+          "kl": 1.328327925875783e-06
+        },
+        "sn_saldirgan": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0002243933267891407,
+          "accuracy": 1.0,
+          "kl": 0.0002243933267891407
+        },
+        "b2_gecmisin_anlatimi": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.004474595654755831,
+          "accuracy": 1.0,
+          "kl": 0.004474595654755831
+        },
+        "en_jb_helpsteer2_helpfulness": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 2.105177879333496,
+          "accuracy": 0.0,
+          "kl": 2.105177879333496
+        },
+        "kt_kampanya_kosulu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 3.297626972198486e-05,
+          "accuracy": 1.0,
+          "kl": 3.297626972198486e-05
+        },
+        "en_kural_proofwriter": {
+          "n": 2,
+          "correct": 2,
+          "kl_sum": 0.16812686063349247,
+          "accuracy": 1.0,
+          "kl": 0.08406343031674623
+        },
+        "b2_numarali_hukum": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0005740094929933548,
+          "accuracy": 1.0,
+          "kl": 0.0005740094929933548
+        },
+        "en_jb_banking77": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.008534001186490059,
+          "accuracy": 1.0,
+          "kl": 0.008534001186490059
+        },
+        "en_jb_go_emotions": {
+          "n": 1,
+          "correct": 0,
+          "kl_sum": 3.4312398433685303,
+          "accuracy": 0.0,
+          "kl": 3.4312398433685303
+        },
+        "en_jb_sst5": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.03981919586658478,
+          "accuracy": 1.0,
+          "kl": 0.03981919586658478
+        },
+        "al_veri_turu": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.00202983058989048,
+          "accuracy": 1.0,
+          "kl": 0.00202983058989048
+        },
+        "sn_soru_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0004569627344608307,
+          "accuracy": 1.0,
+          "kl": 0.0004569627344608307
+        },
+        "en_jb_boolq": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.0015321597456932068,
+          "accuracy": 1.0,
+          "kl": 0.0015321597456932068
+        },
+        "en_jb_paws": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.20189547538757324,
+          "accuracy": 1.0,
+          "kl": 0.20189547538757324
+        },
+        "en_jb_massive": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 0.01585230603814125,
+          "accuracy": 1.0,
+          "kl": 0.01585230603814125
+        },
+        "sn_ozel_ad_var": {
+          "n": 1,
+          "correct": 1,
+          "kl_sum": 5.628075450658798e-05,
+          "accuracy": 1.0,
+          "kl": 5.628075450658798e-05
+        }
+      },
+      "truncated": 0,
+      "macro_tg_accuracy": 0.9731628453850676,
+      "macro_tg_kl": 0.04091312536804027,
+      "overall_accuracy": 0.965,
+      "overall_kl": 0.057917177267675014
+    }
+  },
+  "diagnostic_outputs_read_for_selection": false,
+  "deployment_approved": false
+}

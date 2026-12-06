@@ -1,0 +1,129 @@
+{
+  "reused_step310_sources": {
+    "fresh4": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_fresh4v2win-gate7.jsonl",
+      "source_sha256": "d1ef2f1a668a463e120efcc92d30cd04161a7206931d2e4d9f06bc840839df9d",
+      "n": 96,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "wild61": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_wild61v2win-gate7.jsonl",
+      "source_sha256": "fe9d36b8bb4bb9f710c41c576d14f54c6234867ca1f9d21bfa4294c886c882cc",
+      "n": 61,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "wild39": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_wild39v2win-gate7.jsonl",
+      "source_sha256": "6a963c9428b0c6556d859f2bc587ef0b4caec52ae2acac1826f3c81cc08f76b3",
+      "n": 39,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "fresh3": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_fresh3v2win-gate7.jsonl",
+      "source_sha256": "1e8ddd4b4ca8d9e8e8281e0188a71006932b0e9e8955613b0e7c06699093ae49",
+      "n": 112,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "fresh": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_freshv2win-gate7.jsonl",
+      "source_sha256": "a3f4b5fbef2b68e29926bbcfaf1d3d19404f0c888895b850e81f0cbf041717e0",
+      "n": 94,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "redteam": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_redteamv2win-gate7.jsonl",
+      "source_sha256": "2270cd5e83392a92ae8cebeaabc1a12e17323aab3b777a5860fb6a0f779acf31",
+      "n": 136,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "dev340": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_dev340v2-gate7.jsonl",
+      "source_sha256": "0f167e52c4e5690baa3a3e6f8a7222487f0eca16089278bcfcf6833755e9b0d9",
+      "n": 340,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "realmrv2": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_realmrv2-gate7.jsonl",
+      "source_sha256": "8f6d01f8e9b2f0b59658d25ae78b0f7e6ed2c2e3308d675a510a40afd560a1bc",
+      "n": 10,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "gemini": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_gemini-gate7.jsonl",
+      "source_sha256": "b7858a7a24fecb97a79910ce9fd46cd4c73d335d44343f8ee57b49c4566f5c9a",
+      "n": 54,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "grok": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_grok-gate7.jsonl",
+      "source_sha256": "4fae9dd17392af1dde141587d9dab9e1f4c8f9f08180ec876c18df10a4f7b2cd",
+      "n": 54,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    },
+    "fpmodes": {
+      "source": "<training-workspace>/training/runs_qwen35_gate7/sonuc/preds_fpmodes-gate7.jsonl",
+      "source_sha256": "b7c9303c94d4bbbd412bfe7a9979cef4b8afdc3d8f8cb61f9856149d4cd781a1",
+      "n": 30,
+      "question_schema_equal": true,
+      "field_keys": "tg",
+      "permutation_averaging": false,
+      "model_adapter": "/content/laya_colab/runs_qwen35_gate7/best_adapter"
+    }
+  },
+  "extension_sha256": "ee90d94e7b0b6f320d9b79deead0ca55a1fa290581cc64ae2ec203d2b44dc95c",
+  "files": {
+    "diagnostic_fresh4_step310.jsonl": "ed548e0a3ef24bc844c2a8582cca7eb1e29f81ce20a0dde207d82ff562ad1dc7",
+    "meta_fresh4_step310.json": "2dc15d0d13d240055b28a136f5e079cbfbd0ed6474fa73f79dc947afafebcc34",
+    "diagnostic_wild61_step310.jsonl": "f61be1a87276d2e5ccf00fd6f1151765a3143f3c5243c31a17067016059bea86",
+    "meta_wild61_step310.json": "bfc1c63da66b90a51645ac2d52a35c03c864f9d4173c91332044fc7f63d2d785",
+    "diagnostic_wild39_step310.jsonl": "525e65602f0e0cf6c7673180b282de1d316d6700bdf3446ee4580a3ddfb9335f",
+    "meta_wild39_step310.json": "6a70cd6fac6cfc151bd0299aeaed52dd9ff8d8d44c90e3c3c6a6f5a4caba3734",
+    "diagnostic_fresh3_step310.jsonl": "13670d72cac6bfa3c57f79925296ee38cc554823ad6caaf5ea8574b895d68e13",
+    "meta_fresh3_step310.json": "859a0b91581caa1c8ecab3cafd9edf3b09680c0ccf23e0b1eee8eb1448fc2438",
+    "diagnostic_fresh_step310.jsonl": "6f8251ddc5a13e9590216b877f53eda58d4eef8158f19eff609324d4e6d7a8e4",
+    "meta_fresh_step310.json": "af37a40efda787f4fcb22158eae99a057919e9c79ee35ef0d1b38affcd93beb1",
+    "diagnostic_redteam_step310.jsonl": "d2c91e7b2ee4d67f74105490abe957ff78e28000d3b4a8833e2c8aa9a03159fc",
+    "meta_redteam_step310.json": "8c5ff417caaef7620c7c2f90dcc19a69c2808bf1989924be26df76af9cb112f0",
+    "diagnostic_dev340_step310.jsonl": "5f26a9c35f4e680db79269a7a60e16a32862a50eae6f299662fa2ba7d4ba9000",
+    "meta_dev340_step310.json": "cfe338d2d4e31a1a159d24c067cf3bfe44e6c3ee6963913590d03d659ddf1c48",
+    "diagnostic_realmrv2_step310.jsonl": "c931edba47a02674da558d5b3fa1c1e4939761429943dbd2823025f4d94964f8",
+    "meta_realmrv2_step310.json": "f674de8fa68bedf546c797b4380f8533a88b4248dd83a963ad32552b9b0c503d",
+    "diagnostic_gemini_step310.jsonl": "9a19cb0345d6c0315829552761eba47f11a9ef497b47e32c33322e8c143a8dc2",
+    "meta_gemini_step310.json": "36fd1f00fca96048d61e3a5afdaf25cdd76a9ea230594621d4536b85bc021da6",
+    "diagnostic_grok_step310.jsonl": "670e38039a4cec7f0bfdc4666fb885e4111bb70dc21566e2b832adb9cd05d26f",
+    "meta_grok_step310.json": "f3f771a0c2ad91352a6f8bfd6dca5c371b7180c4d709fbf3471a5efa22d07332",
+    "diagnostic_fpmodes_step310.jsonl": "2ae686f39f82b620c7d6c82558c42c8e6d3329a29f56e23be9d53c1aa53c450d",
+    "meta_fpmodes_step310.json": "7d78c1f6a8e4d3e91c2be87e0612ed405e81b2e9d99115c451ef4b23cbfb5262"
+  },
+  "selection_changed": false
+}

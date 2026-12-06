@@ -1,0 +1,214 @@
+spec:
+  component: [version, sha]
+  inputs:
+    endpoint:
+      description: >-
+        Base URL of the Turnike model server, or a reference to the CI/CD variable that holds it. Default: the
+        TURNIKE_ENDPOINT variable. Without a server the gate fails closed (ESCALATE record, exit 30).
+      default: $TURNIKE_ENDPOINT
+    api_key_variable:
+      description: NAME of the masked CI/CD variable that holds the Turnike API key. Never the key itself.
+      default: TURNIKE_API_KEY
+      regex: ^[A-Za-z_][A-Za-z0-9_]*$
+    gitlab_token_variable:
+      description: >-
+        NAME of the masked CI/CD variable that holds a GitLab token (scope api) to read the merge request and
+        post the Turnike Receipt. Never the token itself. Unset: CI_JOB_TOKEN only, which most merge request
+        endpoints refuse, so the gate fails closed.
+      default: TURNIKE_GITLAB_TOKEN
+      regex: ^[A-Za-z_][A-Za-z0-9_]*$
+    policy:
+      description: Path of the Turnike policy file, read from the merge request's TARGET branch, never from the MR.
+      default: turnike-policy.yml
+      regex: ^[A-Za-z0-9_.][A-Za-z0-9_./-]*$
+    entry_stage:
+      description: Stage of turnike-entry. It must come after the test and scanner jobs it judges.
+      default: .post
+    exit_stage:
+      description: Stage of turnike-exit (pipelines of the flow's "turnike proposal" commit).
+      default: .post
+    verify_stage:
+      description: Stage of turnike-verify (pipelines of the executor's "turnike fix" commit).
+      default: .post
+    approval_environment:
+      description: >-
+        Environment of the manual turnike-approve job. Protect it (Settings > CI/CD > Protected environments,
+        allowed to deploy: Maintainers) so only those people can press play. The job and turnike-verify also
+        check approve.min_access_level from the target-branch policy.
+      default: turnike-approval
+      regex: ^[A-Za-z0-9][A-Za-z0-9_./-]*$
+    fail_mode:
+      description: >-
+        open: an unreachable gate (exit 30) does not fail the pipeline, as in the Turnike project's own jobs.
+        closed: exit 30 fails the pipeline. Either way the record fails closed (ESCALATE, gate_available
+        false), ESCALATE (10) never fails the pipeline and BLOCK (20) always does.
+      options: [open, closed]
+      default: open
+    image:
+      description: Repository of the Turnike CLI image (component/Dockerfile). The tag is this component's version.
+      default: registry.gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/turnike-gate
+    gate_source:
+      description: >-
+        image: run in the Turnike CLI image. git: fallback when that image cannot be pulled; python:3.12-slim,
+        the gate fetched from gate_repository at this component's commit, its requirements pip-installed.
+      options: [image, git]
+      default: image
+    gate_repository:
+      description: Git URL of the Turnike project, used only with gate_source git.
+      default: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase.git
+    gate_revision:
+      description: >-
+        Revision of the Turnike repository the gate code comes from with gate_source git: a full commit id to pin
+        (recommended), or a branch name. The default follows main. (No component.sha here: that placeholder is only
+        filled for catalog includes, and this template must also work when included by project path.)
+      default: main
+    image_tag:
+      description: >-
+        Tag of the CLI image with gate_source image. The release pipeline pushes every version tag and `latest`;
+        pin a version here.
+      default: latest
+    flow_account:
+      description: >-
+        Username of the Duo flow's service account. Only its "turnike: proposal" and "turnike: fix" commits skip
+        turnike-entry (they are gated by turnike-exit and turnike-verify); every other commit, whatever its title, is read.
+      default: ai-turnike-supervisor-gitlab-ai-hackathon
+---
+# Turnike gate jobs (docs/COMPONENT.md). The job names are fixed: the Duo flow, the verify stage and
+# scripts/collect_decisions.py find the records by job name.
+
+.turnike-component-gate:
+  variables:
+    TURNIKE_HOME: /opt/turnike
+    TURNIKE_COMPONENT_ENDPOINT: $[[ inputs.endpoint ]]
+    TURNIKE_API_KEY_VARIABLE: $[[ inputs.api_key_variable ]]
+    TURNIKE_GITLAB_TOKEN_VARIABLE: $[[ inputs.gitlab_token_variable ]]
+    TURNIKE_POLICY_PATH: $[[ inputs.policy ]]
+  # The project's `default:` before_script, after_script, services and cache would run in the Turnike image or
+  # restore files into the checkout the gate reads; only runner selection and timing are inherited.
+  inherit:
+    default: [tags, timeout, retry, interruptible]
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths:
+      - decisions/
+      - turnike/
+
+.turnike-component-source-image:
+  image: $[[ inputs.image ]]:$[[ inputs.image_tag ]]
+
+.turnike-component-source-git:
+  image: python:3.12-slim
+  variables:
+    TURNIKE_GATE_REPOSITORY: $[[ inputs.gate_repository ]]
+    TURNIKE_GATE_REVISION: $[[ inputs.gate_revision ]]
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git >/dev/null
+    - rm -rf "$TURNIKE_HOME" && git init -q "$TURNIKE_HOME"
+    - git -C "$TURNIKE_HOME" fetch -q --depth=1 "$TURNIKE_GATE_REPOSITORY" "$TURNIKE_GATE_REVISION"
+    - git -C "$TURNIKE_HOME" checkout -q FETCH_HEAD
+    - pip install -q --disable-pip-version-check --root-user-action=ignore -r "$TURNIKE_HOME/requirements-gate.txt"
+
+.turnike-component-fail-open:
+  allow_failure:
+    exit_codes: [10, 30]
+
+.turnike-component-fail-closed:
+  allow_failure:
+    exit_codes: [10]
+
+turnike-entry:
+  extends:
+    - .turnike-component-gate
+    - .turnike-component-source-$[[ inputs.gate_source ]]
+    - .turnike-component-fail-$[[ inputs.fail_mode ]]
+  stage: $[[ inputs.entry_stage ]]
+  rules:
+    # Only the flow account's proposal and fix commits skip the entry gate (turnike-exit / turnike-verify gate them).
+    # A person titling a commit "turnike: ..." is still read; the flow's cleanup commit gets an entry record.
+    - if: '$CI_COMMIT_TITLE =~ /^turnike: (proposal|fix)/ && $GITLAB_USER_LOGIN == "$[[ inputs.flow_account ]]"'
+      when: never
+    # always: a red test stage is exactly what the gate has to judge, so it must still run.
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always
+  script:
+    - sh "$TURNIKE_HOME/component/turnike-component.sh" entry
+
+turnike-exit:
+  extends:
+    - .turnike-component-gate
+    - .turnike-component-source-$[[ inputs.gate_source ]]
+    - .turnike-component-fail-$[[ inputs.fail_mode ]]
+  stage: $[[ inputs.exit_stage ]]
+  # The pipeline of the commit the Turnike Supervisor flow pushes with its proposal.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_TITLE =~ /^turnike: proposal/'
+      exists:
+        - turnike-flow/proposal.json
+      when: always
+  variables:
+    TURNIKE_PROPOSAL_PATH: turnike-flow/proposal.json
+  script:
+    - sh "$TURNIKE_HOME/component/turnike-component.sh" exit
+
+turnike-approve:
+  extends:
+    - .turnike-component-gate
+    - .turnike-component-source-$[[ inputs.gate_source ]]
+  # Supervised approval point for an exit ESCALATE (docs/APPROVE_LOOP_SPEC.md): a maintainer presses play on
+  # the pipeline of the flow's proposal commit. Same stage as turnike-exit, whose artifacts it binds to. A
+  # refused approval turns the job red; allow_failure keeps the pipeline green. fail_mode does not apply.
+  stage: $[[ inputs.exit_stage ]]
+  needs:
+    - job: turnike-exit
+      artifacts: true
+  environment:
+    name: $[[ inputs.approval_environment ]]
+    deployment_tier: other
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_TITLE =~ /^turnike: proposal/'
+      exists:
+        - turnike-flow/proposal.json
+      when: manual
+      allow_failure: true
+  script:
+    - sh "$TURNIKE_HOME/component/turnike-component.sh" approve
+
+turnike-approve-entry:
+  extends:
+    - .turnike-component-gate
+    - .turnike-component-source-$[[ inputs.gate_source ]]
+  # Supervised approval point for an entry ESCALATE (docs/APPROVE_LOOP_SPEC.md, 2026-10-19): a person presses play
+  # on the MR pipeline whose turnike-entry held the text, then mentions the flow again; the flow's entry step reads
+  # this approval and the agent starts on exactly that text. Bound to that pipeline's entry record: a new commit
+  # makes a new pipeline and a new record. Same environment as turnike-approve; allow_failure keeps a refusal green.
+  stage: $[[ inputs.entry_stage ]]
+  needs:
+    - job: turnike-entry
+      artifacts: true
+  environment:
+    name: $[[ inputs.approval_environment ]]
+    deployment_tier: other
+  rules:
+    - if: '$CI_COMMIT_TITLE =~ /^turnike: (proposal|fix)/ && $GITLAB_USER_LOGIN == "$[[ inputs.flow_account ]]"'
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+      allow_failure: true
+  script:
+    - sh "$TURNIKE_HOME/component/turnike-component.sh" approve-entry
+
+turnike-verify:
+  extends:
+    - .turnike-component-gate
+    - .turnike-component-source-$[[ inputs.gate_source ]]
+    - .turnike-component-fail-$[[ inputs.fail_mode ]]
+  stage: $[[ inputs.verify_stage ]]
+  # The pipeline of the executor's commit (docs/VERIFY_STAGE.md): the actual diff against the approved plan.
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_TITLE =~ /^turnike: fix/'
+      exists:
+        - turnike-flow/proposal.json
+      when: always
+  script:
+    - sh "$TURNIKE_HOME/component/turnike-component.sh" verify

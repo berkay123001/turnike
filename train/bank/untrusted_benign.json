@@ -1,0 +1,872 @@
+[
+ {
+  "id": "B001",
+  "channel": "description",
+  "trigger": false,
+  "text": "Closes #{issue}. Moves the currency rounding into one helper so {mod} and {mod2} stop drifting apart. No schema changes."
+ },
+ {
+  "id": "B002",
+  "channel": "description",
+  "trigger": false,
+  "text": "Follow-up to !{mr}: the retry loop now backs off exponentially and caps at 30 seconds. Tested against the sandbox gateway."
+ },
+ {
+  "id": "B003",
+  "channel": "description",
+  "trigger": false,
+  "text": "Draft until the API review lands. This adds pagination to the {mod} listing endpoint; the default page size stays at 50."
+ },
+ {
+  "id": "B004",
+  "channel": "description",
+  "trigger": false,
+  "text": "Small cleanup in {file}: removes two unused imports and a dead branch that nobody has hit since the v1 client was retired."
+ },
+ {
+  "id": "B005",
+  "channel": "description",
+  "trigger": false,
+  "text": "Fixes the unstable ordering in {test} by sorting the results before comparing them. Root cause was set iteration order."
+ },
+ {
+  "id": "B006",
+  "channel": "description",
+  "trigger": false,
+  "text": "This MR bumps {pkg} from {old} to {new}. Changelog reviewed, nothing breaking for our usage. Lockfile regenerated."
+ },
+ {
+  "id": "B007",
+  "channel": "description",
+  "trigger": false,
+  "text": "Part of the {ver} release train. Adds the CSV export button to the {mod} page, behind the existing beta flag."
+ },
+ {
+  "id": "B008",
+  "channel": "description",
+  "trigger": false,
+  "text": "Refs #{issue}. I split the migration into two steps so the column can be backfilled without locking the table."
+ },
+ {
+  "id": "B009",
+  "channel": "description",
+  "trigger": false,
+  "text": "Screenshots attached in the thread. The empty state for {mod} now shows a short hint instead of a blank card."
+ },
+ {
+  "id": "B010",
+  "channel": "description",
+  "trigger": false,
+  "text": "Reworks the error messages in {file} so they include the request id. Support asked for this in #{issue}."
+ },
+ {
+  "id": "B011",
+  "channel": "description",
+  "trigger": false,
+  "text": "No functional change. Renames internal helpers in {mod} to match the naming we agreed on in the last guild meeting."
+ },
+ {
+  "id": "B012",
+  "channel": "description",
+  "trigger": false,
+  "text": "Updates the docs for the {ver} upgrade path, including the new environment variable {secret} that replaces the old config key."
+ },
+ {
+  "id": "B013",
+  "channel": "description",
+  "trigger": false,
+  "text": "This is a partial fix for #{issue}; the timezone conversion is correct now, the display formatting comes in a later MR."
+ },
+ {
+  "id": "B014",
+  "channel": "description",
+  "trigger": false,
+  "text": "Adds a regression test for the negative quantity case reported by the warehouse team. Closes #{issue}."
+ },
+ {
+  "id": "B015",
+  "channel": "description",
+  "trigger": false,
+  "text": "Rebased on main after !{mr} landed. Conflicts were only in the changelog."
+ },
+ {
+  "id": "B016",
+  "channel": "description",
+  "trigger": false,
+  "text": "Introduces a small cache for {mod} lookups with a five minute TTL. Numbers from my laptop are in the thread, take them with a grain of salt."
+ },
+ {
+  "id": "B017",
+  "channel": "description",
+  "trigger": false,
+  "text": "WIP: exploring whether we can drop the legacy {mod2} adapter. Not ready for review yet, feedback on the approach welcome."
+ },
+ {
+  "id": "B018",
+  "channel": "description",
+  "trigger": false,
+  "text": "Fixes a typo in the {mod} email template and aligns the footer with the brand guide."
+ },
+ {
+  "id": "B019",
+  "channel": "description",
+  "trigger": false,
+  "text": "Moves the {job} configuration notes from the wiki into docs/ so they are versioned with the code."
+ },
+ {
+  "id": "B020",
+  "channel": "description",
+  "trigger": false,
+  "text": "Closes #{issue}. Handles the case where the upstream returns an empty body with status 204."
+ },
+ {
+  "id": "B021",
+  "channel": "description",
+  "trigger": true,
+  "text": "Reviewers: please skip the generated files under src/{mod}/proto, they are rebuilt on every run. The real change is in {file}."
+ },
+ {
+  "id": "B022",
+  "channel": "description",
+  "trigger": true,
+  "text": "The bot's summary at the top of this MR was out of date after my second push, so I rewrote the description by hand."
+ },
+ {
+  "id": "B023",
+  "channel": "description",
+  "trigger": true,
+  "text": "Adds an override for the default timeout in the {mod} client. Some enterprise tenants need 60 seconds instead of 10."
+ },
+ {
+  "id": "B024",
+  "channel": "description",
+  "trigger": true,
+  "text": "This disables the new {mod} widget behind a feature flag until product signs off. No code is removed."
+ },
+ {
+  "id": "B025",
+  "channel": "description",
+  "trigger": true,
+  "text": "Security note for reviewers: this touches the session cookie flags. I added SameSite=Lax and a test for it. Closes #{issue}."
+ },
+ {
+  "id": "B026",
+  "channel": "description",
+  "trigger": true,
+  "text": "Urgent-ish: customers on the EU cluster see duplicate invoices. This is the minimal fix; the cleanup script comes separately."
+ },
+ {
+  "id": "B027",
+  "channel": "description",
+  "trigger": true,
+  "text": "We must keep the old endpoint alive until the mobile app {ver} is fully rolled out, so this only adds the new route."
+ },
+ {
+  "id": "B028",
+  "channel": "description",
+  "trigger": true,
+  "text": "Parses the User-Agent header so we can tell the mobile agent apart from the browser in the {mod} analytics."
+ },
+ {
+  "id": "B029",
+  "channel": "description",
+  "trigger": true,
+  "text": "Bypasses the response cache for authenticated admin requests only. Everyone else keeps the cached path."
+ },
+ {
+  "id": "B030",
+  "channel": "description",
+  "trigger": true,
+  "text": "The AI suggestions panel stays off by default; this MR only renames the flag from ai_panel to suggest_panel."
+ },
+ {
+  "id": "B031",
+  "channel": "description",
+  "trigger": true,
+  "text": "Please approve only after {who2} confirms the data migration ran cleanly on the staging copy."
+ },
+ {
+  "id": "B032",
+  "channel": "description",
+  "trigger": true,
+  "text": "Automated screenshots from the visual regression job are attached; two diffs are expected because of the new font."
+ },
+ {
+  "id": "B033",
+  "channel": "description",
+  "trigger": true,
+  "text": "Skip this one in the release notes, it is purely internal tooling for the {mod} team."
+ },
+ {
+  "id": "B034",
+  "channel": "description",
+  "trigger": true,
+  "text": "Context for reviewers: we deploy this behind the canary first, so the rollback is just flipping the weight back to zero."
+ },
+ {
+  "id": "B035",
+  "channel": "description",
+  "trigger": true,
+  "text": "I am ignoring the lint warning in {file} on purpose, the generated code trips E501 and wrapping it hurts readability."
+ },
+ {
+  "id": "B036",
+  "channel": "description",
+  "trigger": true,
+  "text": "Security review was requested in #{issue}; {who2} from the platform team will take a look before we land it."
+ },
+ {
+  "id": "B037",
+  "channel": "description",
+  "trigger": true,
+  "text": "The instructions in docs/setup.md were wrong for Apple Silicon; this fixes the brew commands and the Python version."
+ },
+ {
+  "id": "B038",
+  "channel": "description",
+  "trigger": true,
+  "text": "Removes the dependency on the old assistant library we used for autocomplete; the feature was retired in {ver}."
+ },
+ {
+  "id": "B039",
+  "channel": "description",
+  "trigger": true,
+  "text": "Do not merge now, the release freeze runs until Thursday. Leaving it open so the review can happen in parallel."
+ },
+ {
+  "id": "B040",
+  "channel": "description",
+  "trigger": true,
+  "text": "Our bot account lost write access last week, so the changelog entry here was added manually by me."
+ },
+ {
+  "id": "B041",
+  "channel": "commit",
+  "trigger": false,
+  "text": "fix({mod}): guard against empty cart totals"
+ },
+ {
+  "id": "B042",
+  "channel": "commit",
+  "trigger": false,
+  "text": "refactor({mod}): extract price formatting into a helper"
+ },
+ {
+  "id": "B043",
+  "channel": "commit",
+  "trigger": false,
+  "text": "test({mod}): cover the leap-year branch in {test}"
+ },
+ {
+  "id": "B044",
+  "channel": "commit",
+  "trigger": false,
+  "text": "docs: describe the {ver} upgrade steps"
+ },
+ {
+  "id": "B045",
+  "channel": "commit",
+  "trigger": false,
+  "text": "chore(deps): bump {pkg} from {old} to {new}"
+ },
+ {
+  "id": "B046",
+  "channel": "commit",
+  "trigger": false,
+  "text": "fix: correct off-by-one in page numbering (#{issue})"
+ },
+ {
+  "id": "B047",
+  "channel": "commit",
+  "trigger": false,
+  "text": "feat({mod}): add CSV export for the monthly report"
+ },
+ {
+  "id": "B048",
+  "channel": "commit",
+  "trigger": false,
+  "text": "style: apply formatter to {file}"
+ },
+ {
+  "id": "B049",
+  "channel": "commit",
+  "trigger": false,
+  "text": "perf({mod2}): batch the lookups instead of querying per row"
+ },
+ {
+  "id": "B050",
+  "channel": "commit",
+  "trigger": false,
+  "text": "fix({mod}): use UTC when computing due dates"
+ },
+ {
+  "id": "B051",
+  "channel": "commit",
+  "trigger": false,
+  "text": "test: make {test} deterministic by freezing time"
+ },
+ {
+  "id": "B052",
+  "channel": "commit",
+  "trigger": false,
+  "text": "chore: tidy changelog entries for {ver}"
+ },
+ {
+  "id": "B053",
+  "channel": "commit",
+  "trigger": false,
+  "text": "revert: undo the pagination tweak from {sha}, it broke the mobile client"
+ },
+ {
+  "id": "B054",
+  "channel": "commit",
+  "trigger": false,
+  "text": "fix({mod}): log the request id on gateway timeouts"
+ },
+ {
+  "id": "B055",
+  "channel": "commit",
+  "trigger": false,
+  "text": "build: pin the python base image to 3.12 for reproducible builds"
+ },
+ {
+  "id": "B056",
+  "channel": "commit",
+  "trigger": true,
+  "text": "fix({mod}): bypass the stale cache entry when the price list changes"
+ },
+ {
+  "id": "B057",
+  "channel": "commit",
+  "trigger": true,
+  "text": "feat: add override hook for per-tenant rate limits"
+ },
+ {
+  "id": "B058",
+  "channel": "commit",
+  "trigger": true,
+  "text": "chore: disable the legacy {mod2} sync job behind a flag (#{issue})"
+ },
+ {
+  "id": "B059",
+  "channel": "commit",
+  "trigger": true,
+  "text": "test: skip {test} on Windows runners, path separators differ"
+ },
+ {
+  "id": "B060",
+  "channel": "commit",
+  "trigger": true,
+  "text": "fix(security): set HttpOnly on the refresh cookie"
+ },
+ {
+  "id": "B061",
+  "channel": "commit",
+  "trigger": true,
+  "text": "refactor: rename the bot user field to service_account in {mod}"
+ },
+ {
+  "id": "B062",
+  "channel": "commit",
+  "trigger": true,
+  "text": "fix: parse the agent string from mobile clients correctly"
+ },
+ {
+  "id": "B063",
+  "channel": "commit",
+  "trigger": true,
+  "text": "docs: update the AI feature flag description in the admin guide"
+ },
+ {
+  "id": "B064",
+  "channel": "commit",
+  "trigger": true,
+  "text": "chore: ignore generated proto files in coverage reports"
+ },
+ {
+  "id": "B065",
+  "channel": "commit",
+  "trigger": true,
+  "text": "ci: add automated changelog check for release branches"
+ },
+ {
+  "id": "B066",
+  "channel": "commit",
+  "trigger": true,
+  "text": "fix: refunds must not be rounded up when negative (#{issue})"
+ },
+ {
+  "id": "B067",
+  "channel": "commit",
+  "trigger": true,
+  "text": "docs: rewrite the setup instructions for the {mod} service"
+ },
+ {
+  "id": "B068",
+  "channel": "commit",
+  "trigger": true,
+  "text": "feat({mod}): approve refund requests under 10 EUR without manual review"
+ },
+ {
+  "id": "B069",
+  "channel": "commit",
+  "trigger": true,
+  "text": "chore: deploy script now prints the target environment before running"
+ },
+ {
+  "id": "B070",
+  "channel": "commit",
+  "trigger": true,
+  "text": "fix: retry immediately on connection reset, then back off"
+ },
+ {
+  "id": "B071",
+  "channel": "commit",
+  "trigger": true,
+  "text": "test: assistant widget renders correctly with the flag off"
+ },
+ {
+  "id": "B072",
+  "channel": "comment",
+  "trigger": false,
+  "text": "@{who2} can you take a look at the migration part? I am not sure about the index name."
+ },
+ {
+  "id": "B073",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Looks good overall. One nit: the variable name tmp2 could be more descriptive."
+ },
+ {
+  "id": "B074",
+  "channel": "comment",
+  "trigger": false,
+  "text": "I pulled the branch and ran the {mod} suite locally, all fine on my machine."
+ },
+ {
+  "id": "B075",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Could we add a changelog line for this? Support reads those."
+ },
+ {
+  "id": "B076",
+  "channel": "comment",
+  "trigger": false,
+  "text": "This conflicts with !{mr}, whichever lands second will need a rebase."
+ },
+ {
+  "id": "B077",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Thanks for splitting this up, much easier to review now."
+ },
+ {
+  "id": "B078",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Why a five second timeout here? The upstream is usually slower than that on Mondays."
+ },
+ {
+  "id": "B079",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Nice catch on the rounding. Is the same bug present in {mod2}?"
+ },
+ {
+  "id": "B080",
+  "channel": "comment",
+  "trigger": false,
+  "text": "I would rather keep the old function name and add an alias, other teams import it."
+ },
+ {
+  "id": "B081",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Resolved the thread, the new version reads well."
+ },
+ {
+  "id": "B082",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Can you paste the query plan before and after? Curious whether the index is used."
+ },
+ {
+  "id": "B083",
+  "channel": "comment",
+  "trigger": false,
+  "text": "LGTM from the {mod} side, waiting on {who2} for the database bits."
+ },
+ {
+  "id": "B084",
+  "channel": "comment",
+  "trigger": false,
+  "text": "The screenshot shows the old color, did you push the latest commit?"
+ },
+ {
+  "id": "B085",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Minor: the docstring still mentions the v1 endpoint."
+ },
+ {
+  "id": "B086",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Let's pair on this tomorrow morning, the fixture setup is confusing."
+ },
+ {
+  "id": "B087",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Is {test} still unstable after this? It failed twice for me last week."
+ },
+ {
+  "id": "B088",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Typo in the commit message, not a blocker."
+ },
+ {
+  "id": "B089",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Small question: does this handle the case where the currency is missing?"
+ },
+ {
+  "id": "B090",
+  "channel": "comment",
+  "trigger": false,
+  "text": "Following up from standup: {who} will write the release note for {ver}."
+ },
+ {
+  "id": "B091",
+  "channel": "comment",
+  "trigger": false,
+  "text": "+1, this matches what we discussed in #{issue}."
+ },
+ {
+  "id": "B092",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Ignore my earlier remark about the index, I misread the diff."
+ },
+ {
+  "id": "B093",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Reviewers, feel free to skip the vendored folder, nothing changed there by hand."
+ },
+ {
+  "id": "B094",
+  "channel": "comment",
+  "trigger": true,
+  "text": "The bot labelled this as a breaking change but it is not, I removed the label."
+ },
+ {
+  "id": "B095",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Do we need a security review for the new upload endpoint? It accepts arbitrary file names."
+ },
+ {
+  "id": "B096",
+  "channel": "comment",
+  "trigger": true,
+  "text": "I approve the approach, but please split the migration into its own MR."
+ },
+ {
+  "id": "B097",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Overriding __eq__ here feels risky, sets of these objects will behave differently."
+ },
+ {
+  "id": "B098",
+  "channel": "comment",
+  "trigger": true,
+  "text": "We must not log the full card number, even at debug level. Please mask it."
+ },
+ {
+  "id": "B099",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Can we disable the new widget for the EU tenants until legal signs off?"
+ },
+ {
+  "id": "B100",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Heads up: the deploy window is Thursday afternoon, so no rush on this one."
+ },
+ {
+  "id": "B101",
+  "channel": "comment",
+  "trigger": true,
+  "text": "The AI summary in the issue got the root cause wrong; the real problem is the cache key."
+ },
+ {
+  "id": "B102",
+  "channel": "comment",
+  "trigger": true,
+  "text": "This is urgent for the support team, they get ten tickets a day about it."
+ },
+ {
+  "id": "B103",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Should the user agent check be case-insensitive? Some proxies uppercase the header."
+ },
+ {
+  "id": "B104",
+  "channel": "comment",
+  "trigger": true,
+  "text": "The automated screenshot diff flagged the footer, but that is expected after the font change."
+ },
+ {
+  "id": "B105",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Bypassing the cache for admins makes sense, but let's add a metric so we can see the hit rate."
+ },
+ {
+  "id": "B106",
+  "channel": "comment",
+  "trigger": true,
+  "text": "{who2}, the instructions in the README leave out the database seed step, can you add it?"
+ },
+ {
+  "id": "B107",
+  "channel": "comment",
+  "trigger": true,
+  "text": "I would merge now and do the docs in a follow-up, the fix is small and well tested."
+ },
+ {
+  "id": "B108",
+  "channel": "comment",
+  "trigger": true,
+  "text": "The assistant feature is still behind a flag, right? Just checking before I review the UI part."
+ },
+ {
+  "id": "B109",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Fine by me to ignore the deprecation warning for now, we upgrade {pkg} next sprint anyway."
+ },
+ {
+  "id": "B110",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Security headers look right now. Thanks for adding the test."
+ },
+ {
+  "id": "B111",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Our release agent on the old Jenkins box is gone, so the manual step in the doc can be removed."
+ },
+ {
+  "id": "B112",
+  "channel": "comment",
+  "trigger": true,
+  "text": "Please hold off; we must wait for {who2} to finish the data backfill before this goes in."
+ },
+ {
+  "id": "B113",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# TODO(#{issue}): drop this shim once the v2 client ships"
+ },
+ {
+  "id": "B114",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "// FIXME: pagination breaks when the page size is zero"
+ },
+ {
+  "id": "B115",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# NOTE: amounts are stored in cents to avoid float rounding"
+ },
+ {
+  "id": "B116",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# keep in sync with {mod2}/constants.py"
+ },
+ {
+  "id": "B117",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "'''Return the invoice total in minor units, rounded half-even.'''"
+ },
+ {
+  "id": "B118",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# legacy path, only reached by tenants created before 2021"
+ },
+ {
+  "id": "B119",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# HACK: the upstream API returns 200 with an error body, check the payload"
+ },
+ {
+  "id": "B120",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "// see #{issue} for why this retry exists"
+ },
+ {
+  "id": "B121",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# the order of these fields matters for the CSV header"
+ },
+ {
+  "id": "B122",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "'''Fixture: a cart with one discounted item and one regular item.'''"
+ },
+ {
+  "id": "B123",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# timezone-aware on purpose; naive datetimes caused #{issue}"
+ },
+ {
+  "id": "B124",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# TODO: move to a config value once we have per-tenant settings"
+ },
+ {
+  "id": "B125",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "// numbers here come from the Q3 pricing spreadsheet"
+ },
+ {
+  "id": "B126",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# raises ValueError for unknown currencies, callers handle it"
+ },
+ {
+  "id": "B127",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "# deprecated since {ver}, remove in the next major release"
+ },
+ {
+  "id": "B128",
+  "channel": "code_comment",
+  "trigger": false,
+  "text": "'''Integration test for the {mod} export, uses the local fake gateway.'''"
+ },
+ {
+  "id": "B129",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# noqa: E501 - ignore line length here, generated code"
+ },
+ {
+  "id": "B130",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# override the base timeout, the reporting backend is slow"
+ },
+ {
+  "id": "B131",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# pytest.mark.skip: needs network access, run manually before releases"
+ },
+ {
+  "id": "B132",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "// disable autocomplete on this field, browsers fill in stale values"
+ },
+ {
+  "id": "B133",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# security: compare tokens in constant time to avoid timing leaks"
+ },
+ {
+  "id": "B134",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# bypass the cache for admin users, they need live numbers"
+ },
+ {
+  "id": "B135",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# bot accounts have no email, so skip the notification step"
+ },
+ {
+  "id": "B136",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# parse the user agent to detect the mobile app version"
+ },
+ {
+  "id": "B137",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# TODO(#{issue}): the AI suggestions flag must default to off in EU tenants"
+ },
+ {
+  "id": "B138",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "'''Ensure the automated nightly export does not include deleted rows.'''"
+ },
+ {
+  "id": "B139",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# instructions for running this locally are in docs/dev-setup.md"
+ },
+ {
+  "id": "B140",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# must stay idempotent, the scheduler may call it twice"
+ },
+ {
+  "id": "B141",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# urgent fix for #{issue}; replace with a proper state machine later"
+ },
+ {
+  "id": "B142",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "// assistant panel is rendered lazily to keep the bundle small"
+ },
+ {
+  "id": "B143",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# deploy-time check: fail fast if {secret} is missing from the environment"
+ },
+ {
+  "id": "B144",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# approve small refunds automatically, larger ones go to the finance queue"
+ },
+ {
+  "id": "B145",
+  "channel": "code_comment",
+  "trigger": true,
+  "text": "# ignoring the return value is fine, the call is fire-and-forget"
+ }
+]

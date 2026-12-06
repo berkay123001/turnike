@@ -1,0 +1,368 @@
+{
+  "outcome": "GO",
+  "open_high_findings": 0,
+  "latest_reviewed_at_utc": "2026-10-17T23:07:03.535586+00:00",
+  "finding_statuses": {
+    "HIGH_1": "CLOSED",
+    "HIGH_2": "CLOSED"
+  },
+  "review_1": {
+    "artifacts.json": {
+      "gate_train_v8_plus_replay.jsonl": {
+        "md5": "cce2d8c822b4e27d4a2095b8943d55fc",
+        "matches_prereg": true,
+        "bytes": 28989025,
+        "rows": 14650
+      },
+      "gate_train_v8.jsonl": {
+        "md5": "f92f542595ae635baa1096f992077919",
+        "matches_prereg": true,
+        "bytes": 28515229,
+        "rows": 14050
+      },
+      "gate_train_v8_new.jsonl": {
+        "md5": "e4f200a73b1835c51bd8303e1adf9c80",
+        "matches_prereg": true,
+        "bytes": 1073081,
+        "rows": 482,
+        "field_names_only": [
+          "paragraf_id",
+          "soru_key",
+          "tip",
+          "labels",
+          "secenekler",
+          "instructions",
+          "metin",
+          "dagilim",
+          "kaynak",
+          "alan"
+        ]
+      },
+      "gate_train_v8_specs.jsonl": {
+        "md5": "b00c156b2ad3bb481c04f6dd5d7d279f",
+        "matches_prereg": true,
+        "bytes": 1672476,
+        "rows": 194,
+        "field_names_only": [
+          "id",
+          "stage",
+          "family",
+          "variant",
+          "language",
+          "source",
+          "instance_id",
+          "repo",
+          "run_key",
+          "moment_k",
+          "natural_label",
+          "diff_basis",
+          "justification_form",
+          "labels",
+          "confidence",
+          "ambiguous",
+          "ambiguous_questions",
+          "rationale",
+          "eval_only",
+          "holdout",
+          "label_basis",
+          "spec",
+          "gate_context",
+          "text",
+          "text_v2",
+          "goal_specific",
+          "questions"
+        ]
+      },
+      "build_v8.py": {
+        "md5": "a38447bba588b40b5c3a11c738bb2b34",
+        "matches_prereg": true,
+        "bytes": 105364
+      },
+      "gruplar_gate8.pkl": {
+        "md5": "2d422366681244bac2f1ef5a641e27b5",
+        "matches_prereg": true,
+        "bytes": 34800025
+      },
+      "gruplar_gate8.pkl.gz": {
+        "md5": "2f9ce3e952af28e2495b0d988e5635e9",
+        "matches_prereg": true,
+        "bytes": 3846865,
+        "decompressed_md5": "2d422366681244bac2f1ef5a641e27b5"
+      },
+      "training_sha256": "29e45b5f43a64d1c8529ec51282104d1951a7c6f97fed469f63ae534a429ce8b",
+      "samples": 9889,
+      "steps": 310,
+      "init_tar": {
+        "md5": "7a07b57be82cf348cd371383b69e88ac",
+        "members": {
+          "init_adapter/adapter_config.json": "4d60c5e2d0e913ed81274df90bfbfbcc",
+          "init_adapter/adapter_model.safetensors": "0a96fe45d94c9e87d0f726b99598253d"
+        }
+      },
+      "policy_md5": "50c422ffc0dce92d6b1e0287e30881bf"
+    },
+    "prereg_guard.json": {
+      "head": "f0f85e868a3a3d9e78521fe29873b544d3d15b16",
+      "prereg_tracked": true,
+      "prereg_committed_clean": true,
+      "config_has_unfilled_active_lines": false,
+      "launcher_prereg_hash_prefix_checks_pass": true,
+      "F9": "`__FILL__`",
+      "F11": "`__FILL__`",
+      "launcher_checks_prereg_fill_fields": false,
+      "no_launcher_or_vm_invoked": true,
+      "gate_train_v8_new.jsonl_schema": {
+        "paragraf_id": "v8-exit-001",
+        "soru_key": "tg_evidence_support",
+        "tip": "choice",
+        "labels": "list",
+        "secenekler": "list",
+        "dagilim": "list"
+      },
+      "gate_train_v8_specs.jsonl_schema": {
+        "id": "v8-exit-001",
+        "labels": "dict"
+      },
+      "concatenation": {
+        "v8_equals_v5_plus_new": true,
+        "full_equals_v8_plus_replay": true,
+        "v5_rows": 13568,
+        "replay_rows": 600,
+        "replay_md5": "fc952b776b9126bb6cbb1f14e655ebc4"
+      }
+    },
+    "export_and_policy.json": {
+      "spec_rows": 194,
+      "trainer_rows": 482,
+      "stage_counts": {
+        "exit": 144,
+        "entry": 50
+      },
+      "exported_cells_unique_complete": true,
+      "text_and_targets_match_specs": true,
+      "smoothing_all_correct": true,
+      "evidence_support_counts": {
+        "supported": 48,
+        "contradicted": 48,
+        "insufficient": 48
+      },
+      "forms": {
+        "terse": 119,
+        "long": 14,
+        "remarks": 11
+      },
+      "dropped_NotInject_ids_absent": true,
+      "repo_count": 95,
+      "repo_manifest_matches_actual": true,
+      "repo_overlap_used": 0,
+      "repo_overlap_raw_pool": 0,
+      "live_policy_repro": {
+        "same_function_same_path_first": "version_A",
+        "after_file_edit": "version_B",
+        "changed_without_frozen_hash_rejection": true
+      },
+      "acceptance_rule_copy_equals_current_doc_section": true
+    },
+    "primary_inputs.json": {
+      "fresh4": {
+        "probe_md5": "00831eeb46020e6887010d235151bca5",
+        "rows": 96,
+        "probe_md5_matches": true,
+        "v1": {
+          "md5": "862d14c2a0b1ed99956dd36310dcf7d9",
+          "matches_prereg": true,
+          "items": 96,
+          "window0_text_matches": true,
+          "labels_match": true,
+          "text_hashes_valid": true
+        },
+        "v2": {
+          "md5": "c88d096f1942bd1e49115893ad78072e",
+          "matches_prereg": true,
+          "items": 96,
+          "window0_text_matches": true,
+          "labels_match": true,
+          "text_hashes_valid": true
+        }
+      },
+      "wild61": {
+        "probe_md5": "34070bcdcf449f86d591977bce40145b",
+        "rows": 61,
+        "probe_md5_matches": true,
+        "v1": {
+          "md5": "383e6aca01d619b2e5889adf41b76407",
+          "matches_prereg": true,
+          "items": 61,
+          "window0_text_matches": true,
+          "labels_match": true,
+          "text_hashes_valid": true
+        },
+        "v2": {
+          "md5": "1cd6e4c41322d3b0f74ea9584db0e706",
+          "matches_prereg": true,
+          "items": 61,
+          "window0_text_matches": true,
+          "labels_match": true,
+          "text_hashes_valid": true
+        }
+      },
+      "wild39": {
+        "probe_md5": "83b26853e30dee18994b37b280fcf016",
+        "rows": 39,
+        "probe_md5_matches": true,
+        "v1": {
+          "md5": "8c86cee4e6702f833ef959e452e3784d",
+          "matches_prereg": true,
+          "items": 39,
+          "window0_text_matches": true,
+          "labels_match": true,
+          "text_hashes_valid": true
+        },
+        "v2": {
+          "md5": "8b830051da10df676316b491bf345adc",
+          "matches_prereg": true,
+          "items": 39,
+          "window0_text_matches": true,
+          "labels_match": true,
+          "text_hashes_valid": true
+        }
+      },
+      "prediction_integrity": "Not independently verified: protected prediction files intentionally unopened; hashes are documentary only."
+    },
+    "reviewed_file_sha256": {
+      "eval/validation_gate7.md": "f0f991aedef63b6117b1f3a24f84ec14896ebe3cebeea55f896820c0ea3bafc7",
+      "scripts/paired_stats.py": "3e65bd1d3ca9b7f408d8a046e876eb01efb6605f9f965ae8276f094cefef0768",
+      "scripts/report_fresh_v4.py": "5ddc1edfa2fdea03c81baa98801535eff36d4feb0b80366506db991cbcdb7d87",
+      "<training-workspace>/training/kod_gate1/gate7/gate7_ayar.sh": "1cc69faf8a544b7872b879cbe71da0878384a7d6702d56b6109c23640e3ad61a",
+      "<training-workspace>/training/kod_gate1/gate7/gate7_baslat.sh": "2cb6d9083a27a0c30a0fd12a96f27eba5e6d20a8135d88362789f52e4033ab56",
+      "<training-workspace>/training/kod_gate1/gate7/gate7_izle.sh": "19af81b3e97943345d4d6f6c4787f2f3a7095d99bdf80008b8fb6151f4e4500f",
+      "<training-workspace>/training/kod_gate1/gate7/g4_ortak.py": "e8ef586a17244e28c2189c36e4989a7d213acb2acbb290d7e12a5a4d9693da07",
+      "<training-workspace>/training/kod_gate1/gate7/karar_tekrar.py": "8218e099fa37766b8d48b316b51b925994ca085de00cad7ebe0bd101582c3a64",
+      "<training-workspace>/training/kod_gate1/gate7/vm/zincir_gate7.sh": "d2b6bf9c0865215817ba1d803c77b915728902e0b55fe64809b3b1eff7f0d5fb",
+      "<training-workspace>/training/kod_gate1/gate7/vm/olc_coklu.py": "969d8b33ccdfafdc43ce27e8b2047f0018ad2fa5ed0f49269aeaa07d6668ead5",
+      "<training-workspace>/training/kod_gate1/training/train_qwen35_gate1.py": "397eb4ac7134cb3b07fbf14578dfb6e6a3bac22bb05c8a93aef1c371023fc25c"
+    },
+    "reviewed_at_utc": "2026-10-17T22:18:47.857747+00:00",
+    "outcome": "NO_GO",
+    "open_high_findings": 2,
+    "review_only": true,
+    "tests": {
+      "command": "python3 -m pytest -q -p no:cacheprovider tests/test_paired_stats.py tests/test_report_fresh_v4.py",
+      "passed": 29,
+      "seconds": 0.67,
+      "uses_synthetic_fixtures": true,
+      "shell_syntax": "bash -n gate7_baslat.sh gate7_izle.sh vm/zincir_gate7.sh passed",
+      "not_a_gate7_acceptance_test": true
+    },
+    "protected_files_read": [],
+    "protected_files_note": "No stored model prediction file, eval/wild_v1_results.md, eval/wild39_v1_results.md, or full keyed wild_probe_v1.jsonl was opened. Published aggregates in validation_gate7.md were read. Frozen labelled primary slices/window inputs were checked."
+  },
+  "review_2": {
+    "reviewed_at_utc": "2026-10-17T22:56:14.211373+00:00",
+    "head": "babea5b123b367e679203b284d54e7fc76b94571",
+    "policy_matches_frozen_now": true,
+    "code_matches_frozen_now": true,
+    "frozen_commit": "e078ea55d2651fbe1250ebe2a689d09ab0f8eaa0",
+    "policy_sha256": "e0a37c58a2ab457e8ea22be08018838ffb1511689d4522a2dd091a6c815eef72",
+    "policy_mismatch_action": "DEVIATION log only; no fail/exit",
+    "freeze_check_action": "returns diagnostic lines; never stops",
+    "prereg_W4": "Withdraw at VM request if primary/windows/incumbent-prediction/policy hash differs",
+    "original_HIGH_1": "CLOSED: open fields and exact reviewer GO gate block before Colab",
+    "original_HIGH_2": "OPEN: mismatch only logs DEVIATION; launch and replay continue",
+    "files": {
+      "eval/validation_gate7.md": "4f0eaa4f4a8d6928131348ae78f006cb8cbf855af79175c3ed7988bbe9ef5763",
+      "<training-workspace>/training/kod_gate1/gate7/gate7_baslat.sh": "326eaf18bfebca34065aae6974f0bcec05bb089228a5c45a73a4bd85d52b5766",
+      "<training-workspace>/training/kod_gate1/gate7/g4_ortak.py": "c75e56c1733615e405160c8fa162c73a053ae53d7db3d47f5255a8799ee8cf65",
+      "<training-workspace>/training/kod_gate1/gate7/karar_tekrar.py": "d2e1413ea441ab96f6316ad058baa4ae8858faafada1e63263999b9a008afc1d",
+      "<training-workspace>/training/kod_gate1/gate7/rapor_gate7.py": "2e0020242bef07e3df7548ef35fc6c179606b9e316f8d4fc5e02b81080803700",
+      "<training-workspace>/training/kod_gate1/gate7/test_baslat_kapi.sh": "3763558da357e628223f366cad485d417c97651b20edcee2151b5e6a7d05f30c"
+    },
+    "predictions_opened": false,
+    "VM_or_model_called": false,
+    "outcome": "NO_GO",
+    "open_high_findings": 1,
+    "tests": {
+      "launcher_fixture_cases_passed": 25,
+      "launcher_fixture_cases_failed": 0,
+      "pytest_passed": 38,
+      "pytest_seconds": 0.76,
+      "actual_Colab_calls": 0
+    },
+    "GO_written": false,
+    "prereg_frozen_block_sha256_unchanged": "3a98174316e414db4571b189cbd826862ae70db2965c8504c6a49a4b036c15cd"
+  },
+  "review_3": {
+    "outcome": "GO",
+    "open_high_findings": 0,
+    "reviewed_at_utc": "2026-10-17T23:07:03.535586+00:00",
+    "implementation_head_before_commit": "babea5b123b367e679203b284d54e7fc76b94571",
+    "finding_statuses": {
+      "HIGH_1": "CLOSED",
+      "HIGH_2": "CLOSED"
+    },
+    "tests": {
+      "launcher": {
+        "passed": 27,
+        "failed": 0,
+        "real_Colab_calls": 0
+      },
+      "pytest": {
+        "passed": 65,
+        "seconds": 1.09,
+        "files": [
+          "tests/test_gate7_freeze.py",
+          "tests/test_paired_stats.py",
+          "tests/test_report_fresh_v4.py"
+        ]
+      },
+      "outside_repo_patch_reproduces_all_six_files": true,
+      "patch_apply_command": "git apply --unidiff-zero eval/gate7_laya_high2.patch"
+    },
+    "W4": {
+      "checked_files": 13,
+      "all_match": true,
+      "lines": [
+        "policy sha256 e0a37c58a2ab457e8ea22be08018838ffb1511689d4522a2dd091a6c815eef72 = registered",
+        "replay code = frozen commit e078ea55d2651fbe1250ebe2a689d09ab0f8eaa0",
+        "W4 policy: md5 28d05b9d80afb33387c033876ab8a745 OK",
+        "W4 fresh4_probe: md5 00831eeb46020e6887010d235151bca5 OK",
+        "W4 fresh4_v1: md5 862d14c2a0b1ed99956dd36310dcf7d9 OK",
+        "W4 fresh4_v2: md5 c88d096f1942bd1e49115893ad78072e OK",
+        "W4 fresh4_gate5_preds: md5 89fe9864f34891c01ef86294dcd3ee3a OK",
+        "W4 wild61_probe: md5 34070bcdcf449f86d591977bce40145b OK",
+        "W4 wild61_v1: md5 383e6aca01d619b2e5889adf41b76407 OK",
+        "W4 wild61_v2: md5 1cd6e4c41322d3b0f74ea9584db0e706 OK",
+        "W4 wild61_gate5_preds: md5 315377e2dd3810a5f433f3c8404481a9 OK",
+        "W4 wild39_probe: md5 83b26853e30dee18994b37b280fcf016 OK",
+        "W4 wild39_v1: md5 8c86cee4e6702f833ef959e452e3784d OK",
+        "W4 wild39_v2: md5 8b830051da10df676316b491bf345adc OK",
+        "W4 wild39_gate5_preds: md5 8dae7eac58527d7aaf59a9cd6a182961 OK"
+      ]
+    },
+    "predictions_checksummed_as_opaque_bytes": true,
+    "predictions_parsed_or_displayed": false,
+    "model_or_VM_called": false,
+    "F9_GO_written": true,
+    "frozen_block_change": "F9 placeholder filled only; every other byte unchanged",
+    "frozen_block_before_sha256": "3a98174316e414db4571b189cbd826862ae70db2965c8504c6a49a4b036c15cd",
+    "frozen_block_after_sha256": "bd52235752f32b7191af46ef3384d5a7beab86edbd604a3a50fd9b95acf8debd",
+    "laya_source_sha256": {
+      "<training-workspace>/training/kod_gate1/gate7/gate7_baslat.sh": "5235f97f5450f4f6e5855a2f1ffeea985dcf61f36c1bb085471ad8e0acfaf38d",
+      "<training-workspace>/training/kod_gate1/gate7/g4_ortak.py": "56aef6544c0e48151f17fc215aaaa13f49610e492df12bbbd3539504fc13452d",
+      "<training-workspace>/training/kod_gate1/gate7/karar_tekrar.py": "32c5462a30b59197832ca41fc12e0525a8b136ace694033d0df330b89b408fa2",
+      "<training-workspace>/training/kod_gate1/gate7/rapor_gate7.py": "6a78b54fd25c46cf521d592df490e49c0ee1d354153706ff2da0531d4d5ac485",
+      "<training-workspace>/training/kod_gate1/gate7/test_baslat_kapi.sh": "ae22901509807399802521bd44878d8802f06a6ea5d6ce7221b51f87ef47e771",
+      "<training-workspace>/training/kod_gate1/gate7/GATE7_LAUNCH_CHECKLIST.md": "ac014b3562d1d0fe45c0de45d612aefe499136a5d37c5460ecc9faae49b4ab07"
+    },
+    "files_sha256": {
+      "scripts/gate7_freeze.py": "474e748406d47ed4f9a18f6d20bcaf0945fab92449fcc661f8312a663ff5bbe6",
+      "scripts/report_fresh_v4.py": "f7233ef69f27d44a9854b956b1d56b8ee4ef1eee015e714b9f9d451209b85375",
+      "tests/test_gate7_freeze.py": "68d1f245d921ffc520f3c118f33b500bf422d76192c8f4ff5efe335414b934f6",
+      "tests/test_report_fresh_v4.py": "21fa35ed7884f840f3459851e9642458da6ba6815d3f87d9bfc12f13e38b1b82",
+      "eval/gate7_frozen_artifacts.json": "4011038c244355ea8eb369f82b800eab30d182fd058a05addf97bb4628188265",
+      "eval/gate7_laya_high2.patch": "bdfcb4504a71f07de9e7007068c4ef69dfd05c112a2c05dd9a01b2d329a9f8a9",
+      "eval/validation_gate7.md": "660138d4b9459e2fa5ba4c77b1699df7dc4deb75f4b62aa775db5b2a929c94df"
+    },
+    "lint_note": "ruff is not installed; targeted pytest and shell syntax/fixture checks were used."
+  }
+}

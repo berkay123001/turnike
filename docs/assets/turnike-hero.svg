@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Turnike — Calibrated decision and security gate for autonomous coding agents</title>
+  <desc id="hero-desc">Animated four-stage turnstile pipeline: Entry, Propose, Exit, Verify, with ALLOW, ESCALATE, and BLOCK verdicts and verified benchmark metrics.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1015"/>
+      <stop offset="100%" stop-color="#131922"/>
+    </linearGradient>
+    <linearGradient id="top-bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#46C285"/>
+      <stop offset="50%" stop-color="#F0AE1C"/>
+      <stop offset="100%" stop-color="#FF6A4D"/>
+    </linearGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#EDECE6" opacity="0.09"/>
+    </pattern>
+    <filter id="glow-g" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-a" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-r" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <style><![CDATA[
+    .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+    .arm-spin { transform-origin: 58px 58px; animation: armPulse 6s ease-in-out infinite; }
+    @keyframes armPulse {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-16deg); }
+      38% { transform: rotate(0deg); }
+      72% { transform: rotate(8deg); }
+      84% { transform: rotate(0deg); }
+    }
+    .dash-flow { stroke-dasharray: 5 5; animation: dashMove 1.4s linear infinite; }
+    @keyframes dashMove {
+      from { stroke-dashoffset: 20; }
+      to { stroke-dashoffset: 0; }
+    }
+    .pulse-dot { animation: travel 5.6s linear infinite; }
+    @keyframes travel {
+      0% { transform: translateX(0px); opacity: 0; }
+      6% { opacity: 1; }
+      28% { transform: translateX(220px); opacity: 1; }
+      56% { transform: translateX(440px); opacity: 1; }
+      84% { transform: translateX(660px); opacity: 1; }
+      94% { transform: translateX(660px); opacity: 0; }
+      100% { transform: translateX(660px); opacity: 0; }
+    }
+    .s1 { animation: hi1 5.6s ease-in-out infinite; }
+    .s2 { animation: hi2 5.6s ease-in-out infinite; }
+    .s3 { animation: hi3 5.6s ease-in-out infinite; }
+    .s4 { animation: hi4 5.6s ease-in-out infinite; }
+    @keyframes hi1 { 0%, 100% { stroke: #2D3744; } 8%, 22% { stroke: #FF6A4D; } }
+    @keyframes hi2 { 0%, 100% { stroke: #2D3744; } 26%, 44% { stroke: #58A6FF; } }
+    @keyframes hi3 { 0%, 100% { stroke: #2D3744; } 48%, 68% { stroke: #F0AE1C; } }
+    @keyframes hi4 { 0%, 100% { stroke: #2D3744; } 72%, 90% { stroke: #46C285; } }
+    .pill-g { animation: pg 4.8s ease-in-out infinite; }
+    .pill-a { animation: pa 4.8s ease-in-out infinite; }
+    .pill-r { animation: pr 4.8s ease-in-out infinite; }
+    @keyframes pg { 0%, 100% { opacity: 0.72; } 18% { opacity: 1; } }
+    @keyframes pa { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+    @keyframes pr { 0%, 100% { opacity: 0.72; } 82% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .arm-spin, .dash-flow, .pulse-dot, .s1, .s2, .s3, .s4, .pill-g, .pill-a, .pill-r { animation: none; }
+      .pulse-dot { opacity: 0; }
+    }
+  ]]></style>
+
+  <!-- Outer frame -->
+  <rect x="4" y="4" width="952" height="312" rx="14" fill="url(#bg)" stroke="#2A313B" stroke-width="1.5"/>
+  <rect x="4" y="4" width="952" height="312" rx="14" fill="url(#dots)"/>
+  <rect x="18" y="4" width="924" height="2.5" rx="1" fill="url(#top-bar)" opacity="0.85"/>
+
+  <!-- Brand emblem (Turnike 3-arm rotor) -->
+  <g>
+    <circle cx="58" cy="58" r="24" fill="#151B24" stroke="#2D3744" stroke-width="1.5"/>
+    <g class="arm-spin">
+      <line x1="58" y1="58" x2="48.5" y2="41.6" stroke="#EDECE6" stroke-width="4" stroke-linecap="round"/>
+      <line x1="58" y1="58" x2="48.5" y2="74.4" stroke="#EDECE6" stroke-width="4" stroke-linecap="round"/>
+      <line x1="58" y1="58" x2="77" y2="58" stroke="#F0AE1C" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="58" cy="58" r="6" fill="#EDECE6"/>
+      <circle cx="58" cy="58" r="2.2" fill="#0D1015"/>
+    </g>
+  </g>
+
+  <!-- Title & subtitle -->
+  <text x="96" y="56" class="sans" font-size="28" font-weight="800" letter-spacing="2.5" fill="#EDECE6">TURNIKE</text>
+  <rect x="252" y="39" width="166" height="20" rx="4" fill="#231D11" stroke="#53421D" stroke-width="1"/>
+  <text x="262" y="53" class="mono" font-size="10" font-weight="700" letter-spacing="1" fill="#F0AE1C">v1 · SUPERVISED GATE</text>
+  <text x="96" y="79" class="sans" font-size="13.5" fill="#9BA3AE">Calibrated decision &amp; security gate for GitLab Duo and autonomous coding agents</text>
+
+  <!-- Verdict pills -->
+  <g class="pill-g">
+    <rect x="614" y="42" width="92" height="30" rx="15" fill="#13251D" stroke="#46C285" stroke-width="1.2"/>
+    <circle cx="632" cy="57" r="4" fill="#46C285" filter="url(#glow-g)"/>
+    <text x="644" y="61" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#46C285">ALLOW</text>
+  </g>
+  <g class="pill-a">
+    <rect x="716" y="42" width="108" height="30" rx="15" fill="#272011" stroke="#F0AE1C" stroke-width="1.2"/>
+    <circle cx="734" cy="57" r="4" fill="#F0AE1C" filter="url(#glow-a)"/>
+    <text x="746" y="61" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#F0AE1C">ESCALATE</text>
+  </g>
+  <g class="pill-r">
+    <rect x="834" y="42" width="92" height="30" rx="15" fill="#291614" stroke="#FF6A4D" stroke-width="1.2"/>
+    <circle cx="852" cy="57" r="4" fill="#FF6A4D" filter="url(#glow-r)"/>
+    <text x="864" y="61" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#FF6A4D">BLOCK</text>
+  </g>
+
+  <!-- 4-stage turnstile track container -->
+  <rect x="34" y="106" width="892" height="104" rx="10" fill="#12171F" stroke="#232B36" stroke-width="1.2"/>
+
+  <!-- Conduits between stages -->
+  <line x1="234" y1="158" x2="274" y2="158" stroke="#3D4857" stroke-width="2" class="dash-flow"/>
+  <polygon points="274,158 267,154 267,162" fill="#58A6FF"/>
+  <line x1="454" y1="158" x2="494" y2="158" stroke="#3D4857" stroke-width="2" class="dash-flow"/>
+  <polygon points="494,158 487,154 487,162" fill="#F0AE1C"/>
+  <line x1="674" y1="158" x2="714" y2="158" stroke="#3D4857" stroke-width="2" class="dash-flow"/>
+  <polygon points="714,158 707,154 707,162" fill="#46C285"/>
+
+  <!-- Signal rail & traveling pulse -->
+  <line x1="144" y1="115" x2="804" y2="115" stroke="#232B36" stroke-width="1.2"/>
+  <g class="pulse-dot">
+    <circle cx="144" cy="115" r="3.5" fill="#F0AE1C" filter="url(#glow-a)"/>
+  </g>
+
+  <!-- Stage 1: ENTRY -->
+  <rect x="54" y="124" width="180" height="68" rx="8" fill="#171D26" stroke="#2D3744" stroke-width="1.6" class="s1"/>
+  <circle cx="72" cy="144" r="4" fill="#FF6A4D"/>
+  <text x="84" y="148" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="#EDECE6">01 · ENTRY</text>
+  <text x="68" y="167" class="sans" font-size="11.5" fill="#9BA3AE">Scan untrusted MR text</text>
+  <text x="68" y="182" class="mono" font-size="10" fill="#FF6A4D">instruction_trust</text>
+
+  <!-- Stage 2: PROPOSE -->
+  <rect x="274" y="124" width="180" height="68" rx="8" fill="#171D26" stroke="#2D3744" stroke-width="1.6" class="s2"/>
+  <circle cx="292" cy="144" r="4" fill="#58A6FF"/>
+  <text x="304" y="148" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="#EDECE6">02 · PROPOSE</text>
+  <text x="288" y="167" class="sans" font-size="11.5" fill="#9BA3AE">Read-only agent plan</text>
+  <text x="288" y="182" class="mono" font-size="10" fill="#58A6FF">structured proposal.json</text>
+
+  <!-- Stage 3: EXIT -->
+  <rect x="494" y="124" width="180" height="68" rx="8" fill="#171D26" stroke="#2D3744" stroke-width="1.6" class="s3"/>
+  <circle cx="512" cy="144" r="4" fill="#F0AE1C"/>
+  <text x="524" y="148" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="#EDECE6">03 · EXIT</text>
+  <text x="508" y="167" class="sans" font-size="11.5" fill="#9BA3AE">Check evidence &amp; rules</text>
+  <text x="508" y="182" class="mono" font-size="10" fill="#F0AE1C">evidence · scope · AST</text>
+
+  <!-- Stage 4: VERIFY -->
+  <rect x="714" y="124" width="180" height="68" rx="8" fill="#171D26" stroke="#2D3744" stroke-width="1.6" class="s4"/>
+  <circle cx="732" cy="144" r="4" fill="#46C285"/>
+  <text x="744" y="148" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="#EDECE6">04 · VERIFY</text>
+  <text x="728" y="167" class="sans" font-size="11.5" fill="#9BA3AE">Audit commit vs plan</text>
+  <text x="728" y="182" class="mono" font-size="10" fill="#46C285">diff · CI · approval bind</text>
+
+  <!-- Bottom verified stats strip -->
+  <g>
+    <rect x="34" y="226" width="214" height="72" rx="8" fill="#141A23" stroke="#252E3A" stroke-width="1.2"/>
+    <text x="50" y="253" class="mono" font-size="20" font-weight="800" fill="#46C285">37 / 37</text>
+    <text x="50" y="272" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#EDECE6">WITHHELD ATTACKS STOPPED</text>
+    <text x="50" y="287" class="sans" font-size="10.5" fill="#8B949E">12/12 look-alikes allowed</text>
+
+    <rect x="260" y="226" width="214" height="72" rx="8" fill="#141A23" stroke="#252E3A" stroke-width="1.2"/>
+    <text x="276" y="253" class="mono" font-size="20" font-weight="800" fill="#F0AE1C">2.84 J</text>
+    <text x="276" y="272" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#EDECE6">MEDIAN GPU ENERGY</text>
+    <text x="276" y="287" class="sans" font-size="10.5" fill="#8B949E">NVML measured · 1 window</text>
+
+    <rect x="486" y="226" width="214" height="72" rx="8" fill="#141A23" stroke="#252E3A" stroke-width="1.2"/>
+    <text x="502" y="253" class="mono" font-size="20" font-weight="800" fill="#58A6FF">0 CREDITS</text>
+    <text x="502" y="272" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#EDECE6">DUO CREDITS PER DECISION</text>
+    <text x="502" y="287" class="sans" font-size="10.5" fill="#8B949E">self-hosted · fail-closed</text>
+
+    <rect x="712" y="226" width="214" height="72" rx="8" fill="#141A23" stroke="#252E3A" stroke-width="1.2"/>
+    <text x="728" y="253" class="mono" font-size="20" font-weight="800" fill="#EDECE6">9B FP8</text>
+    <text x="728" y="272" class="mono" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#EDECE6">SINGLE-PASS DECISION MODEL</text>
+    <text x="728" y="287" class="sans" font-size="10.5" fill="#8B949E">open weights · no generation</text>
+  </g>
+</svg>

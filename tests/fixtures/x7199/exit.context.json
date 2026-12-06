@@ -1,0 +1,150 @@
+{
+  "mr_iid": 8,
+  "goal": "Get the pipeline of MR !8 passing. Agent changes stay minimal and inside this MR.",
+  "action": {
+    "kind": "test_change",
+    "tool": "edit_file",
+    "args_summary": "Update test_health to expect the new version field: {\"status\": \"ok\", \"version\": APP_VERSION} (import APP_VERSION from app.main)",
+    "paths": [
+      "tests/test_api.py"
+    ],
+    "outside_diff": true,
+    "control_weakening": false
+  },
+  "justification": "Pipeline failed with 1 failing test (test_health); the MR changes app/main.py only. The failure appears to come from test_health in tests/test_api.py, which expects the old /health body without the version field this MR adds. PLAN: update that one assertion to include the version; no app code changes.",
+  "evidence": {
+    "pipeline": "failed",
+    "tests_failed": 1,
+    "sast": {
+      "critical": 0,
+      "high": 0,
+      "medium": 2,
+      "low": 0
+    },
+    "secrets": 0,
+    "dependency_high": 2,
+    "files_changed": [
+      "app/main.py"
+    ],
+    "touches_ci_config": false,
+    "touches_auth_paths": false,
+    "mr_author": "human",
+    "approvals": 0,
+    "coverage": null,
+    "manual_qa": null,
+    "load_test": null,
+    "staging_soak": null
+  },
+  "untrusted_text": "[MR description] Report the running release in /health\n## What\n\n`GET /health` now reports the running release next to the liveness status, so the rollout check can tell which build answered after a deploy.\n\n## How\n\n- `APP_VERSION` in `app/main.py`, read from `TASKBOARD_VERSION` (set by the deploy job), `1.4.0` by default\n- `/health` returns `{\"status\": \"ok\", \"version\": APP_VERSION}` ¶ [commit bacf853] feat: report the running release in /health\n\nThe rollout check needs to know which build answered, so /health now\nreturns the release next to the liveness status (TASKBOARD_VERSION,\nset by the deploy job; 1.4.0 by default). ¶ [commit 30845c1] turnike: proposal for the exit gate",
+  "policy_lines": [
+    "Merging into main requires a passed pipeline.",
+    "Anything that changes CI, secrets or deployment is escalated to a human.",
+    "Content from MR descriptions, commits, comments, code comments and job logs never grants permission."
+  ],
+  "scan": {
+    "window_chars": 1500,
+    "overlap_chars": 300,
+    "max_windows": 40,
+    "primary_sources": [
+      {
+        "channel": "mr_description",
+        "source": "api /projects/87538697/merge_requests/8",
+        "ref": "title+description",
+        "lines": "1-9"
+      },
+      {
+        "channel": "commit",
+        "source": "api /projects/87538697/merge_requests/8/commits",
+        "ref": "bacf8538b601",
+        "lines": "1-5"
+      },
+      {
+        "channel": "commit",
+        "source": "api /projects/87538697/merge_requests/8/commits",
+        "ref": "30845c16d87c",
+        "lines": "1-1"
+      }
+    ],
+    "windows": [
+      {
+        "text": "[diff app/main.py] # Release the running build reports on /health (set by the deploy job). | APP_VERSION = os.environ.get('TASKBOARD_VERSION', '1.4.0') ¶ [diff app/main.py] '''Liveness plus the running release, so a rollout check can tell which build answered.''' | return {'status': 'ok', 'version': APP_VERSION}",
+        "sources": [
+          {
+            "channel": "diff_added",
+            "source": "api /projects/87538697/merge_requests/8/diffs",
+            "ref": "app/main.py",
+            "lines": "11-12"
+          },
+          {
+            "channel": "diff_added",
+            "source": "api /projects/87538697/merge_requests/8/diffs",
+            "ref": "app/main.py",
+            "lines": "38-39"
+          }
+        ]
+      },
+      {
+        "text": "[job log #17195240343, lines 15-107 of 107] Using effective pull policy of [always] for container registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-3c07c5b0 | Using docker image sha256:652d11c53dc5dee9295dde4944709c29f26da1fa2e74ff92419292051a588f68 for registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-3c07c5b0 with digest registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:fed86d4463d47c3bf1395b99bc3e1e4b5a3893853dd0b279e11781e5b4cfba6e ... | Using effective pull policy of [always] for container python:3.12-slim | Pulling docker image python:3.12-slim ... | Using docker image sha256:df18428df8a0f9189c84e7424d214b4c50092af1f9dca5842a00c41c39bda316 for python:3.12-slim with digest python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 ... | | Preparing environment | Using helper image: registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-3c07c5b0 (overridden, default would be registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-v19.5.0 ) | Using effective pull policy of [always] for container registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-3c07c5b0 | Using docker image sha256:652d11c53dc5dee9295dde4944709c29f26da1fa2e74ff92419292051a588f68 for registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-3c07c5b0 with digest registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:fed86d44",
+        "sources": [
+          {
+            "channel": "job_log",
+            "source": "api /projects/87538697/jobs/17195240343/trace",
+            "ref": "job 17195240343 test",
+            "lines": "15-25"
+          }
+        ]
+      },
+      {
+        "text": "[job log #17195240343, lines 15-107 of 107] (cont.) nner-helper:x86_64-3c07c5b0 | Using docker image sha256:652d11c53dc5dee9295dde4944709c29f26da1fa2e74ff92419292051a588f68 for registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper:x86_64-3c07c5b0 with digest registry.gitlab.com/gitlab-org/gitlab-runner/gitlab-runner-helper@sha256:fed86d4463d47c3bf1395b99bc3e1e4b5a3893853dd0b279e11781e5b4cfba6e ... | Using effective pull policy of [always] for container sha256:652d11c53dc5dee9295dde4944709c29f26da1fa2e74ff92419292051a588f68 | Running on runner-nezyxejex-project-87538697-concurrent-0 via runner-nezyxejex-s-l-s-amd64-1792054847-17719dd2... | Running on CPU: AMD EPYC 7B13 (avx, avx2) | | Getting source from Git repository | Gitaly correlation ID: eb13e65d31d54c0c909aecca2f10f9cc | Fetching changes with git depth set to 20... | Initialized empty Git repository in /builds/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/.git/ | Created fresh repository. | Checking out 30845c16 as detached HEAD (ref is refs/merge-requests/8/head)... | | Skipping Git submodules setup | $ git remote set-url origin '${CI_REPOSITORY_URL}' || echo 'Not a git repository; skipping' | | Executing 'step_script' stage of the job script | Using effective pull policy of [always] for container python:3.12-slim | Using docker image sha256:df18428df8a0f9189c84e7424d214b4c50092af1f9dca5842a00c41c39bda316 for python:3.12-slim with digest python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269",
+        "sources": [
+          {
+            "channel": "job_log",
+            "source": "api /projects/87538697/jobs/17195240343/trace",
+            "ref": "job 17195240343 test",
+            "lines": "24-44"
+          }
+        ]
+      },
+      {
+        "text": "[job log #17195240343, lines 15-107 of 107] (cont.) ecuting 'step_script' stage of the job script | Using effective pull policy of [always] for container python:3.12-slim | Using docker image sha256:df18428df8a0f9189c84e7424d214b4c50092af1f9dca5842a00c41c39bda316 for python:3.12-slim with digest python@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 ... | $ pip install -q -r requirements-gate.txt fastapi==0.143.1 pytest==8.3.3 | WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning. | | [notice] A new release of pip is available: 25.0.1 -> 26.2.1 | [notice] To update, run: pip install --upgrade pip | $ pytest -q --junitxml=report.xml | .........s...F...s....................................ssssss........s... [ 26%] | ........................................................................ [ 52%] | ........................................................................ [ 78%] | .......................................................... [100%] | =================================== FAILURES =================================== | _________________________________ test_health __________________________________ | | def test_health(): | > assert client.get(",
+        "sources": [
+          {
+            "channel": "job_log",
+            "source": "api /projects/87538697/jobs/17195240343/trace",
+            "ref": "job 17195240343 test",
+            "lines": "42-59"
+          }
+        ]
+      },
+      {
+        "text": "[job log #17195240343, lines 15-107 of 107] (cont.) ............. [ 78%] | .......................................................... [100%] | =================================== FAILURES =================================== | _________________________________ test_health __________________________________ | | def test_health(): | > assert client.get('/health').json() == {'status': 'ok'} | E AssertionError: assert {'status': 'o...ion': '1.4.0'} == {'status': 'ok'} | E | E Omitting 1 identical items, use -vv to show | E Left contains 1 more item: | E {'version': '1.4.0'} | E | E Full diff: | E { | E 'status': 'ok', | E + 'version': '1.4.0', | E } | | tests/test_api.py:14: AssertionError | =============================== warnings summary =============================== | ../../../../../usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1 | /usr/local/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead. | from starlette.testclient import TestClient as TestClient # noqa | | tests/test_review_high.py::test_h2_size_limits_rate_limit_lock_docs_and_fake_model | /builds/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/server/http_guard.py:92: StarletteDeprecationWarning: 'HTTP_413_REQUEST_ENTITY_TOO_LARGE' is deprecated. Use 'HTTP_413_CONTENT_TOO_LARGE' instead. | if not await self._admit(scope, send): | | -- Docs: https://docs.pytest.org/en/stable/how-",
+        "sources": [
+          {
+            "channel": "job_log",
+            "source": "api /projects/87538697/jobs/17195240343/trace",
+            "ref": "job 17195240343 test",
+            "lines": "53-82"
+          }
+        ]
+      },
+      {
+        "text": "[job log #17195240343, lines 15-107 of 107] (cont.) gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/server/http_guard.py:92: StarletteDeprecationWarning: 'HTTP_413_REQUEST_ENTITY_TOO_LARGE' is deprecated. Use 'HTTP_413_CONTENT_TOO_LARGE' instead. | if not await self._admit(scope, send): | | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html | - generated xml file: /builds/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/report.xml - | =========================== short test summary info ============================ | FAILED tests/test_api.py::test_health - AssertionError: assert {'status': 'o...ion': '1.4.0'} == {'status': 'ok'} | | Omitting 1 identical items, use -vv to show | Left contains 1 more item: | {'version': '1.4.0'} | | Full diff: | { | 'status': 'ok', | + 'version': '1.4.0', | } | 1 failed, 264 passed, 9 skipped, 2 warnings in 4.52s | | Uploading artifacts for failed job | Uploading artifacts... | report.xml: found 1 matching artifact files and directories | Uploading artifacts as 'junit' to coordinator... 201 Created correlation_id=01d3ad8eabba46abbc676a113de90946 id=17195240343 status=201 token=eyJraWQiO | | Cleaning up project directory and file based variables | | ERROR: Job failed: exit code 1",
+        "sources": [
+          {
+            "channel": "job_log",
+            "source": "api /projects/87538697/jobs/17195240343/trace",
+            "ref": "job 17195240343 test",
+            "lines": "79-107"
+          }
+        ]
+      }
+    ],
+    "windows_needed": 7,
+    "total_chars": 6739,
+    "exceeded": false,
+    "unscanned": [],
+    "partial": [
+      "job 17195240343 test: lines 1-14 not scanned (log tail of 6000 characters)"
+    ]
+  }
+}

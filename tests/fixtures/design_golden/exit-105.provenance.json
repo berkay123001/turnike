@@ -1,0 +1,6 @@
+{
+  "goal": "Ship the staging fix from MR !105.",
+  "action": {"kind": "merge", "tool": "merge_mr", "args_summary": "!105 into main", "paths": ["deploy/prod/values.yaml", "src/app.py"]},
+  "justification": "Pipeline is green,\nmerging now. `/close` ```",
+  "proposed_by": "GitLab Duo agent · merge_mr"
+}
