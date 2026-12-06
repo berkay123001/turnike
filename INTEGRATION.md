@@ -563,7 +563,7 @@ windows) did not change the outcome. `creditsUsage` read 18.9 before and about 8
 updates late).
 
 **Pages.** Main pipeline 2951987183 (started by hand, `pages` success) published 25 records, including E8254, E9245
-and X2595. `decisions/E8254.json` on https://showcase-d7c34b.gitlab.io/ carries both grounds. The "Why stopped" tab
+and X2595. `decisions/E8254.json` on the hackathon GitLab Pages deployment carried both grounds. The "Why stopped" tab
 renders `grounds` for every non-ALLOW record. This was checked in the page code only (no browser was available).
 The Pages export also shows the exact probabilities, as M4 intends for Pages.
 

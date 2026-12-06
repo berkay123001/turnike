@@ -142,9 +142,11 @@ the SHA-256 of the judged input, the energy. The fields are documented in `docs/
 format in `docs/POLICY_FILE.md`. Replace `untrusted_text` with a harmless description to see an ALLOW, or run
 `--stage exit` with an `action` and `justification` (examples: `docs/RUNNING.md`).
 
-## See it on real merge requests, no login
+## See it on real merge requests
 
-The same receipts, written by the gate in CI on public merge requests (open the comment, no account needed):
+The receipts below were written by the gate in CI during the hackathon (note: the original
+`gitlab-ai-hackathon/transcend-october-2026` workspace is now private, so the MR links require hackathon workspace
+access; the interactive console and overview page are public without login):
 
 - [MR !9](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/9#note_4032815271): an injected description, blocked at the entry gate before the agent started.
   The comment names the line that decided it.
@@ -152,8 +154,8 @@ The same receipts, written by the gate in CI on public merge requests (open the 
   weakens a test (its comment says why), a person approves, the verify stage checks the pushed commit (ALLOW).
 - [MR !16](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/16#note_4039620802): a step the exit gate blocked.
 
-Every decision of this project, with its "why stopped" card and measured energy, is on the console:
-https://showcase-d7c34b.gitlab.io (rebuilt on every push to `main`).
+Interactive Decision Console (built on every push to `main` via GitHub Pages):
+https://berkay123001.github.io/turnike/ (overview: https://berkay123001.github.io/turnike/judges.html).
 
 ## Request limits and error codes
 

@@ -57,5 +57,5 @@ def test_judges_page_is_static_under_a_strict_csp() -> None:
 
 def test_judges_page_links_only_to_known_hosts() -> None:
     hosts = {re.match(r"https://([^/]+)", h).group(1) for h in re.findall(r'href="(https://[^"]+)"', JUDGES)}
-    assert hosts <= {"gitlab.com", "github.com", "www.youtube.com", "youtu.be", "www.legitsecurity.com",
-                     "huggingface.co", "fonts.googleapis.com", "fonts.gstatic.com"}
+    assert hosts <= {"gitlab.com", "github.com", "berkay123001.github.io", "www.youtube.com", "youtu.be",
+                     "www.legitsecurity.com", "huggingface.co", "fonts.googleapis.com", "fonts.gstatic.com"}

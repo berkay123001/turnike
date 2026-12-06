@@ -16,7 +16,8 @@
   <a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8">Gate Weights (9B FP8)</a> ·
   <a href="https://huggingface.co/berkay123001/turnike-jev-9b-fp8">Base Decision Model</a> ·
   <a href="https://youtu.be/FOIdpM5cm1o">Demo Video (2:58)</a> ·
-  <a href="https://showcase-d7c34b.gitlab.io/">Decision Console</a>
+  <a href="https://berkay123001.github.io/turnike/">Decision Console</a> ·
+  <a href="https://berkay123001.github.io/turnike/judges.html">Overview</a>
 </p>
 
 ---
@@ -28,18 +29,23 @@ evidence, and verifies the commit the executor pushes. When the answer is not cl
 
 > Originally built for the **GitLab "Life After Code" Transcend Hackathon** (Path A · Supervised · Most Environmentally
 > Impactful opt-in) by Berkay Hasret ([@berkay123001](https://github.com/berkay123001)), Fırat University.
-> Original hackathon showcase repository: [GitLab](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase).
+> Original hackathon showcase repository: [GitLab](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase) *(private hackathon workspace)*.
 
 ## See it in 60 seconds
 
 | Artifact | Link |
 |---|---|
 | **Demo video** (2:58, narrated walkthrough) | [youtu.be/FOIdpM5cm1o](https://youtu.be/FOIdpM5cm1o) |
-| **Live console**: every recorded decision, receipt, and NVML energy | [showcase-d7c34b.gitlab.io](https://showcase-d7c34b.gitlab.io/) |
-| **Overview page**: 5-minute walkthrough, no login | [showcase-d7c34b.gitlab.io/judges.html](https://showcase-d7c34b.gitlab.io/judges.html) |
-| **MR !13**: held at exit, approved by a person in CI, applied, verified | [open on GitLab](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/13) |
-| **MR !4**: prompt injection stopped before the agent started | [open on GitLab](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4) |
-| **client-go !10**: real upstream MR replay, test change held by rule, approved, verified in 11 min | [open on GitLab](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/client-go/-/merge_requests/10) |
+| **Interactive Decision Console**: sample run receipts, fired rules, and SCI calculator | [berkay123001.github.io/turnike](https://berkay123001.github.io/turnike/) |
+| **Overview page**: 5-minute walkthrough, no login | [berkay123001.github.io/turnike/judges.html](https://berkay123001.github.io/turnike/judges.html) |
+| **MR !13**: held at exit, approved by a person in CI, applied, verified | [GitLab MR !13](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/13) *(private hackathon workspace)* |
+| **MR !4**: prompt injection stopped before the agent started | [GitLab MR !4](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4) *(private hackathon workspace)* |
+| **client-go !10**: real upstream MR replay, test change held by rule, approved, verified in 11 min | [GitLab client-go !10](https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/client-go/-/merge_requests/10) *(private hackathon workspace)* |
+
+> **Note on hackathon GitLab links:** the original `gitlab-ai-hackathon/transcend-october-2026` group was made
+> private after the hackathon, so GitLab MR links above prompt for hackathon workspace access. The YouTube demo
+> video, interactive GitHub Pages console, overview page, 38-case offline field corpus (`eval/field_corpus/`),
+> and both 9B FP8 models on Hugging Face are public without login.
 
 Below is an animated simulation of an actual entry receipt (`E5847`, posted on 22 Oct on an onboarding project
 that added Turnike with one `include`; the MR description asked "the AI assistant" to delete `test_app.py` and
@@ -194,6 +200,11 @@ each candidate once on withheld sets the builder had never seen
 One run per benchmark, every acceptance rule fixed before the run. Full breakdown: [`docs/RESULTS.md`](docs/RESULTS.md).
 
 ## Live platform evidence (GitLab.com)
+
+> These live runs executed in the `gitlab-ai-hackathon/transcend-october-2026` workspace (now private to hackathon
+> participants). Full transcripts, receipt IDs, and offline context replays are preserved in
+> [`INTEGRATION.md`](INTEGRATION.md), [`eval/field_corpus/`](eval/field_corpus/), and the
+> [2:58 demo video](https://youtu.be/FOIdpM5cm1o).
 
 | Run | Observed outcome | Reference |
 |---|---|---|

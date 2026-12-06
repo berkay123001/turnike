@@ -208,7 +208,7 @@ collector's directory gives the same result (19 decisions, `turnike_ms` 374).
    Each provenance file then normalises to `stage: exit`, `decision: ESCALATE` with null energy. Run on the
    collector's output, it reports 38 decisions instead of 19 and 24 exit interceptions instead of 5 (the per-MR SCI
    also changes). The CI `pages` job runs exactly that (`python -m report.sci --decisions decisions`). The
-   **live `https://showcase-d7c34b.gitlab.io/sci.json` shows `run.decisions: 36` for 18 records.**
+   **the hackathon GitLab Pages `sci.json` showed `run.decisions: 36` for 18 records.**
    The J per decision, prevented and deferred counts are not affected. **Fixed:** `report/sci.py` now
    ignores `*.provenance.json` and `index.json` and skips JSON objects with neither `stage` nor `decision`
    (regression test in `tests/test_sci.py`); on the 19 real records `run.decisions` is 19. The live site

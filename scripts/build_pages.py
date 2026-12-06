@@ -193,6 +193,9 @@ def main() -> None:
     shutil.copyfile(args.page, out / "index.html")
     if Path(args.judges).is_file():
         shutil.copyfile(args.judges, out / "judges.html")
+    favicon = Path(args.page).parent / "favicon.svg"
+    if favicon.is_file():
+        shutil.copyfile(favicon, out / "favicon.svg")
     print(f"{len(files)} decisions -> {dest}/ (manifest: index.json)")
 
 

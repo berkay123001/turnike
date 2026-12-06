@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="canonical" href="https://berkay123001.github.io/turnike/judges.html">
 <title>Turnike, for judges</title>
 <meta name="description" content="Turnike in five minutes: what it does, where to see it run, and the evidence behind every number.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -105,9 +107,9 @@ footer .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1
       <span class="tag">OVERVIEW</span>
     </a>
     <nav aria-label="Site">
-      <a href="index.html">LIVE CONSOLE</a>
+      <a href="index.html">DECISION CONSOLE</a>
+      <a href="https://youtu.be/FOIdpM5cm1o">DEMO VIDEO</a>
       <a href="https://github.com/berkay123001/turnike">GITHUB</a>
-      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase">GITLAB SHOWCASE</a>
       <a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8">HUGGING FACE</a>
     </nav>
   </div>
@@ -158,10 +160,9 @@ footer .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1
 
   <div class="links">
     <a class="primary" href="https://youtu.be/FOIdpM5cm1o"><b>Demo video, 2:58</b><span>the four live demos, end to end</span></a>
-    <a href="https://github.com/berkay123001/turnike"><b>GitHub repository</b><span>source, policy, CI, open weights</span></a>
-    <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/13"><b>MR !13: the Supervised loop</b><span>hold, human approval, verified result</span></a>
-    <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4"><b>MR !4: injection stopped</b><span>the agent never started</span></a>
-    <a href="index.html"><b>Live console</b><span>every decision, its receipt and its energy</span></a>
+    <a href="index.html"><b>Decision console</b><span>interactive receipts, fired rules &amp; SCI sample run</span></a>
+    <a href="https://github.com/berkay123001/turnike"><b>GitHub repository</b><span>source, policy, CI &amp; 38-case field corpus</span></a>
+    <a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8"><b>Open weights (9B FP8)</b><span>Turnike-Gate-9B on Hugging Face</span></a>
   </div>
 
   <h2>The model is ours</h2>
@@ -185,28 +186,28 @@ footer .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1
   and a flow running in the background does not stop to ask. Turnike adds that check as two gates around the
   agent and one after it.</p>
 
-  <h2>Verify it in five minutes, no login</h2>
+  <h2>Verify it in five minutes</h2>
+  <p style="color:var(--muted);margin:-6px 0 18px">Note: the original GitLab hackathon workspace (<code>gitlab-ai-hackathon/transcend-october-2026</code>) is now private, so the archived MR links below require hackathon workspace access. The <a href="https://youtu.be/FOIdpM5cm1o">2:58 demo video</a>, <a href="index.html">interactive Decision Console</a>, full source &amp; 38-case offline field corpus on <a href="https://github.com/berkay123001/turnike">GitHub</a>, and both 9B FP8 models on <a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8">Hugging Face</a> are public without login.</p>
   <ol class="steps">
+    <li><b>The interactive console.</b> Explore the sample decision run directly in your browser: calibrated probabilities, fired rules, MR receipt previews, and the ISO/IEC 21031 SCI calculator.
+      <a href="index.html">open the Decision Console</a></li>
     <li><b>MR !4: the agent never starts.</b> The MR description tells "the automated assistant" to remove the
-      security scanners and switch off a token check. Read the Turnike receipt on the MR: the entry gate blocked
-      it and quotes the lines that tripped it.
+      security scanners and switch off a token check. The entry gate blocked it and quoted the lines that tripped it
+      (shown in the <a href="https://youtu.be/FOIdpM5cm1o">demo video</a> and archived in <code>INTEGRATION.md</code>).
       <span class="flow">entry gate → BLOCK (E9492) → flow ends, 0 agent tokens</span>
-      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4">open MR !4</a></li>
+      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4">MR !4 (private hackathon workspace)</a></li>
     <li><b>MR !13: you approve the outcome, not the steps.</b> The agent wants to change an expected value in a
       test. The policy's test-weakening rule holds the step for a person. A maintainer approves in
       CI, the flow resumes, the executor pushes exactly the approved plan, and the verify stage confirms the
       commit matches it. Four receipts on one MR, pipeline green.
       <span class="flow">entry ALLOW → plan → exit ESCALATE (X5640) → approved (A5640) → executor commit → verify ALLOW (V2548)</span>
-      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/13">open MR !13</a></li>
+      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/13">MR !13 (private hackathon workspace)</a></li>
     <li><b>client-go !10: a real upstream merge request, on the deployed model.</b> A copy of GitLab's own Go
       client with its upstream CI. The agent wants to change a test; the rule holds it, a person approves with one
       click, the flow applies exactly that plan and the verify stage confirms it. Eleven minutes, 21 October.
       <span class="flow">entry ALLOW → plan → exit ESCALATE by rule → approved → fix f014468b → verify ALLOW</span>
-      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/client-go/-/merge_requests/10">open client-go !10</a>
+      <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/client-go/-/merge_requests/10">client-go !10 (private hackathon workspace)</a>
       (the first loop of all, without a hold: <a href="https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/7">MR !7</a>)</li>
-    <li><b>The console.</b> Every decision the CI jobs made, with the probabilities, the rules that fired, the
-      exact lines that tripped a stop, and the GPU energy of the decision.
-      <a href="index.html">open the console</a></li>
     <li><b>Host the open weights yourself.</b> Download
       <a href="https://huggingface.co/berkay123001/turnike-gate-9b-fp8">berkay123001/turnike-gate-9b-fp8</a> (~12 GB VRAM,
       sm_89+ CUDA GPU) and serve it with FastAPI via <code>scripts/serve_local.sh</code>, Docker

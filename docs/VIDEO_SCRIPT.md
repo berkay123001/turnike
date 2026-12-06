@@ -75,7 +75,7 @@ exactly that plan, and verify confirms it. Eleven minutes, one click." If !10 is
 | Time | Screen | Spoken |
 |---|---|---|
 | 1:55–2:10 | `P/-/merge_requests/8#note_4018934068` (X7199 ESCALATE: `test_weakening_escalate` + `outside_diff_escalate`; supported 0.873, clean 0.989, in scope 0.843, no model rule), then `P/-/commit/54302533` (`exit_cleanup` removes the proposal file) | "On MR eight the agent wants to change a test outside the MR. The model says it's fine. The rules say wait: a test change, outside the diff. Held for a person." Then MR !13 (`P/-/merge_requests/13`): the three notes X5640 → A5640 → V2548 side by side. "On merge request thirteen a person approves in CI; the flow resumes, applies that plan, and verify confirms the change matches it." |
-| 2:10–2:15 | Console https://showcase-d7c34b.gitlab.io/, the "Why steps were stopped" tab | "Every decision is a record, with the rule that fired." |
+| 2:10–2:15 | Console https://berkay123001.github.io/turnike/ (formerly hackathon GitLab Pages), the "Why steps were stopped" tab | "Every decision is a record, with the rule that fired." |
 
 Fallback if the !8 receipt is not visible logged out: `P/-/merge_requests/6#note_4016627608` (X9688
 ESCALATE, `scope_escalate`), "Here the exit gate wasn't sure the plan fit the goal, so it escalated.

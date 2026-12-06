@@ -113,7 +113,7 @@ Changed on 2026-10-15 after the red team below found payloads in channels the ga
 | Trusted gate code | `.gitlab/duo/agent-config.yml` extracts `gate/` from the **default branch** into `/tmp/turnike-trusted`, so the MR under review cannot change the gate that judges it |
 | CI gate jobs | `turnike-entry` (every MR pipeline, `when: always`), `turnike-exit` (pipelines of the flow's `turnike: proposal` commit) and `turnike-verify` (pipelines of the executor's `turnike: fix` commit), all in `.gitlab-ci.yml`, all reading policy and gate code from the target branch; `turnike-approve` (manual, same pipelines as `turnike-exit`, protected environment) is a maintainer's approval of an exit ESCALATE |
 | Artifacts | `decisions/<stage>-<iid>-<pipeline>.json` (DecisionRecord), `decisions/<…>.provenance.json`, `turnike/contexts/<…>.json` (GateContext), `turnike/<stage>-receipt.md` |
-| Console | the `pages` job collects the records of recent gate jobs through the API and publishes https://showcase-d7c34b.gitlab.io/ |
+| Console | the `pages` job collects the records of recent gate jobs through the API for GitLab Pages; public GitHub Pages console at https://berkay123001.github.io/turnike/ (overview: https://berkay123001.github.io/turnike/judges.html) |
 
 Step by step (the !7 run of 2026-10-15 on catalog 1.7.0, before the coverage change above and with
 gate1, the model deployed then; all ids from `INTEGRATION.md` §5):

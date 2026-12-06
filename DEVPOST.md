@@ -11,7 +11,7 @@
 | Path prize | Path A, Best Supervised Agent |
 | Special prize opt-in | Most Environmentally Impactful (SCI, ISO/IEC 21031). Most Creative is judged on the Innovation score. A project can win only one special prize |
 | Repository | https://github.com/berkay123001/turnike (public, MIT; original GitLab hackathon repository: https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase) |
-| Live console | https://showcase-d7c34b.gitlab.io/ |
+| Decision console | https://berkay123001.github.io/turnike/ (GitHub Pages; overview: https://berkay123001.github.io/turnike/judges.html) |
 | Demo MR: injection stopped | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/4 |
 | Demo MR: full loop | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/merge_requests/7 |
 | Flow session of the full loop | https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43295543/showcase/-/automate/agent-sessions/9502005 |
